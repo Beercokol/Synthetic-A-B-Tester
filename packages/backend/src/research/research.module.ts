@@ -14,7 +14,7 @@ import { ResearchOrchestratorService } from "./services/research-orchestrator.se
       envFilePath: [".env"],
       ignoreEnvFile: false,
     }),
-    HttpModule.register({ timeout: 60_000 }),
+    HttpModule.register({ timeout: 5 * 60_000 }),
   ],
   controllers: [ResearchController],
   providers: [

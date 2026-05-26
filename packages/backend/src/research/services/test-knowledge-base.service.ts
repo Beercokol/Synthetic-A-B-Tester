@@ -65,9 +65,7 @@ export class TestKnowledgeBaseService implements OnModuleInit {
     const tokens = this.tokenize(documentSummary);
 
     const scored = this.knowledgeBase.map((entry) => {
-      const entryTokens = this.tokenize(
-        `${entry.title} ${entry.description} ${entry.tags.join(" ")}`,
-      );
+      const entryTokens = this.tokenize(entry.description);
       const score = this.jaccardSimilarity(tokens, entryTokens);
       return { entry, score };
     });

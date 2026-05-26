@@ -104,7 +104,7 @@ export class ConfluenceMcpService implements OnModuleDestroy {
     this.mcpCmd = this.configService.get<string>("MCP_CONFLUENCE_CMD", "sh");
     this.mcpArg = this.configService.get<string>(
       "MCP_CONFLUENCE_ARG",
-      "npx -y @atlassian-dc-mcp/confluence@latest",
+      "npx -y @mcp-servers/confluence@latest",
     );
   }
 
@@ -127,10 +127,10 @@ export class ConfluenceMcpService implements OnModuleDestroy {
     this.logger.log(`Fetching Confluence page: ${pageUrl}`);
 
     const toolName = this.resolveToolName(
+      "confluence_get_page",
       "get_page",
       "getPage",
       "read_page",
-      "search",
     );
     const args = this.buildPageArgs(toolName, pageUrl);
 
@@ -169,10 +169,10 @@ export class ConfluenceMcpService implements OnModuleDestroy {
     for (const id of testIds) {
       try {
         const toolName = this.resolveToolName(
+          "confluence_get_page",
           "get_page",
           "getPage",
           "read_page",
-          "search",
         );
         const args = this.buildPageArgs(toolName, id);
         const result = await this.callTool(toolName, args);
@@ -213,11 +213,12 @@ export class ConfluenceMcpService implements OnModuleDestroy {
     this.mcpProcess = spawn(this.mcpCmd, ["-c", this.mcpArg], {
       env: {
         ...process.env,
-        ...(this.confluenceUrl && {
-          CONFLUENCE_HOST: this.confluenceUrl.replace(/^https?:\/\//, ""),
+        ...(this.confluenceUrl && { CONFLUENCE_URL: this.confluenceUrl }),
+        ...(this.confluenceEmail && {
+          CONFLUENCE_EMAIL: this.confluenceEmail,
         }),
         ...(this.confluenceToken && {
-          CONFLUENCE_API_TOKEN: this.confluenceToken,
+          CONFLUENCE_TOKEN: this.confluenceToken,
         }),
       },
       stdio: ["pipe", "pipe", "pipe"],
@@ -423,13 +424,26 @@ export class ConfluenceMcpService implements OnModuleDestroy {
     toolName: string,
     pageUrl: string,
   ): Record<string, unknown> {
-    // Разные MCP-серверы Confluence могут принимать разные параметры
-    // Пробуем наиболее вероятные варианты
+    // confluence_get_page ожидает page_id
+    if (toolName === "confluence_get_page") {
+      const pageId = this.extractPageId(pageUrl);
+      return { page_id: pageId ?? pageUrl };
+    }
+
+    // Инструменты поиска
+    if (
+      toolName === "confluence_search_pages" ||
+      toolName === "confluence_cql_search" ||
+      toolName === "confluence_advanced_search"
+    ) {
+      return { query: pageUrl };
+    }
+
     if (toolName === "search") {
       return { query: pageUrl };
     }
 
-    // Извлечь pageId из URL если возможно
+    // Fallback: извлечь pageId из URL если возможно
     const pageId = this.extractPageId(pageUrl);
 
     if (pageId) {

@@ -39,11 +39,14 @@ export interface SuccessResult {
 
 export type OrchestratorResponse = RejectionResult | SuccessResult;
 
-/** Элемент базы тестов */
+/** Элемент базы тестов — структура из tests-kb.json */
 export interface TestKnowledgeEntry {
-  id: string;
-  title: string;
+  ab_test_id: number;
+  start_date: string;
+  end_date: string;
   description: string;
-  tags: string[];
-  confluenceUrl?: string;
+  conclusion: string | null;
+  result_label: string | null;
+  metrics_values: Record<string, number | null>;
+  metrics_p_values: Record<string, number | null>;
 }
