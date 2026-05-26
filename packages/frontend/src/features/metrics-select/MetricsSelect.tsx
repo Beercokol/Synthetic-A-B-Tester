@@ -10,7 +10,7 @@ import {
   ListItemText,
 } from "@mui/material";
 import type { SelectChangeEvent } from "@mui/material";
-import type { MetricOption } from "./mock-metrics";
+import type { MetricOption } from "@/shared/types";
 
 interface MetricsSelectProps {
   options: MetricOption[];

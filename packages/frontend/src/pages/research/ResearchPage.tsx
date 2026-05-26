@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import {
   Box,
   Stack,
@@ -8,17 +8,18 @@ import {
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import { SmartInput, isInputValid } from "@/features/smart-input";
-import { MetricsSelect, MOCK_METRICS } from "@/features/metrics-select";
+import { MetricsSelect } from "@/features/metrics-select";
 import { ResearchResultView } from "@/features/research-result";
 import { useStreamingText } from "@/shared/hooks";
-import { generateMockResult } from "@/shared/api/mock-research";
-import type { ResearchResult } from "@/shared/types";
+import { api } from "@/shared/api";
+import type { ResearchResult, MetricOption } from "@/shared/types";
 
 const DESC_STREAM_ID = "description";
 
 export default function ResearchPage() {
   const [query, setQuery] = useState("");
   const [metrics, setMetrics] = useState<string[]>([]);
+  const [metricOptions, setMetricOptions] = useState<MetricOption[]>([]);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ResearchResult | null>(null);
 
@@ -27,6 +28,14 @@ export default function ResearchPage() {
     start: startStream,
     reset: resetStream,
   } = useStreamingText(5);
+
+  useEffect(() => {
+    api
+      .url("/metrics")
+      .get()
+      .json<MetricOption[]>()
+      .then(setMetricOptions);
+  }, []);
 
   const isValid = isInputValid(query);
   const canSubmit = isValid && !loading && !stream.streaming;
@@ -38,16 +47,21 @@ export default function ResearchPage() {
     resetStream();
     setLoading(true);
 
-    const payload = { query: query.trim(), metrics };
+    try {
+      const mockResult = await api
+        .url("/research")
+        .post({ query: query.trim(), metrics })
+        .json<ResearchResult>();
 
-    // mock: 2s delay simulating server response
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+      setLoading(false);
+      setResult(mockResult);
 
-    const mockResult = generateMockResult(payload.metrics);
-    setLoading(false);
-    setResult(mockResult);
-
-    startStream([{ id: DESC_STREAM_ID, text: mockResult.descClass.value }]);
+      startStream([
+        { id: DESC_STREAM_ID, text: mockResult.descClass.value },
+      ]);
+    } catch {
+      setLoading(false);
+    }
   }, [canSubmit, query, metrics, resetStream, startStream]);
 
   const descriptionPartial =
@@ -61,7 +75,7 @@ export default function ResearchPage() {
         <Typography variant="h4">Research</Typography>
         <SmartInput value={query} onChange={setQuery} />
         <MetricsSelect
-          options={MOCK_METRICS}
+          options={metricOptions}
           value={metrics}
           onChange={setMetrics}
         />
