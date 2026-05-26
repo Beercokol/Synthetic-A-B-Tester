@@ -14,3 +14,17 @@ export interface ResearchResult {
   descClass: { title: string; value: string };
   metrics: string[];
 }
+
+/** Ответ оркестратора — документ отклонён */
+export interface RejectionResult {
+  accepted: false;
+  reason: string;
+}
+
+/** Ответ оркестратора — успех */
+export interface SuccessResult {
+  accepted: true;
+  data: ResearchResult;
+}
+
+export type OrchestratorResponse = RejectionResult | SuccessResult;

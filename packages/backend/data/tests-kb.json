@@ -1,0 +1,23 @@
+[
+  {
+    "id": "test-001",
+    "title": "A/B-тест: Редизайн кнопки оплаты",
+    "description": "Тестирование нового дизайна кнопки оплаты на чекауте. Изменение цвета, размера и текста CTA для повышения конверсии.",
+    "tags": ["checkout", "CTA", "конверсия", "оплата"],
+    "confluenceUrl": "https://confluence.example.com/pages/test-001"
+  },
+  {
+    "id": "test-002",
+    "title": "A/B-тест: Персонализация главной страницы",
+    "description": "Персонализированные рекомендации на главной странице на основе истории просмотров. Ожидаемый рост engagement и retention.",
+    "tags": ["personalization", "retention", "рекомендации", "главная"],
+    "confluenceUrl": "https://confluence.example.com/pages/test-002"
+  },
+  {
+    "id": "test-003",
+    "title": "A/B-тест: Упрощение регистрации",
+    "description": "Сокращение шагов регистрации с 5 до 2. Удаление необязательных полей. Ожидаемый рост конверсии регистрации на 10-15%.",
+    "tags": ["registration", "onboarding", "конверсия", "UX"],
+    "confluenceUrl": "https://confluence.example.com/pages/test-003"
+  }
+]

@@ -7,12 +7,21 @@ import {
   CircularProgress,
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
-import { SmartInput, isInputValid } from "@/features/smart-input";
+import {
+  SmartInput,
+  isInputValid,
+  detectContentType,
+} from "@/features/smart-input";
 import { MetricsSelect } from "@/features/metrics-select";
 import { ResearchResultView } from "@/features/research-result";
+import { ResearchError } from "@/features/research-error";
 import { useStreamingText } from "@/shared/hooks";
 import { api } from "@/shared/api";
-import type { ResearchResult, MetricOption } from "@/shared/types";
+import type {
+  ResearchResult,
+  OrchestratorResponse,
+  MetricOption,
+} from "@/shared/types";
 
 const DESC_STREAM_ID = "description";
 
@@ -22,6 +31,7 @@ export default function ResearchPage() {
   const [metricOptions, setMetricOptions] = useState<MetricOption[]>([]);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ResearchResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const {
     state: stream,
@@ -30,11 +40,7 @@ export default function ResearchPage() {
   } = useStreamingText(5);
 
   useEffect(() => {
-    api
-      .url("/metrics")
-      .get()
-      .json<MetricOption[]>()
-      .then(setMetricOptions);
+    api.url("/metrics").get().json<MetricOption[]>().then(setMetricOptions);
   }, []);
 
   const isValid = isInputValid(query);
@@ -44,25 +50,69 @@ export default function ResearchPage() {
     if (!canSubmit) return;
 
     setResult(null);
+    setError(null);
     resetStream();
     setLoading(true);
 
     try {
-      const mockResult = await api
+      const inputType = detectContentType(query);
+
+      // Формируем payload в зависимости от типа ввода
+      const payload: Record<string, unknown> = { metrics };
+      if (inputType === "link") {
+        payload.confluenceUrl = query.trim();
+      } else {
+        // Для текстового ввода пока отправляем как есть —
+        // бэкенд в будущем может поддержать текстовый ввод
+        payload.confluenceUrl = query.trim();
+      }
+
+      const response = await api
         .url("/research")
-        .post({ query: query.trim(), metrics })
-        .json<ResearchResult>();
+        .post(payload)
+        .json<OrchestratorResponse>();
 
       setLoading(false);
-      setResult(mockResult);
+
+      if (!response.accepted) {
+        setError(response.reason);
+        return;
+      }
+
+      const researchResult = response.data;
+      setResult(researchResult);
 
       startStream([
-        { id: DESC_STREAM_ID, text: mockResult.descClass.value },
+        { id: DESC_STREAM_ID, text: researchResult.descClass.value },
       ]);
-    } catch {
+    } catch (err: unknown) {
       setLoading(false);
+
+      // Попытка извлечь сообщение об ошибке из ответа NestJS
+      if (err && typeof err === "object" && "json" in err) {
+        try {
+          const body = await (
+            err as { json: () => Promise<{ message?: string | string[] }> }
+          ).json();
+          const msg = Array.isArray(body.message)
+            ? body.message.join(". ")
+            : (body.message ?? "Произошла ошибка при выполнении запроса");
+          setError(msg);
+          return;
+        } catch {
+          // не удалось распарсить JSON
+        }
+      }
+
+      const message =
+        err instanceof Error ? err.message : "Произошла неизвестная ошибка";
+      setError(message);
     }
   }, [canSubmit, query, metrics, resetStream, startStream]);
+
+  const handleDismissError = useCallback(() => {
+    setError(null);
+  }, []);
 
   const descriptionPartial =
     stream.partials[DESC_STREAM_ID] ?? result?.descClass.value ?? "";
@@ -106,6 +156,10 @@ export default function ResearchPage() {
               </Typography>
             </Stack>
           </Box>
+        )}
+
+        {error && !loading && (
+          <ResearchError message={error} onDismiss={handleDismissError} />
         )}
 
         {result && !loading && (
