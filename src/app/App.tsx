@@ -1,7 +1,7 @@
-import { CssBaseline } from "@mui/material";
-import { Routes, Route } from "react-router-dom";
-import HomePage from "./pages/HomePage";
-import ResearchPage from "./pages/ResearchPage";
+import { CssBaseline } from '@mui/material';
+import { Routes, Route } from 'react-router-dom';
+import { HomePage } from '@/pages/home';
+import { ResearchPage } from '@/pages/research';
 
 function App() {
   return (
