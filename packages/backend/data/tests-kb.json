@@ -1,6 +1,7 @@
 [
   {
     "ab_test_id":1639,
+    "name":"ltc2324_schools",
     "start_date":"2023-08-07",
     "end_date":"2024-08-08",
     "description":"Глобальный контроль по школам на 23-24 учебный год",
@@ -221,6 +222,7 @@
   },
   {
     "ab_test_id":1643,
+    "name":"ltc2324_students",
     "start_date":"2023-08-11",
     "end_date":"2024-08-22",
     "description":"глобальный контроль по студентам",
@@ -441,6 +443,7 @@
   },
   {
     "ab_test_id":1690,
+    "name":"metagame_summer2023_2",
     "start_date":"2023-09-08",
     "end_date":"2024-01-28",
     "description":"Перераздача теста ",
@@ -557,6 +560,7 @@
   },
   {
     "ab_test_id":1700,
+    "name":"aa_classbooks_old",
     "start_date":"2023-09-17",
     "end_date":"2024-05-31",
     "description":"-- ",
@@ -777,6 +781,7 @@
   },
   {
     "ab_test_id":1711,
+    "name":"heropass_new",
     "start_date":"2023-09-20",
     "end_date":"2024-01-21",
     "description":"Тест Путь Героя выгорает, боремся с этим. Запуск АБ-тестом",
@@ -1049,6 +1054,7 @@
   },
   {
     "ab_test_id":1739,
+    "name":"new_course_page",
     "start_date":"2023-10-04",
     "end_date":"2024-01-17",
     "description":"Сразу отображаем на странице курса карточки без лишнего раздела “уроки“. Тем самым подсвечиваем сундуки после захода на страницу курса. Добавляем квесты на страницу курса",
@@ -1269,6 +1275,7 @@
   },
   {
     "ab_test_id":1758,
+    "name":"cards_autumn23_friend_gr1",
     "start_date":"2023-10-22",
     "end_date":"2024-07-02",
     "description":"В эксперименте учавствуют первые 26 карточек 1 класса по всем предметам: математика, русский язык, английский, окружающий мир. Цель: поднять АРПУ на 7%. Тест раздаётся на 100% аудитории. Метки: сontrol — старые карточки; target_1 — новые карточки; target_2 — персонализация; target_3 — друг; target_4 — Космоквест 2.0. Во всех метках отключена панель прогресса.",
@@ -1541,6 +1548,7 @@
   },
   {
     "ab_test_id":1772,
+    "name":"metagame_cardquest",
     "start_date":"2023-10-23",
     "end_date":"2024-01-21",
     "description":"Пробуем альтернативную монетизацию в metaverse ",
@@ -1709,6 +1717,7 @@
   },
   {
     "ab_test_id":1773,
+    "name":"np_new_main_2324",
     "start_date":"2023-10-24",
     "end_date":"2024-01-15",
     "description":"Добавляем на главную страницу все основные мотивационные механики, даем удобный доступ к контенту прям с главной, делаем из главной удобный центр активностей",
@@ -1877,6 +1886,7 @@
   },
   {
     "ab_test_id":1791,
+    "name":"social_proof_plates_old_2324",
     "start_date":"2023-11-01",
     "end_date":"2024-04-02",
     "description":"Добавляем в ЛК блок с предметами, которые проходят одноклассники. Прокидываем туда некупленные предметы",
@@ -1993,6 +2003,7 @@
   },
   {
     "ab_test_id":1792,
+    "name":"school_price_test2324",
     "start_date":"2023-12-11",
     "end_date":"2024-01-09",
     "description":"Делаем несколько тестовых групп, в которых меняем цену за пакет Только школа в большую и меньшую сторону. На основании тестовых данных строим кривую эластичности",
@@ -2213,6 +2224,7 @@
   },
   {
     "ab_test_id":1817,
+    "name":"heropass_english_pet",
     "start_date":"2023-11-13",
     "end_date":"2024-01-21",
     "description":"хотим интегрировать Английский со зверятами в Путь героя и посмотреть будет ли эта интеграция положительно влиять на ARPU",
@@ -2329,6 +2341,7 @@
   },
   {
     "ab_test_id":1819,
+    "name":"new_courses_upsale_2324",
     "start_date":"2023-12-14",
     "end_date":"2024-02-07",
     "description":"Формируем спец предложение со сниженной ценой на 2 новых курса (Улетная палитра и Муз битва), допродаем его, когда куплен основной пакет Все на учи",
@@ -2497,6 +2510,7 @@
   },
   {
     "ab_test_id":1830,
+    "name":"turbo_new_2023",
     "start_date":"2023-11-20",
     "end_date":"2024-03-23",
     "description":"Перезапуск турборежима для выручки. Избегаем пересечения с новой главной",
@@ -2613,6 +2627,7 @@
   },
   {
     "ab_test_id":1831,
+    "name":"new_courses_price_change_2324",
     "start_date":"2023-12-14",
     "end_date":"2024-02-05",
     "description":"Тестируем добавление новых курсов в пакет Все на Учи.ру, в одной из групп при этом меняем цену на пакет, в другой - нет",
@@ -2781,6 +2796,7 @@
   },
   {
     "ab_test_id":1842,
+    "name":"education_products_bundle_plus_ntp_middle",
     "start_date":"2023-11-29",
     "end_date":"2024-01-09",
     "description":"Перераздаем тест education_products_bundle_plus_ntp без одного из таргетов, перепроверяем какой именно дизайн сработает лучше.",
@@ -2949,6 +2965,7 @@
   },
   {
     "ab_test_id":1843,
+    "name":"metagame_energycongrats_2",
     "start_date":"2023-11-23",
     "end_date":"2024-01-25",
     "description":"Делаем редизайн экрана с энергией после прохождения карточки. Меняем логику, чтобы показывался чаще. target_1 — новый баннер, target_2 — новый баннер + ведём тех, кто не видел игру.",
@@ -3117,6 +3134,7 @@
   },
   {
     "ab_test_id":1853,
+    "name":"cards_cosmoquest_2_grade",
     "start_date":"2023-11-30",
     "end_date":"2024-02-12",
     "description":"В АБ-тесте участвуют первые 4 карточки по математике во 2 классе (космоквест).\r\nЦель: рост ARPU на 3%",
@@ -3233,6 +3251,7 @@
   },
   {
     "ab_test_id":1859,
+    "name":"try_n_subjects_quest",
     "start_date":"2023-12-04",
     "end_date":"2024-02-15",
     "description":"Увеличиваем касания пользователей с предметами",
@@ -3453,6 +3472,7 @@
   },
   {
     "ab_test_id":1861,
+    "name":"relevant_math_tasks_2324",
     "start_date":"2023-12-06",
     "end_date":"2024-02-07",
     "description":"Если мы видим, что доля ошибок по математике у пользователя 0%-5%, то предлагаем ему задания посложнее и поинтереснее",
@@ -3673,6 +3693,7 @@
   },
   {
     "ab_test_id":1866,
+    "name":"eggs_for_active_teacher_scores",
     "start_date":"2023-12-19",
     "end_date":"2024-05-30",
     "description":"даем учителю возможность выдавать яйца за баллы активного учителя",
@@ -3789,6 +3810,7 @@
   },
   {
     "ab_test_id":1877,
+    "name":"olymp_lk_tiles_newyear2312",
     "start_date":"2023-12-13",
     "end_date":"2024-02-01",
     "description":"В специальном проекте \"Новогодняя сказка 2023\" хотим исследовать влияние наличия такой вовлекающей механики в ЛК ученика на ученика. Группе up_tile (90%) показываем плашку \"Новогодней сказки 2023\" сразу после основных школьных предметов, а группе down_tile (10%) эту плашку вешаем на самое последнее место в ЛК.",
@@ -3905,6 +3927,7 @@
   },
   {
     "ab_test_id":1880,
+    "name":"np_quests_supereggs_2324",
     "start_date":"2023-12-20",
     "end_date":"2024-01-11",
     "description":"Даем супер-награду (100 яиц) за выполнение N квестов за время марафона\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4153933848\/-",
@@ -4073,6 +4096,7 @@
   },
   {
     "ab_test_id":1885,
+    "name":"x_mas_tree_2324",
     "start_date":"2023-12-17",
     "end_date":"2024-02-05",
     "description":"Ставим елку в ЛК. Даем новогодние игрушки за решение карточек. За покупку премиум доступа даем 40 яиц и гирлянду",
@@ -4293,6 +4317,7 @@
   },
   {
     "ab_test_id":1887,
+    "name":"content_without_courses",
     "start_date":"2024-01-21",
     "end_date":"2024-03-26",
     "description":"target_weak – 33% не видят часть курсов (слабых);\r\n\r\ntarget_strong – 33% не видят часть курсов (сильных);\r\n\r\ncontrol – видят весь контент как обычно.",
@@ -4461,6 +4486,7 @@
   },
   {
     "ab_test_id":1890,
+    "name":"np_dungeons_reward_2324",
     "start_date":"2023-12-22",
     "end_date":"2024-01-25",
     "description":"Перезапуск после изменения логики next_card\r\nПоказываем, какую награду получит юзер, если выполнит Данжи\r\n\r\nМеняем вероятности и размер наград, которые юзер получает за выполнение данжей\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4111106049",
@@ -4577,6 +4603,7 @@
   },
   {
     "ab_test_id":1892,
+    "name":"new_popup_to_app_2",
     "start_date":"2023-12-20",
     "end_date":"2024-04-05",
     "description":"Перевод пользователей из мобильного веба в приложении посредством поп апа",
@@ -4693,6 +4720,7 @@
   },
   {
     "ab_test_id":1894,
+    "name":"bundle_recommendations_2324",
     "start_date":"2023-12-21",
     "end_date":"2024-02-19",
     "description":"Старым раздаем метки одномоментно. Дораздача нужна по новым",
@@ -4861,6 +4889,7 @@
   },
   {
     "ab_test_id":1907,
+    "name":"np_quests_targeting_2324",
     "start_date":"2024-01-18",
     "end_date":"2024-02-29",
     "description":"school_random: Делаем рандомной выдачу школьных предметов, а значит топовой награды\r\n\r\ncontent_based: Повышаем вероятность математических курсов, если юзеру интересна математика\r\n\r\nextended_random: Даем юзеру возможность выбора через расширение списка квестов",
@@ -5081,6 +5110,7 @@
   },
   {
     "ab_test_id":1911,
+    "name":"weekend_without_new_2324",
     "start_date":"2024-01-18",
     "end_date":"2024-02-22",
     "description":"Меняем логику формирования бакета для викенда, не добавляем новых (ориентир на активацию, не регистрацию) пользователей в выборку",
@@ -5249,6 +5279,7 @@
   },
   {
     "ab_test_id":1912,
+    "name":"social_proof_eggs_mobile_2324",
     "start_date":"2024-01-16",
     "end_date":"2024-02-28",
     "description":"На мобилке тест ничего не дает, а на десктопе растит ARPU. Пробуем оптимизировать мобилку, нарисовав там яйца марафона крупно",
@@ -5365,6 +5396,7 @@
   },
   {
     "ab_test_id":1922,
+    "name":"mobile_push_promocode",
     "start_date":"2024-01-19",
     "end_date":"2024-02-06",
     "description":"Будем отправлять пользователям письма с промокодом в мобильное приложение",
@@ -5481,6 +5513,7 @@
   },
   {
     "ab_test_id":1935,
+    "name":"relevant_math_tasks_upd_lazy_2324",
     "start_date":"2024-01-24",
     "end_date":"2024-03-20",
     "description":"Этот тест- оптимизация теста relevant_math_tasks_2324. Нужно переводить в доп.курсы не попапом, а в интерфейсе на странице курса юзеров, кто мало ошибается в математике",
@@ -5597,6 +5630,7 @@
   },
   {
     "ab_test_id":1936,
+    "name":"np_quests_booster_v2_2324",
     "start_date":"2024-01-29",
     "end_date":"2024-02-29",
     "description":"Выдаем бустер баллов в виде награды за выполнение квестов\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4185849906\/2.0",
@@ -5713,6 +5747,7 @@
   },
   {
     "ab_test_id":1939,
+    "name":"lootbox_award_app",
     "start_date":"2024-02-08",
     "end_date":"2024-03-18",
     "description":"Тест с изменением логики наград в лутбоксах в приложении",
@@ -5881,6 +5916,7 @@
   },
   {
     "ab_test_id":1940,
+    "name":"relevant_math_tasks_upd_bucket_2324",
     "start_date":"2024-01-30",
     "end_date":"2024-04-01",
     "description":"Этот тест- оптимизация теста relevant_math_tasks_2324",
@@ -5997,6 +6033,7 @@
   },
   {
     "ab_test_id":1944,
+    "name":"bundle_month_3month2324_old",
     "start_date":"2024-02-02",
     "end_date":"2024-02-26",
     "description":"Делаем специальное предложение для второго полугодия - пакеты на более короткий срок (1 месяц, 3 месяца)",
@@ -6165,6 +6202,7 @@
   },
   {
     "ab_test_id":1949,
+    "name":"np_try_n_subj_supereggs_2324",
     "start_date":"2024-02-06",
     "end_date":"2024-04-25",
     "description":"https:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4195516453\/-+N",
@@ -6385,6 +6423,7 @@
   },
   {
     "ab_test_id":1950,
+    "name":"middle_eternal_weekend",
     "start_date":"2024-02-05",
     "end_date":"2024-04-07",
     "description":"Тестируем непрерывный викенд на пользователей",
@@ -6501,6 +6540,7 @@
   },
   {
     "ab_test_id":1956,
+    "name":"mobile_push_eggs",
     "start_date":"2024-02-09",
     "end_date":"2024-03-06",
     "description":"Будем присылать пуши с информацией про 100 яиц марафона в счёт марафона при покупке пакета \"Всё на учи\"",
@@ -6617,6 +6657,7 @@
   },
   {
     "ab_test_id":1957,
+    "name":"np_x2eggs_info_2324",
     "start_date":"2024-02-14",
     "end_date":"2024-03-15",
     "description":"Делаем шильдики “x2 яиц” в ЛК Ученика на плашках тех предметов, которые дают увеличенное количество яиц:\r\n\r\nМатематика Плюс\r\n\r\nШахматы\r\n\r\nМагическая математика\r\n\r\nФинансовая грамотность\r\n\r\nПланирование\r\n\r\nЧтение\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4217896969",
@@ -6733,6 +6774,7 @@
   },
   {
     "ab_test_id":1959,
+    "name":"np_banner_uchidoma_2324",
     "start_date":"2024-02-15",
     "end_date":"2024-04-19",
     "description":"Вешаем баннер с оффером УчиДома в ЛК Ученика.\r\nЧасть стратегии по росту выручки группы компаний внутри EdTech кластера VK\r\n\r\nЦель: проверить показатели воронки, измерить каннибализацию\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4233396241",
@@ -6849,6 +6891,7 @@
   },
   {
     "ab_test_id":1968,
+    "name":"bundle_month_3month2324",
     "start_date":"2024-02-26",
     "end_date":"2024-04-18",
     "description":"Перераздаем тест коротких пакетов, отличие от прошлого",
@@ -7017,6 +7060,7 @@
   },
   {
     "ab_test_id":1971,
+    "name":"uchi_podarki_next_gift",
     "start_date":"2024-02-21",
     "end_date":"2024-03-07",
     "description":"Тест письма с количеством баллов, которых не хватает до следующего подарка.",
@@ -7133,6 +7177,7 @@
   },
   {
     "ab_test_id":1973,
+    "name":"np_aftercard_courses_old_2324",
     "start_date":"2024-03-01",
     "end_date":"2024-03-28",
     "description":"Если юзер решил 6 карточек по основным предметам (мат, рус, окр, англ), то после решения карточки по школьному предмету (мат, рус, окр, англ) показываем экран, предлагающий попробовать допкурсы.\r\n",
@@ -7249,6 +7294,7 @@
   },
   {
     "ab_test_id":1974,
+    "name":"np_aftercard_school_2324",
     "start_date":"2024-03-11",
     "end_date":"2024-03-28",
     "description":"Если юзер решил 4 карточки (локальный пик) по одному из основных предметов (мат, рус, окр), то после решения карточки по школьному предмету (мат, рус, окр, англ) показываем экран, предлагающий попробовать самый конверсионный некупленный школьный предмет (мат, рус, окр), по которому не пройден локальный пик.\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4242374789",
@@ -7365,6 +7411,7 @@
   },
   {
     "ab_test_id":1976,
+    "name":"herocastles",
     "start_date":"2024-02-28",
     "end_date":"2024-05-31",
     "description":"Проверяем гипотезу - соревнование с захватом территорий на карте задрайвит детей больше заниматься и повысит конверсию",
@@ -7481,6 +7528,7 @@
   },
   {
     "ab_test_id":1980,
+    "name":"cards_cosmoquest_without_comics",
     "start_date":"2024-02-29",
     "end_date":"2024-05-13",
     "description":"Хотим понять, за счет чего сработал новый космоквест в 1 классе, одна из гипотез, что внес вклад комикс и наличие сюжета (интрига на 20-ой бусине). Чтобы оценить этот вклад запускаем ухудшающий аб-тест – выпиливаем комикс.",
@@ -7597,6 +7645,7 @@
   },
   {
     "ab_test_id":1988,
+    "name":"np_dungeons_onquest_2324",
     "start_date":"2024-03-13",
     "end_date":"2024-04-13",
     "description":"Изменяем условия выполнения Данжей с решения N карточек по основным предметам на выполнение N квестов за неделю\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4266328146",
@@ -7817,6 +7866,7 @@
   },
   {
     "ab_test_id":1989,
+    "name":"education_products_bundle_plus_ntp",
     "start_date":"2024-03-11",
     "end_date":"2024-07-04",
     "description":"Перезапускаем старый тест, оставляем только один таргет, который лучше всего показал себя в прошлом запуске",
@@ -7933,6 +7983,7 @@
   },
   {
     "ab_test_id":1991,
+    "name":"mobile_push_2024",
     "start_date":"2024-03-07",
     "end_date":"2024-04-30",
     "description":"Хотим протестировать эффективность увеличения частоты пушей в мобильном приложении: в таргете будем отправлять пуши 2 раза в неделю: в субботу и воскресенье (в контроле отправляем пуши один раз в неделю - в воскресенье). В первом пуше будет инфа о скидке, во втором - скидка и яйца.",
@@ -8049,6 +8100,7 @@
   },
   {
     "ab_test_id":1993,
+    "name":"cards_autosound",
     "start_date":"2024-03-11",
     "end_date":"2024-05-13",
     "description":"Хотим понять эффект от добавления авто озвучки первых карточек в 1 классе. \r\nГипотеза: дети в 1 классе плохо читают и им сложнее справляться самостоятельно с заданиями.\r\nВ АБ-тесте участвуют первые 30 карточек в школьных предметах в 1 классе (полигон+космоквест).",
@@ -8165,6 +8217,7 @@
   },
   {
     "ab_test_id":1994,
+    "name":"snitchbox",
     "start_date":"2024-03-11",
     "end_date":"2024-05-31",
     "description":"Сгорающая награда за урок (“сундук-снитч”) ",
@@ -8281,6 +8334,7 @@
   },
   {
     "ab_test_id":1998,
+    "name":"tsos_quiz_v1_2324",
     "start_date":"2024-03-13",
     "end_date":"2024-05-14",
     "description":"Для нас важно, чтобы ЦОС юзеры активно выполняли критерии, за которые нам осенью государство будут платить деньги. Тестируем выполнение критериев на Битве Умов",
@@ -8397,6 +8451,7 @@
   },
   {
     "ab_test_id":2000,
+    "name":"communications_month_3month2324",
     "start_date":"2024-03-20",
     "end_date":"2024-04-18",
     "description":"Запуск попапа, баннера и тул типа на таргет теста коротких пакетов",
@@ -8513,6 +8568,7 @@
   },
   {
     "ab_test_id":2009,
+    "name":"cards_yeti_quest",
     "start_date":"2024-03-20",
     "end_date":"2024-05-21",
     "description":"Хотим проверить концепт космоквеста в другом сеттинге в 3 классе.  \r\nВ тесте участвуют 4 первые карточки по математике в 3 классе",
@@ -8629,6 +8685,7 @@
   },
   {
     "ab_test_id":2010,
+    "name":"marathon_prizes_spring24",
     "start_date":"2024-03-20",
     "end_date":"2024-04-30",
     "description":"Повторяем розыгрыш призов в марафоне в релевантное время",
@@ -8745,6 +8802,7 @@
   },
   {
     "ab_test_id":2011,
+    "name":"olymp_eng2404_uchidoma",
     "start_date":"2024-03-21",
     "end_date":"2024-04-30",
     "description":"АБ тест c Учи Дома",
@@ -8913,6 +8971,7 @@
   },
   {
     "ab_test_id":2013,
+    "name":"month_price_increase_2324",
     "start_date":"2024-03-23",
     "end_date":"2024-06-17",
     "description":"важно протестировать, что случится с метриками и выручкой, если мы поднимем цены на месячные премы.",
@@ -9081,6 +9140,7 @@
   },
   {
     "ab_test_id":2019,
+    "name":"np_quests_targeting_v2_2324",
     "start_date":"2024-03-27",
     "end_date":"2024-05-13",
     "description":"control (25%): статус кво\r\nmath_rage (25%): повышаем вероятность выдачи математических курсов\r\nextended_regular (25%): увеличиваем число квестов до 5 предметов\r\nfree (25%): статус кво для докатки нового варианта теста\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4286185535\/v2",
@@ -9301,6 +9361,7 @@
   },
   {
     "ab_test_id":2020,
+    "name":"quiz_for_allinclusive_2324",
     "start_date":"2024-04-09",
     "end_date":"2024-06-27",
     "description":"Продаем новую игру пользователям, которые купили самый большой пакет ВнУ",
@@ -9417,6 +9478,7 @@
   },
   {
     "ab_test_id":2032,
+    "name":"np_aftercard_courses_2324",
     "start_date":"2024-04-09",
     "end_date":"2024-05-14",
     "description":"Если у юзера есть премы по мат, рус, окр, то после решения карточки по школьному предмету (мат, рус, окр, англ) показываем экран, предлагающий попробовать допкурсы\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4305682737\/v2\r\n",
@@ -9533,6 +9595,7 @@
   },
   {
     "ab_test_id":2035,
+    "name":"cards_english_1_grade",
     "start_date":"2024-04-04",
     "end_date":"2024-06-01",
     "description":"аб-тест с новыми первыми карточками английского в 1 классе.",
@@ -9649,6 +9712,7 @@
   },
   {
     "ab_test_id":2036,
+    "name":"cards_english_2_grade",
     "start_date":"2024-04-04",
     "end_date":"2024-06-01",
     "description":"аб-тест с новыми первыми карточками английского во 2 классе",
@@ -9765,6 +9829,7 @@
   },
   {
     "ab_test_id":2037,
+    "name":"discount_school_subject_2324",
     "start_date":"2024-04-11",
     "end_date":"2024-05-14",
     "description":"Даем скидки за покупку 2 и более школьных предметов, акция ограничена и действует до конца мая",
@@ -9881,6 +9946,7 @@
   },
   {
     "ab_test_id":2040,
+    "name":"banner_to_app",
     "start_date":"2024-04-11",
     "end_date":"2024-06-25",
     "description":"Перевод пользователей из мобильного веба в приложении посредством баннера",
@@ -9997,6 +10063,7 @@
   },
   {
     "ab_test_id":2046,
+    "name":"herocastles_forall",
     "start_date":"2024-04-10",
     "end_date":"2024-06-16",
     "description":"Проверяли гипотезу - соревнование с захватом территорий на карте задрайвит детей больше заниматься и повысит конверсию. Гипотеза проверена, плюсовая, раскатываемся больше и смотрим долгосрок",
@@ -10165,6 +10232,7 @@
   },
   {
     "ab_test_id":2047,
+    "name":"farmshop_math",
     "start_date":"2024-04-11",
     "end_date":"2024-06-13",
     "description":"Релиз новой версии Умножай урожай",
@@ -10281,6 +10349,7 @@
   },
   {
     "ab_test_id":2051,
+    "name":"herocastles_dragon",
     "start_date":"2024-04-12",
     "end_date":"2024-06-30",
     "description":"Проверяем гипотезу - реклама “Героев и Замков” приведет больше учеников в игру, что повлияет на arpu",
@@ -10397,6 +10466,7 @@
   },
   {
     "ab_test_id":2052,
+    "name":"olymp_reward_booster_eng2404",
     "start_date":"2024-04-16",
     "end_date":"2024-05-15",
     "description":"тест по добавлению бустера в награждении олимпиады ",
@@ -10513,6 +10583,7 @@
   },
   {
     "ab_test_id":2055,
+    "name":"np_navbar_2324_old",
     "start_date":"2024-05-20",
     "end_date":"2024-06-30",
     "description":"Гипотеза\r\nЕсли мы добавим мобильный навбар, то юзерам будет удобнее пользоваться сайтом в мобильном вебе.\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4332093750",
@@ -10629,6 +10700,7 @@
   },
   {
     "ab_test_id":2057,
+    "name":"marathon_pets",
     "start_date":"2024-04-23",
     "end_date":"2024-08-28",
     "description":"Питомец-тамагочи, как в Инглиш пете и Коте Томе, забустит активность и покупки детей",
@@ -10745,6 +10817,7 @@
   },
   {
     "ab_test_id":2058,
+    "name":"summer_active_teacher_2024",
     "start_date":"2024-05-30",
     "end_date":"2024-11-30",
     "description":"летний рейтинг АУ",
@@ -10861,6 +10934,7 @@
   },
   {
     "ab_test_id":2060,
+    "name":"weekend_affect_2324",
     "start_date":"2024-05-15",
     "end_date":"2024-07-02",
     "description":"Полностью отключаем викенды у группы пользователей",
@@ -10977,6 +11051,7 @@
   },
   {
     "ab_test_id":2061,
+    "name":"star_league",
     "start_date":"2024-05-02",
     "end_date":"2024-07-08",
     "description":"технический тест новой игры \"Лига звёзд\". Будем смотреть на увлекательность игры.\r\n\r\n",
@@ -11093,6 +11168,7 @@
   },
   {
     "ab_test_id":2067,
+    "name":"product_descriptions_2324",
     "start_date":"2024-05-15",
     "end_date":"2024-06-20",
     "description":"Добавляем описание курсов в бандле,  чтобы пользователю было проще принять решение о покупке самого большого пакета",
@@ -11209,6 +11285,7 @@
   },
   {
     "ab_test_id":2070,
+    "name":"np_summerbundle_2324",
     "start_date":"2024-05-28",
     "end_date":"2024-06-13",
     "description":"Если мы добавим летний пакет с уроками репетиторов от Тетрики, то это повысит конверсию в покупку в летний период\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4370104418",
@@ -11377,6 +11454,7 @@
   },
   {
     "ab_test_id":2074,
+    "name":"trigger_uchi_otvet",
     "start_date":"2024-05-30",
     "end_date":"2024-08-31",
     "description":"Тест триггера о заходе пользователя на сайт https:\/\/uchi.ru\/otvety.",
@@ -11493,6 +11571,7 @@
   },
   {
     "ab_test_id":2076,
+    "name":"farmshop_tutor",
     "start_date":"2024-06-06",
     "end_date":"2024-07-05",
     "description":"Релиз “Жесткий туториал“ в игре “Чумовая ферма”",
@@ -11609,6 +11688,7 @@
   },
   {
     "ab_test_id":2087,
+    "name":"np_tutorsvnu_2425",
     "start_date":"2024-08-14",
     "end_date":"2024-09-30",
     "description":"Если мы добавим 5 занятий с репетиторами в годовой “Все на Учи”, то это перераспределит покупки в его сторону и повысит средний чек.\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4487774209",
@@ -11725,6 +11805,7 @@
   },
   {
     "ab_test_id":2095,
+    "name":"ltc2425_schools",
     "start_date":"2024-07-24",
     "end_date":"2025-07-18",
     "description":"Глобальный контроль по школам на 24-25 учебный год",
@@ -11841,6 +11922,7 @@
   },
   {
     "ab_test_id":2096,
+    "name":"marathon_robosumo",
     "start_date":"2024-07-26",
     "end_date":"2025-07-02",
     "description":"Гипотеза фичи: Если мы дадим детям внутри класса общую цель, связанную с победой\/соревнованием над кем-то и призом за эту победу, то вырастим процент активных в классе, количество больших классов, АРПУ за счет роста активных ",
@@ -11957,6 +12039,7 @@
   },
   {
     "ab_test_id":2097,
+    "name":"ltc2425_students",
     "start_date":"2024-07-30",
     "end_date":"2025-07-18",
     "description":"глобальный контроль по студентам",
@@ -12073,6 +12156,7 @@
   },
   {
     "ab_test_id":2098,
+    "name":"ltc_content_2425_classbooks",
     "start_date":"2024-07-31",
     "end_date":"2025-07-14",
     "description":"долгосрочный контроль контента",
@@ -12189,6 +12273,7 @@
   },
   {
     "ab_test_id":2099,
+    "name":"ltc_content_2425_students",
     "start_date":"2024-08-01",
     "end_date":"2025-07-14",
     "description":"Долгосрочный контроль контента по студентам",
@@ -12305,6 +12390,7 @@
   },
   {
     "ab_test_id":2102,
+    "name":"np_hpretest_2425",
     "start_date":"2024-08-07",
     "end_date":"2024-10-23",
     "description":"Ухудшающий тест Пути Героя:\r\n- Тесты Пути Героя выгорали и в итоге не давали статзначимого роста\r\n- Все таргетные группы Пути Героя имели fullscreen – перемешан эффект фичи и ее уникального промоушена",
@@ -12421,6 +12507,7 @@
   },
   {
     "ab_test_id":2103,
+    "name":"ltc_olymp_2425_classbooks",
     "start_date":"2024-07-31",
     "end_date":"2025-07-13",
     "description":"Долгосрочный контроль Олимпиад по классбукам (только b2t)",
@@ -12537,6 +12624,7 @@
   },
   {
     "ab_test_id":2104,
+    "name":"ltc_olymp_2425_students",
     "start_date":"2024-07-31",
     "end_date":"2025-07-13",
     "description":"Долгосрочный контроль Олимпиад по студентам (все студенты)",
@@ -12653,6 +12741,7 @@
   },
   {
     "ab_test_id":2107,
+    "name":"cards_old_no_congrat",
     "start_date":"2024-08-06",
     "end_date":"2024-09-30",
     "description":"хотим убрать анимацию переката фрукта на конграте в конце каждой генерации",
@@ -12769,6 +12858,7 @@
   },
   {
     "ab_test_id":2109,
+    "name":"price_increase_2425_old",
     "start_date":"2024-08-14",
     "end_date":"2025-05-31",
     "description":"Тест повышения цен на школьные предметы и пакеты + добавление нового пакета ",
@@ -13093,6 +13183,7 @@
   },
   {
     "ab_test_id":2110,
+    "name":"timely_tasks_main_page",
     "start_date":"2024-09-02",
     "end_date":"2025-04-01",
     "description":"виклики на главной",
@@ -13209,6 +13300,7 @@
   },
   {
     "ab_test_id":2111,
+    "name":"cards_old_no_mistake_2grade",
     "start_date":"2024-08-07",
     "end_date":"2024-09-30",
     "description":"хотим узнать как сам факт отсутствие доп генераций влияет на опыт ребенка ",
@@ -13325,6 +13417,7 @@
   },
   {
     "ab_test_id":2112,
+    "name":"cards_old_no_mistake_3grade",
     "start_date":"2024-08-07",
     "end_date":"2024-09-30",
     "description":"хотим узнать как сам факт отсутствие доп генераций влияет на опыт ребенка ",
@@ -13441,6 +13534,7 @@
   },
   {
     "ab_test_id":2113,
+    "name":"cards_problem_1grade",
     "start_date":"2024-08-07",
     "end_date":"2024-09-30",
     "description":"хотим узнать как решение технических, ux и методических проблем влияет на опыт ребенка. 1 класс - 7 карточек.",
@@ -13557,6 +13651,7 @@
   },
   {
     "ab_test_id":2114,
+    "name":"cards_problem_2grade",
     "start_date":"2024-08-07",
     "end_date":"2024-09-30",
     "description":"хотим узнать как решение технических, ux и методических проблем влияет на опыт ребенка. 2 класс - 16 карточек.",
@@ -13673,6 +13768,7 @@
   },
   {
     "ab_test_id":2115,
+    "name":"cards_problem_3grade",
     "start_date":"2024-08-07",
     "end_date":"2024-09-30",
     "description":"хотим узнать как решение технических, ux и методических проблем влияет на опыт ребенка. 3 класс - 16 карточек.",
@@ -13789,6 +13885,7 @@
   },
   {
     "ab_test_id":2118,
+    "name":"np_aihelper_tech_2425",
     "start_date":"2024-09-12",
     "end_date":"2024-12-04",
     "description":"Добавляем голосовой помощник в ЛК Ученика\r\nhttps:\/\/uchiru2.atlassian.net\/wiki\/spaces\/OXACR\/pages\/4537417754",
@@ -14009,6 +14106,7 @@
   },
   {
     "ab_test_id":2119,
+    "name":"word_play_paywall",
     "start_date":"2024-08-08",
     "end_date":"2024-09-15",
     "description":"Тест новых точек входа в пейвол и резерв для следующего теста.",
@@ -14177,6 +14275,7 @@
   },
   {
     "ab_test_id":2121,
+    "name":"old_price_warning_2425",
     "start_date":"2024-08-14",
     "end_date":"2024-10-20",
     "description":"Коммуникации, в которых напоминаем, что можно успеть купить по старой цене ",
@@ -14293,6 +14392,176 @@
   },
   {
     "ab_test_id":2123,
+    "name":"herocastles_bot",
+    "start_date":"2024-08-13",
+    "end_date":"2024-09-18",
+    "description":"Сравнение 3 групп ГиЗ vs ГиЗ + яйца vs ГиЗ + яйца + бот.",
+    "conclusion":null,
+    "result_label":"control",
+    "metrics_values":{
+      "arpu_control":46.061899,
+      "arppu_control":3980.464494,
+      "cr_control":0.011572,
+      "f1_step0_control":null,
+      "f1_step1_control":null,
+      "f1_step2_control":null,
+      "f1_step3_control":null,
+      "f1_step4_control":null,
+      "f1_step5_control":null,
+      "actdaysvisit_control":null,
+      "actdayscards_control":null,
+      "ccr_math_control":null,
+      "ccr_russian_control":null,
+      "ccr_english_control":null,
+      "ccr_environment_control":null,
+      "ccr_informatics_control":null,
+      "arpau_control":null,
+      "revenue_control":null,
+      "all_inc_share_users_control":null,
+      "content_started_control":null,
+      "f2_step0_control":null,
+      "f2_step1_control":null,
+      "f2_step2_control":null,
+      "f2_step3_control":null,
+      "f2_step4_control":null,
+      "f2_step5_control":null,
+      "arpu_target1":44.484449,
+      "arppu_target1":3924.252146,
+      "cr_target1":0.011336,
+      "f1_step0_target1":null,
+      "f1_step1_target1":null,
+      "f1_step2_target1":null,
+      "f1_step3_target1":null,
+      "f1_step4_target1":null,
+      "f1_step5_target1":null,
+      "actdaysvisit_target1":null,
+      "actdayscards_target1":null,
+      "ccr_math_target1":null,
+      "ccr_russian_target1":null,
+      "ccr_english_target1":null,
+      "ccr_environment_target1":null,
+      "ccr_informatics_target1":null,
+      "arpau_target1":null,
+      "revenue_target1":null,
+      "all_inc_share_users_target1":null,
+      "content_started_target1":null,
+      "f2_step0_target1":null,
+      "f2_step1_target1":null,
+      "f2_step2_target1":null,
+      "f2_step3_target1":null,
+      "f2_step4_target1":null,
+      "f2_step5_target1":null,
+      "arpu_target2":44.999246,
+      "arppu_target2":3947.056777,
+      "cr_target2":0.011401,
+      "f1_step0_target2":null,
+      "f1_step1_target2":null,
+      "f1_step2_target2":null,
+      "f1_step3_target2":null,
+      "f1_step4_target2":null,
+      "f1_step5_target2":null,
+      "actdaysvisit_target2":null,
+      "actdayscards_target2":null,
+      "ccr_math_target2":null,
+      "ccr_russian_target2":null,
+      "ccr_english_target2":null,
+      "ccr_environment_target2":null,
+      "ccr_informatics_target2":null,
+      "arpau_target2":null,
+      "revenue_target2":null,
+      "all_inc_share_users_target2":null,
+      "content_started_target2":null,
+      "f2_step0_target2":null,
+      "f2_step1_target2":null,
+      "f2_step2_target2":null,
+      "f2_step3_target2":null,
+      "f2_step4_target2":null,
+      "f2_step5_target2":null
+    },
+    "metrics_p_values":{
+      "arpu_pval_control":null,
+      "arppu_pval_control":null,
+      "cr_pval_control":null,
+      "f1_step0_pval_control":null,
+      "f1_step1_pval_control":null,
+      "f1_step2_pval_control":null,
+      "f1_step3_pval_control":null,
+      "f1_step4_pval_control":null,
+      "f1_step5_pval_control":null,
+      "actdaysvisit_pval_control":null,
+      "actdayscards_pval_control":null,
+      "ccr_math_pval_control":null,
+      "ccr_russian_pval_control":null,
+      "ccr_english_pval_control":null,
+      "ccr_environment_pval_control":null,
+      "ccr_informatics_pval_control":null,
+      "arpau_pval_control":null,
+      "revenue_pval_control":null,
+      "all_inc_share_users_pval_control":null,
+      "content_started_pval_control":null,
+      "f2_step0_pval_control":null,
+      "f2_step1_pval_control":null,
+      "f2_step2_pval_control":null,
+      "f2_step3_pval_control":null,
+      "f2_step4_pval_control":null,
+      "f2_step5_pval_control":null,
+      "arpu_pval_target1":0.002595,
+      "arppu_pval_target1":0.017697,
+      "cr_pval_target1":0.037093,
+      "f1_step0_pval_target1":null,
+      "f1_step1_pval_target1":null,
+      "f1_step2_pval_target1":null,
+      "f1_step3_pval_target1":null,
+      "f1_step4_pval_target1":null,
+      "f1_step5_pval_target1":null,
+      "actdaysvisit_pval_target1":null,
+      "actdayscards_pval_target1":null,
+      "ccr_math_pval_target1":null,
+      "ccr_russian_pval_target1":null,
+      "ccr_english_pval_target1":null,
+      "ccr_environment_pval_target1":null,
+      "ccr_informatics_pval_target1":null,
+      "arpau_pval_target1":null,
+      "revenue_pval_target1":null,
+      "all_inc_share_users_pval_target1":null,
+      "content_started_pval_target1":null,
+      "f2_step0_pval_target1":null,
+      "f2_step1_pval_target1":null,
+      "f2_step2_pval_target1":null,
+      "f2_step3_pval_target1":null,
+      "f2_step4_pval_target1":null,
+      "f2_step5_pval_target1":null,
+      "arpu_pval_target2":0.042058,
+      "arppu_pval_target2":0.157097,
+      "cr_pval_target2":0.128593,
+      "f1_step0_pval_target2":null,
+      "f1_step1_pval_target2":null,
+      "f1_step2_pval_target2":null,
+      "f1_step3_pval_target2":null,
+      "f1_step4_pval_target2":null,
+      "f1_step5_pval_target2":null,
+      "actdaysvisit_pval_target2":null,
+      "actdayscards_pval_target2":null,
+      "ccr_math_pval_target2":null,
+      "ccr_russian_pval_target2":null,
+      "ccr_english_pval_target2":null,
+      "ccr_environment_pval_target2":null,
+      "ccr_informatics_pval_target2":null,
+      "arpau_pval_target2":null,
+      "revenue_pval_target2":null,
+      "all_inc_share_users_pval_target2":null,
+      "content_started_pval_target2":null,
+      "f2_step0_pval_target2":null,
+      "f2_step1_pval_target2":null,
+      "f2_step2_pval_target2":null,
+      "f2_step3_pval_target2":null,
+      "f2_step4_pval_target2":null,
+      "f2_step5_pval_target2":null
+    }
+  },
+  {
+    "ab_test_id":2123,
+    "name":"herocastles_bot",
     "start_date":"2024-08-13",
     "end_date":"2024-09-18",
     "description":"Сравнение 3 групп ГиЗ vs ГиЗ + яйца vs ГиЗ + яйца + бот.",
@@ -14460,175 +14729,8 @@
     }
   },
   {
-    "ab_test_id":2123,
-    "start_date":"2024-08-13",
-    "end_date":"2024-09-18",
-    "description":"Сравнение 3 групп ГиЗ vs ГиЗ + яйца vs ГиЗ + яйца + бот.",
-    "conclusion":null,
-    "result_label":"control",
-    "metrics_values":{
-      "arpu_control":46.061899,
-      "arppu_control":3980.464494,
-      "cr_control":0.011572,
-      "f1_step0_control":null,
-      "f1_step1_control":null,
-      "f1_step2_control":null,
-      "f1_step3_control":null,
-      "f1_step4_control":null,
-      "f1_step5_control":null,
-      "actdaysvisit_control":null,
-      "actdayscards_control":null,
-      "ccr_math_control":null,
-      "ccr_russian_control":null,
-      "ccr_english_control":null,
-      "ccr_environment_control":null,
-      "ccr_informatics_control":null,
-      "arpau_control":null,
-      "revenue_control":null,
-      "all_inc_share_users_control":null,
-      "content_started_control":null,
-      "f2_step0_control":null,
-      "f2_step1_control":null,
-      "f2_step2_control":null,
-      "f2_step3_control":null,
-      "f2_step4_control":null,
-      "f2_step5_control":null,
-      "arpu_target1":44.484449,
-      "arppu_target1":3924.252146,
-      "cr_target1":0.011336,
-      "f1_step0_target1":null,
-      "f1_step1_target1":null,
-      "f1_step2_target1":null,
-      "f1_step3_target1":null,
-      "f1_step4_target1":null,
-      "f1_step5_target1":null,
-      "actdaysvisit_target1":null,
-      "actdayscards_target1":null,
-      "ccr_math_target1":null,
-      "ccr_russian_target1":null,
-      "ccr_english_target1":null,
-      "ccr_environment_target1":null,
-      "ccr_informatics_target1":null,
-      "arpau_target1":null,
-      "revenue_target1":null,
-      "all_inc_share_users_target1":null,
-      "content_started_target1":null,
-      "f2_step0_target1":null,
-      "f2_step1_target1":null,
-      "f2_step2_target1":null,
-      "f2_step3_target1":null,
-      "f2_step4_target1":null,
-      "f2_step5_target1":null,
-      "arpu_target2":44.999246,
-      "arppu_target2":3947.056777,
-      "cr_target2":0.011401,
-      "f1_step0_target2":null,
-      "f1_step1_target2":null,
-      "f1_step2_target2":null,
-      "f1_step3_target2":null,
-      "f1_step4_target2":null,
-      "f1_step5_target2":null,
-      "actdaysvisit_target2":null,
-      "actdayscards_target2":null,
-      "ccr_math_target2":null,
-      "ccr_russian_target2":null,
-      "ccr_english_target2":null,
-      "ccr_environment_target2":null,
-      "ccr_informatics_target2":null,
-      "arpau_target2":null,
-      "revenue_target2":null,
-      "all_inc_share_users_target2":null,
-      "content_started_target2":null,
-      "f2_step0_target2":null,
-      "f2_step1_target2":null,
-      "f2_step2_target2":null,
-      "f2_step3_target2":null,
-      "f2_step4_target2":null,
-      "f2_step5_target2":null
-    },
-    "metrics_p_values":{
-      "arpu_pval_control":null,
-      "arppu_pval_control":null,
-      "cr_pval_control":null,
-      "f1_step0_pval_control":null,
-      "f1_step1_pval_control":null,
-      "f1_step2_pval_control":null,
-      "f1_step3_pval_control":null,
-      "f1_step4_pval_control":null,
-      "f1_step5_pval_control":null,
-      "actdaysvisit_pval_control":null,
-      "actdayscards_pval_control":null,
-      "ccr_math_pval_control":null,
-      "ccr_russian_pval_control":null,
-      "ccr_english_pval_control":null,
-      "ccr_environment_pval_control":null,
-      "ccr_informatics_pval_control":null,
-      "arpau_pval_control":null,
-      "revenue_pval_control":null,
-      "all_inc_share_users_pval_control":null,
-      "content_started_pval_control":null,
-      "f2_step0_pval_control":null,
-      "f2_step1_pval_control":null,
-      "f2_step2_pval_control":null,
-      "f2_step3_pval_control":null,
-      "f2_step4_pval_control":null,
-      "f2_step5_pval_control":null,
-      "arpu_pval_target1":0.002595,
-      "arppu_pval_target1":0.017697,
-      "cr_pval_target1":0.037093,
-      "f1_step0_pval_target1":null,
-      "f1_step1_pval_target1":null,
-      "f1_step2_pval_target1":null,
-      "f1_step3_pval_target1":null,
-      "f1_step4_pval_target1":null,
-      "f1_step5_pval_target1":null,
-      "actdaysvisit_pval_target1":null,
-      "actdayscards_pval_target1":null,
-      "ccr_math_pval_target1":null,
-      "ccr_russian_pval_target1":null,
-      "ccr_english_pval_target1":null,
-      "ccr_environment_pval_target1":null,
-      "ccr_informatics_pval_target1":null,
-      "arpau_pval_target1":null,
-      "revenue_pval_target1":null,
-      "all_inc_share_users_pval_target1":null,
-      "content_started_pval_target1":null,
-      "f2_step0_pval_target1":null,
-      "f2_step1_pval_target1":null,
-      "f2_step2_pval_target1":null,
-      "f2_step3_pval_target1":null,
-      "f2_step4_pval_target1":null,
-      "f2_step5_pval_target1":null,
-      "arpu_pval_target2":0.042058,
-      "arppu_pval_target2":0.157097,
-      "cr_pval_target2":0.128593,
-      "f1_step0_pval_target2":null,
-      "f1_step1_pval_target2":null,
-      "f1_step2_pval_target2":null,
-      "f1_step3_pval_target2":null,
-      "f1_step4_pval_target2":null,
-      "f1_step5_pval_target2":null,
-      "actdaysvisit_pval_target2":null,
-      "actdayscards_pval_target2":null,
-      "ccr_math_pval_target2":null,
-      "ccr_russian_pval_target2":null,
-      "ccr_english_pval_target2":null,
-      "ccr_environment_pval_target2":null,
-      "ccr_informatics_pval_target2":null,
-      "arpau_pval_target2":null,
-      "revenue_pval_target2":null,
-      "all_inc_share_users_pval_target2":null,
-      "content_started_pval_target2":null,
-      "f2_step0_pval_target2":null,
-      "f2_step1_pval_target2":null,
-      "f2_step2_pval_target2":null,
-      "f2_step3_pval_target2":null,
-      "f2_step4_pval_target2":null,
-      "f2_step5_pval_target2":null
-    }
-  },
-  {
     "ab_test_id":2124,
+    "name":"ltc_teacher_2425_schools",
     "start_date":"2024-08-16",
     "end_date":"2025-07-14",
     "description":"Долгосрочный контроль команд учителя 2024-2025 учебный год по школам",
@@ -14745,6 +14847,7 @@
   },
   {
     "ab_test_id":2127,
+    "name":"active_teacher_students_reactivation",
     "start_date":"2024-09-02",
     "end_date":"2025-04-01",
     "description":"sc",
@@ -14861,6 +14964,7 @@
   },
   {
     "ab_test_id":2131,
+    "name":"english_pet_iap",
     "start_date":"2024-08-15",
     "end_date":"2024-09-30",
     "description":"Фейковый Магазин в Английском со зверятами. Сравнение цен 99 и199 рублей.",
@@ -14977,6 +15081,7 @@
   },
   {
     "ab_test_id":2132,
+    "name":"parent_email_verification_b2t_2425",
     "start_date":"2024-08-15",
     "end_date":"2025-01-24",
     "description":"Верифицируем почты из ЛК ученика.",
@@ -15145,6 +15250,7 @@
   },
   {
     "ab_test_id":2137,
+    "name":"minimum_minimorum_24",
     "start_date":"2024-08-29",
     "end_date":"2024-10-20",
     "description":"Суть: Растим активное ядро класса и АРПУ на класс с помощью приза, который прогрессирует, когда ходишь-решаешь и увядает, когда не ходишь и не решаешь ",
@@ -15261,6 +15367,7 @@
   },
   {
     "ab_test_id":2140,
+    "name":"marathon_pets_autumn24",
     "start_date":"2024-09-03",
     "end_date":"2024-10-20",
     "description":"Перезапуск питомца на осень со старой механикой (кормление за яйца)",
@@ -15377,6 +15484,7 @@
   },
   {
     "ab_test_id":2143,
+    "name":"https_jira_vk_team_browse_cback_1935",
     "start_date":"2024-08-21",
     "end_date":"2024-11-30",
     "description":"Тестируем на работоспособность игр. На 25% аудитории.",
@@ -15493,6 +15601,7 @@
   },
   {
     "ab_test_id":2152,
+    "name":"olymp_tetrika",
     "start_date":"2024-08-26",
     "end_date":"2024-10-05",
     "description":"АБ тест с Тетрикой (УчиДома) в начале сезона 24\/25. Стратает с олимпиады \"Информатика 2024\"",
@@ -15609,6 +15718,7 @@
   },
   {
     "ab_test_id":2154,
+    "name":"marathon_leagues_2024",
     "start_date":"2024-08-26",
     "end_date":"2024-12-27",
     "description":"-",
@@ -15777,6 +15887,7 @@
   },
   {
     "ab_test_id":2161,
+    "name":"mobile_push_prolongation_0924",
     "start_date":"2024-08-30",
     "end_date":"2024-09-12",
     "description":"Сегмент с премом по 4+ школьным предметам. Хотим отправлять пуши в мобильное приложение с предложением продлить текущую подписку",
@@ -15893,6 +16004,7 @@
   },
   {
     "ab_test_id":2162,
+    "name":"mobile_push_freq_0924",
     "start_date":"2024-08-30",
     "end_date":"2024-10-15",
     "description":"Сегмент с премом по 3 или менее школьным предметам. Хотим перепроверить, влияет ли кол-во пушей на выручку. Будем пробовать отправлять 2 пуша на выходных вместо 1",
@@ -16009,6 +16121,7 @@
   },
   {
     "ab_test_id":2166,
+    "name":"presents_for_all_inc_2425",
     "start_date":"2024-09-03",
     "end_date":"2024-09-25",
     "description":"Подарки за покупку, в 1-ом таргете даем дополнительные яйца (не меняем логику коммуникаций фичи “Яйца за покупку”), во 2-ом дарим Игры Умов на 7 дней",
@@ -16177,6 +16290,7 @@
   },
   {
     "ab_test_id":2172,
+    "name":"middle_autumn_24_old",
     "start_date":"2024-09-10",
     "end_date":"2024-12-31",
     "description":"большой осенний тест, в котором планируется тестировать сразу 5 фичей:\r\n- бандлы на платежке\r\n- бандлы + каталог на платежке (+ статистика?)\r\n- редизайн ЛК ученика\r\n- Интерактивные уроки\r\n- (неточно) платные попытки",
@@ -16501,6 +16615,7 @@
   },
   {
     "ab_test_id":2181,
+    "name":"np_slider_2425",
     "start_date":"2024-09-17",
     "end_date":"2024-10-24",
     "description":"Если мы сделаем слайдер фичей активности на главной, то пользователи будут их находить также эффективно, как и с отображением в виде “стопки”.\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1274751547",
@@ -16617,6 +16732,7 @@
   },
   {
     "ab_test_id":2182,
+    "name":"upsale_relaunch_2425",
     "start_date":"2024-09-16",
     "end_date":"2024-11-25",
     "description":"Перезапускаем допродажу с 1-2 премов с новыми ценами",
@@ -16733,6 +16849,7 @@
   },
   {
     "ab_test_id":2184,
+    "name":"olymp_quest_2425",
     "start_date":"2024-09-16",
     "end_date":"2024-11-16",
     "description":"Сквозной квест-онбординг для реактивированных юзеров",
@@ -16953,6 +17070,7 @@
   },
   {
     "ab_test_id":2187,
+    "name":"rpg_programming_price2k",
     "start_date":"2024-09-17",
     "end_date":"2024-12-31",
     "description":"Хотим проверить, как повлияет цена продукта Герои программирования на конверсию в платеж ",
@@ -17069,6 +17187,7 @@
   },
   {
     "ab_test_id":2192,
+    "name":"1st_grade_onboarding_autumn24",
     "start_date":"2024-10-03",
     "end_date":"2024-10-24",
     "description":"Онбординг для первоклассников\r\nГипотеза:\r\nдети-первоклассники (по юиксам) не понимают киллер-фичу платформы (марафон) в первую сессию, из-за этого мы недостаточно доносим им ценность\r\nПри этом новые 1 класс приносят 40% осени, те являются самым жирным классом\r\nЕсли мы объясним им ценность платформы прям в первую сессию, то вырастим конверсию в покупку и АРПУ по новым 1классникам",
@@ -17237,6 +17356,7 @@
   },
   {
     "ab_test_id":2193,
+    "name":"marathon_prizes_autumn24",
     "start_date":"2024-09-24",
     "end_date":"2024-10-21",
     "description":"Весенний розыгрыш призов приносил +20, можем повторить осенью\r\n\r\nA\/B - классика\r\n\r\nC - полный таргет в регионах (2, 23, 52, 61, 66) по просьбе CRM",
@@ -17353,6 +17473,7 @@
   },
   {
     "ab_test_id":2197,
+    "name":"cards_cosmoquest_three_zero",
     "start_date":"2024-09-19",
     "end_date":"2024-11-10",
     "description":"Сократив время прохождения KK за счет ускорения анимаций, сокращения кликов и UX-изменений мы повыим конверсию ученика в покупку на 3,5%.\r\ncontrol —50%\r\ntarget — 50%",
@@ -17469,6 +17590,7 @@
   },
   {
     "ab_test_id":2198,
+    "name":"mobile_push_second_child_freq_2024",
     "start_date":"2024-09-20",
     "end_date":"2024-11-11",
     "description":"Сегмент с премом по 4 или более школьным предметам. Хотим перепроверить, влияет ли кол-во пушей на выручку. Будем пробовать отправлять 2 пуша на выходных вместо 1",
@@ -17585,6 +17707,7 @@
   },
   {
     "ab_test_id":2208,
+    "name":"olymp_roads2409_tetrika",
     "start_date":"2024-09-23",
     "end_date":"2024-11-01",
     "description":"АБ тест с Тетрикой (УчиДома) в БД 2024",
@@ -17701,6 +17824,7 @@
   },
   {
     "ab_test_id":2214,
+    "name":"metaverse_and_herocastles",
     "start_date":"2024-09-26",
     "end_date":"2024-11-22",
     "description":"Смотрим, какая из мета игр дает больший прирост в ARPU (герои и звмки, легенды завров или две игры вместе)",
@@ -17869,6 +17993,7 @@
   },
   {
     "ab_test_id":2218,
+    "name":"word_play_newbattle",
     "start_date":"2024-09-27",
     "end_date":"2024-11-01",
     "description":"Тест фичи в Хранителях слов. target (группа с новой боевкой+новый пейвол),\r\ncontrol (группа со старой боевкой+новый пейвол),\r\nlong_control (аудитория без игры)",
@@ -17985,6 +18110,7 @@
   },
   {
     "ab_test_id":2230,
+    "name":"cards_autosound_v2",
     "start_date":"2024-10-02",
     "end_date":"2024-11-10",
     "description":"Краткое писание фичи\r\nЕсли озвучить заголовки заданий голосом это улучшит понимание сути заданий и упростит взаимодействие детей с ними, что позитивно повлияет на решение о покупке.\r\n\r\ncontrol - 50% (без изменений)\r\ntarget - 50% (автоозвучка)",
@@ -18101,6 +18227,7 @@
   },
   {
     "ab_test_id":2233,
+    "name":"price_increase_2425_mid",
     "start_date":"2024-10-02",
     "end_date":"2024-12-31",
     "description":"Технический тест для распределение групп по схемам теста повышения цен (test)",
@@ -18321,6 +18448,7 @@
   },
   {
     "ab_test_id":2256,
+    "name":"np_diamonds_old_2425",
     "start_date":"2024-10-18",
     "end_date":"2025-02-06",
     "description":"Добавляем новый продукт – виртуальная валюта Алмаз \r\n\r\nАлмаз позволяет купить виртуальные товары, которые делают пользовательский опыт интереснее и разнообразнее\r\n\r\nФича появляется СПУСТЯ 3 ДНЯ ПОСЛЕ ПЕРВОГО ЛОГИНА\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1288377884",
@@ -18437,6 +18565,7 @@
   },
   {
     "ab_test_id":2259,
+    "name":"vpr_4grade_2425",
     "start_date":"2024-10-15",
     "end_date":"2024-12-18",
     "description":"Для пользователей из 4 класса дополнительно подсвечиваем наличие ВПР",
@@ -18553,6 +18682,7 @@
   },
   {
     "ab_test_id":2262,
+    "name":"librarium_preparation_score",
     "start_date":"2024-11-13",
     "end_date":"2025-02-28",
     "description":"AB тест фичи \"Баллы за подготовку\" в Подготовку к уроку.",
@@ -18721,6 +18851,7 @@
   },
   {
     "ab_test_id":2271,
+    "name":"word_play_paywall_new",
     "start_date":"2024-10-18",
     "end_date":"2024-12-01",
     "description":"Гипотеза: если переставим paywall с 10 уровня на 5\/15 уровень, то вырастим конверсию из увидевших плашку в купившие на 50%, потому что трафика на 5 уровне больше\r\n\r\ncontrol (paywall на 10 lvl), target_1 (paywall на 5 lvl), long_control (нет игры)",
@@ -18837,6 +18968,7 @@
   },
   {
     "ab_test_id":2273,
+    "name":"1st_grade_onboarding_autumn24_90",
     "start_date":"2024-10-21",
     "end_date":"2025-07-02",
     "description":"Онбординг для первоклассников раскатывается на 90.\r\nНаследует https:\/\/uchi.ru\/admin\/az_tests\/2192",
@@ -18953,6 +19085,7 @@
   },
   {
     "ab_test_id":2274,
+    "name":"moscow_increase_2425",
     "start_date":"2024-10-21",
     "end_date":"2025-04-09",
     "description":"Поднимаем цены в Москве на 20 и 30 процентов",
@@ -19121,6 +19254,7 @@
   },
   {
     "ab_test_id":2281,
+    "name":"score_spb_2425",
     "start_date":"2024-10-22",
     "end_date":"2024-11-08",
     "description":"Назначаем богатый скор для пользователей в Санкт-Петербурге",
@@ -19237,6 +19371,7 @@
   },
   {
     "ab_test_id":2282,
+    "name":"yakubovich",
     "start_date":"2024-11-08",
     "end_date":"2025-01-31",
     "description":"поле чудес",
@@ -19353,6 +19488,7 @@
   },
   {
     "ab_test_id":2288,
+    "name":"olymp_quest_ba_2425",
     "start_date":"2024-10-29",
     "end_date":"2024-12-31",
     "description":"Сквозной квест-онбординг для реактивированных юзеров (реактивированный= был хотя бы 1 заход в ЛК в прошлом учебном году). Нужно выполнить карточные задания и олимпиаду, чтобы получить суперприз- много яиц. Это второй запуск таких квестов",
@@ -19469,6 +19605,7 @@
   },
   {
     "ab_test_id":2294,
+    "name":"edu_courses_increase_2425",
     "start_date":"2024-10-30",
     "end_date":"2025-04-09",
     "description":"поднимаем цену на развивающие курсы на 20%",
@@ -19585,6 +19722,7 @@
   },
   {
     "ab_test_id":2295,
+    "name":"push_helloween_1024",
     "start_date":"2024-10-31",
     "end_date":"2024-11-07",
     "description":"Тестируем тематический пуш в честь хеллоувина (в контроль уйдет обычный пуш про акцию)",
@@ -19701,6 +19839,7 @@
   },
   {
     "ab_test_id":2307,
+    "name":"star_arena_less_free_games",
     "start_date":"2024-11-07",
     "end_date":"2024-12-31",
     "description":"Наблюдаем высокий ретеншн в Арене Звёзд\r\nНо при этом низкую конверсию в покупку\r\nГипотеза:  Детям нравится игра, они хотят играть ещё. Но у них нет необходимости в платной версии - двух раундов в день достаточно.\r\nЕсли уменьшить бесплатное игровое время вдвое, конверсия в покупку игры возрастёт\r\n\r\nВ таргете теста ребёнку будет доступен 1 бесплатный игоровой раунд в день, после прохождения всех туториалов, после прохождения четвёртого раунда",
@@ -19817,6 +19956,7 @@
   },
   {
     "ab_test_id":2312,
+    "name":"grisha_homeworks_eggs_autumn24",
     "start_date":"2024-11-11",
     "end_date":"2025-07-11",
     "description":"H: Яйца за марафон усилят эффект от ДЗ от Гриши.\r\n\r\nДобавляем дополнительно награду яйцами за выполнение ДЗ от Гриши:\r\n- Первый выполнивший получает 40 баллов\r\n- Все за выполнение получают 15 баллов",
@@ -19933,6 +20073,7 @@
   },
   {
     "ab_test_id":2315,
+    "name":"upsale_new_formula_5_subj2425",
     "start_date":"2024-11-12",
     "end_date":"2025-01-31",
     "description":"Корректировка формулы допродажи для 5 предметов",
@@ -20049,6 +20190,7 @@
   },
   {
     "ab_test_id":2324,
+    "name":"cards_awards_teaser",
     "start_date":"2024-12-04",
     "end_date":"2025-01-15",
     "description":"Если мы будем показывать \"Тизер наград\" для новых первоклассников,\r\nто увеличим COR (completion rate воронки с новыми карточками) на 10%,\r\nпотому что это позволит мотивировать ученика на завершение карточки",
@@ -20165,6 +20307,7 @@
   },
   {
     "ab_test_id":2330,
+    "name":"olymp_quest_90_new_2425",
     "start_date":"2024-11-20",
     "end_date":"2025-05-31",
     "description":"Сквозной тест квестов на классы, которые были зареганы с 1 августа 2024 года",
@@ -20281,6 +20424,7 @@
   },
   {
     "ab_test_id":2331,
+    "name":"olymp_quest_90_old_2425",
     "start_date":"2024-11-20",
     "end_date":"2025-06-05",
     "description":"Сквозной квест-онбординг для реактивированных юзеров (реактивированный= был хотя бы 1 заход в ЛК в прошлом учебном году)",
@@ -20397,6 +20541,7 @@
   },
   {
     "ab_test_id":2332,
+    "name":"homework_egg_timer",
     "start_date":"2024-11-25",
     "end_date":"2025-02-28",
     "description":"Тест убывающего таймера в домашках: сообщаем учителю, что чем раньше дети решают ДЗ, тем больше яиц они получают",
@@ -20513,6 +20658,7 @@
   },
   {
     "ab_test_id":2333,
+    "name":"eggs_for_active_teacher_scores_restart",
     "start_date":"2024-11-22",
     "end_date":"2025-02-28",
     "description":"Яйца за виклики, перезапуск",
@@ -20629,6 +20775,7 @@
   },
   {
     "ab_test_id":2334,
+    "name":"mobile_entrance_bonus_app",
     "start_date":"2024-12-06",
     "end_date":"2025-02-26",
     "description":"Получение награды за первый вход в приложение, для повышения позиции в рейтинге марафона",
@@ -20745,6 +20892,7 @@
   },
   {
     "ab_test_id":2335,
+    "name":"first_offer_for_old_upd_90_2425",
     "start_date":"2024-11-21",
     "end_date":"2025-06-05",
     "description":"Тест first_offer_for_old_upd_2425 на двух неделях растит ARPU на +7.7% -->Раскатываем фичу на 90% до конца учебного года, чтобы масштабировать эффект и замерить долгосрочный эффект",
@@ -20913,6 +21061,7 @@
   },
   {
     "ab_test_id":2345,
+    "name":"personal_sale_for_price_increase_2425",
     "start_date":"2024-12-04",
     "end_date":"2025-05-31",
     "description":"Заинтересовать пользователей, у которых повысилась цена, покупкой Все на Учи по старой цене.",
@@ -21029,6 +21178,7 @@
   },
   {
     "ab_test_id":2348,
+    "name":"olymp_safenet2411_tetrika",
     "start_date":"2024-11-29",
     "end_date":"2025-01-01",
     "description":"Тетрика в БИ 2024 (safenet2411)\r\n",
@@ -21145,6 +21295,7 @@
   },
   {
     "ab_test_id":2381,
+    "name":"gam_new_year_tree",
     "start_date":"2024-12-09",
     "end_date":"2024-12-26",
     "description":"Создать лендинг с картой елок в городе - одна елка принадлежит одному классу (подписан какой класс), чем больше карточек решил класс, тем больше игрушек\/огонечков на елке. Это соревновательная механика на классы Будем пушить на этот лендинг учителей и учеников. Сам тест раздаем на школы, метки таргета навешиваем на учеников и учителей.\r\nНа что это повлияет:\r\n- активация учеников (KR2)\r\n- MAU-3\r\n- реактивация учителей\r\n- ARPU",
@@ -21261,6 +21412,7 @@
   },
   {
     "ab_test_id":2382,
+    "name":"np_aihelper2_2425",
     "start_date":"2024-12-10",
     "end_date":"2025-05-31",
     "description":"Добавляем возможность распознать задачу по фотографии учебника в диалог в ЛК Ученика\r\nДобавляем голосовой помощник в плеер карточек\r\nДобавляем возможность помощнику \"видеть\" задание в плеере и помогать его решать\r\n\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1348622454",
@@ -21377,6 +21529,7 @@
   },
   {
     "ab_test_id":2390,
+    "name":"marathon_prizes_winter2425",
     "start_date":"2024-12-09",
     "end_date":"2025-07-02",
     "description":"Розыгрыши успешны (весенний тест, осенний тест). Плато по осени +5-6 процентов АРПУ. Ставим на поток ежемесячно. Оставляем 10% для контроля",
@@ -21493,6 +21646,7 @@
   },
   {
     "ab_test_id":2396,
+    "name":"word_play_missions",
     "start_date":"2024-12-16",
     "end_date":"2024-12-31",
     "description":"Добавляем в игру миссии, которые дают ценные призы, они стимулируют игрока продолжать играть за пейволом т.к. там далее призы еще ценнее",
@@ -21609,6 +21763,7 @@
   },
   {
     "ab_test_id":2400,
+    "name":"otvety_widget_student",
     "start_date":"2024-12-24",
     "end_date":"2025-01-26",
     "description":"Тест ИИ виджет на авторизованных пользователей Учи.Ответы.",
@@ -21725,6 +21880,7 @@
   },
   {
     "ab_test_id":2403,
+    "name":"points_for_teacher_invitation_in_app",
     "start_date":"2025-01-27",
     "end_date":"2025-03-10",
     "description":"Фича \"Баллы за добавление учителей\" в приложении",
@@ -21841,6 +21997,7 @@
   },
   {
     "ab_test_id":2406,
+    "name":"olymp_math2501_tetrika",
     "start_date":"2025-01-13",
     "end_date":"2025-03-18",
     "description":"АБ тест в тетрикой в математике 2025 (math2501)",
@@ -21957,6 +22114,7 @@
   },
   {
     "ab_test_id":2412,
+    "name":"farmshop_marathon_congrat",
     "start_date":"2025-01-21",
     "end_date":"2025-04-22",
     "description":"Если добавим конграт и баллы марафона, то увеличим денежные метрики",
@@ -22073,6 +22231,7 @@
   },
   {
     "ab_test_id":2413,
+    "name":"classmates_social_proof_2425_v1",
     "start_date":"2025-01-21",
     "end_date":"2025-05-31",
     "description":"Выносить имена детей, которые совершили покупку, в сошиал пруф",
@@ -22189,6 +22348,7 @@
   },
   {
     "ab_test_id":2414,
+    "name":"np_diamonds_booster_2425",
     "start_date":"2025-01-28",
     "end_date":"2025-03-17",
     "description":"Увеличиваем ценность Алмазам\r\nБустер продается за Алмазы в разделе с основными курсами\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1411400790",
@@ -22305,6 +22465,7 @@
   },
   {
     "ab_test_id":2418,
+    "name":"word_play_paywall_for_parents",
     "start_date":"2025-01-29",
     "end_date":"2025-03-09",
     "description":"Хранители слов: тест с новым пейволом для родителей",
@@ -22421,6 +22582,7 @@
   },
   {
     "ab_test_id":2419,
+    "name":"herocastles_outclass_match",
     "start_date":"2025-02-05",
     "end_date":"2025-03-09",
     "description":"тест Героев и Замков в новой версии с матчингом вне класса",
@@ -22537,6 +22699,7 @@
   },
   {
     "ab_test_id":2425,
+    "name":"cards_vpr_beads",
     "start_date":"2025-02-04",
     "end_date":"2025-03-05",
     "description":"Новая версия ВПР с paywall и бусинами даст прирост в cPU и ARPU",
@@ -22653,6 +22816,7 @@
   },
   {
     "ab_test_id":2431,
+    "name":"np_diamonds_2425",
     "start_date":"2025-02-10",
     "end_date":"2025-06-30",
     "description":"Создаем тест 90\/10 от теста 50\/50: np_diamonds_2425 - https:\/\/uchi.ru\/admin\/az_tests\/2256  \r\n\r\nhttps:\/\/jira.vk.team\/browse\/SHERST-806",
@@ -22769,6 +22933,7 @@
   },
   {
     "ab_test_id":2432,
+    "name":"olymp_env2502_discount",
     "start_date":"2025-02-07",
     "end_date":"2025-04-08",
     "description":"В Окружайке 2025 после прохождения олимпиады даем 10% промокод на ВнУ и баннер с переводом на страницу оплаты.",
@@ -22885,6 +23050,7 @@
   },
   {
     "ab_test_id":2435,
+    "name":"bundle_till_september_2425",
     "start_date":"2025-02-21",
     "end_date":"2025-04-04",
     "description":"Cоздаем пакет, который действует с момента запуска и до 1 сентября, данный пакет не продливается",
@@ -23053,6 +23219,7 @@
   },
   {
     "ab_test_id":2436,
+    "name":"limited_promo_codes_2425",
     "start_date":"2025-02-17",
     "end_date":"2025-05-31",
     "description":"Показываем промик, который действует только 24 часа",
@@ -23221,6 +23388,7 @@
   },
   {
     "ab_test_id":2442,
+    "name":"family_prizes_shop_25",
     "start_date":"2025-02-17",
     "end_date":"2025-07-02",
     "description":"Магазин Подарков \"Семейное Дело\"\r\nРеанимируем коины и даем долгосрочную цель студентам в виде подарков, которые можно приобрести за коины (даются за решение карточек)",
@@ -23441,6 +23609,7 @@
   },
   {
     "ab_test_id":2477,
+    "name":"mobile_invite_parent",
     "start_date":"2025-02-19",
     "end_date":"2025-02-27",
     "description":"В приложении появляется возможность отправить приглашение родителю и получить за это награду.",
@@ -23557,6 +23726,7 @@
   },
   {
     "ab_test_id":2484,
+    "name":"analyt_test_score_v1_2425",
     "start_date":"2025-02-26",
     "end_date":"2025-05-31",
     "description":"Сравниваем эффективность распределения меток бедные\/богатые в двух моделях",
@@ -23673,6 +23843,7 @@
   },
   {
     "ab_test_id":2485,
+    "name":"middle_hamster_spring25_schools",
     "start_date":"2025-02-26",
     "end_date":"2025-05-31",
     "description":"Тест Хомяка (весна 2025) на школы",
@@ -23841,6 +24012,7 @@
   },
   {
     "ab_test_id":2486,
+    "name":"mobile_entrance_booster_app",
     "start_date":"2025-03-26",
     "end_date":"2025-05-31",
     "description":"За первую установку приложения пользователь получит бустер яиц марафона, пользователь может получить награду только 1 раз. Если у него уже есть приложение, все равно может забрать награду за первый вход с момента попадания в таргет группу теста. ",
@@ -23957,6 +24129,7 @@
   },
   {
     "ab_test_id":2487,
+    "name":"middle_hamster_spring25",
     "start_date":"2025-02-26",
     "end_date":"2025-05-31",
     "description":"Тест Хомяка (весна 2025) на студентов",
@@ -24125,6 +24298,7 @@
   },
   {
     "ab_test_id":2489,
+    "name":"turbo_25",
     "start_date":"2025-02-26",
     "end_date":"2025-07-02",
     "description":"Запуск фичи турборежима",
@@ -24241,6 +24415,7 @@
   },
   {
     "ab_test_id":2490,
+    "name":"mobile_invite_parent_v3",
     "start_date":"2025-02-27",
     "end_date":"2025-04-06",
     "description":"В приложении появляется возможность отправить приглашение родителю и получить за это награду.",
@@ -24357,6 +24532,7 @@
   },
   {
     "ab_test_id":2497,
+    "name":"school_subjects_correction_2425",
     "start_date":"2025-03-04",
     "end_date":"2025-06-19",
     "description":"Проверяем реакцию пользователей на отсутствие отдельных школьных премов и измененную Только Школу (убираем программирование и снижаем цену)",
@@ -24577,6 +24753,7 @@
   },
   {
     "ab_test_id":2500,
+    "name":"low_price_bundle_2425_v1",
     "start_date":"2025-03-10",
     "end_date":"2025-05-31",
     "description":"Запускаем предложение по пакету \"Все на учи\", сроком действия до 31 августа, по очень низкой цене",
@@ -24693,6 +24870,7 @@
   },
   {
     "ab_test_id":2506,
+    "name":"np_diamonds_trajectory_2425",
     "start_date":"2025-03-18",
     "end_date":"2025-04-23",
     "description":"Даем возможность купить уроки (траекторию) за алмазы\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1477554511",
@@ -24809,6 +24987,7 @@
   },
   {
     "ab_test_id":2510,
+    "name":"hall_of_fame25",
     "start_date":"2025-03-14",
     "end_date":"2025-07-02",
     "description":"АБ-тест hall_of_fame25",
@@ -24977,6 +25156,7 @@
   },
   {
     "ab_test_id":2519,
+    "name":"toy_logic_paywall",
     "start_date":"2025-03-20",
     "end_date":"2025-06-30",
     "description":"Добавление paywall в новый курс \"Игрушечная логика\". Цель теста оценить денежные метрики игры.",
@@ -25093,6 +25273,7 @@
   },
   {
     "ab_test_id":2521,
+    "name":"np_diamonds_banner_2425",
     "start_date":"2025-05-13",
     "end_date":"2025-05-17",
     "description":"Если в последнюю неделю марафона на главный экран на 1 место в слайдер добавить баннер алмазов, то вырастет CR в покупку алмазов на 5% \r\n",
@@ -25209,6 +25390,7 @@
   },
   {
     "ab_test_id":2525,
+    "name":"three_bundles_2425_main",
     "start_date":"2025-03-31",
     "end_date":"2025-06-19",
     "description":"Пересобираем предложение на экране тарифов, добавить дополнительный пакет, сделать средний пакет максимально выгодным",
@@ -25325,6 +25507,7 @@
   },
   {
     "ab_test_id":2526,
+    "name":"mobile_email_accept_v2",
     "start_date":"2025-03-25",
     "end_date":"2025-06-01",
     "description":"Тест для сбора почт и аксептов на рассылки в приложении ",
@@ -25441,6 +25624,7 @@
   },
   {
     "ab_test_id":2529,
+    "name":"artek_contest25",
     "start_date":"2025-03-26",
     "end_date":"2025-05-31",
     "description":"С Артеком коллаба - 25 лучших по баллам детей платформы получат путевки. Считаем, что это задрайвит деньги (но тест 90\/10 на апреле может не прокрасится, поэтому смотрим внимательно и на активность тоже)",
@@ -25557,6 +25741,7 @@
   },
   {
     "ab_test_id":2532,
+    "name":"olymp_growing_egg_class_book",
     "start_date":"2025-03-31",
     "end_date":"2025-06-01",
     "description":"Тест с растущим яйцом соцмехи на КЛАССБУКИ",
@@ -25673,6 +25858,7 @@
   },
   {
     "ab_test_id":2541,
+    "name":"push_parent_section_0425",
     "start_date":"2025-04-02",
     "end_date":"2025-04-16",
     "description":"Тестируем пуш для родителя, в котором ведем в раздел родителя в приложении.",
@@ -25789,6 +25975,7 @@
   },
   {
     "ab_test_id":2551,
+    "name":"herocastles_outclass_match_2",
     "start_date":"2025-04-09",
     "end_date":"2025-05-31",
     "description":"Перезапуск теста",
@@ -25905,6 +26092,7 @@
   },
   {
     "ab_test_id":2552,
+    "name":"low_price_bundle_2425",
     "start_date":"2025-04-10",
     "end_date":"2025-06-19",
     "description":"Запускаем предложение по пакету \"Все на учи\", сроком действия до 31 августа, по очень низкой цене",
@@ -26021,6 +26209,7 @@
   },
   {
     "ab_test_id":2553,
+    "name":"np_diamonds_limit_2425",
     "start_date":"2025-04-18",
     "end_date":"2025-06-30",
     "description":"Если будет создан искусственный дефицит бесплатных алмазов, то этот объем бесплатных алмазов конвертируется в платные. \r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1518249813",
@@ -26137,6 +26326,7 @@
   },
   {
     "ab_test_id":2564,
+    "name":"new_score_v2_2425",
     "start_date":"2025-04-21",
     "end_date":"2025-07-01",
     "description":"Технический тест для назначить меток бедные\/богатые на основании распределения новой модели скора.",
@@ -26409,6 +26599,7 @@
   },
   {
     "ab_test_id":2565,
+    "name":"analyt_test_score_v2_2425",
     "start_date":"2025-04-21",
     "end_date":"2025-07-01",
     "description":"Сравниваем эффективность распределения меток бедные\/богатые в двух моделях",
@@ -26525,6 +26716,7 @@
   },
   {
     "ab_test_id":2567,
+    "name":"push_parent_section_wed_0425",
     "start_date":"2025-04-16",
     "end_date":"2025-04-30",
     "description":"Тестируем пуш для родителя (по средам), в котором ведем в раздел родителя в приложении.",
@@ -26641,6 +26833,7 @@
   },
   {
     "ab_test_id":2568,
+    "name":"low_price_bundle_b2c_msk_2425",
     "start_date":"2025-04-23",
     "end_date":"2025-05-13",
     "description":"Дораскатываем тест низких цен на Москву и b2c",
@@ -26757,6 +26950,7 @@
   },
   {
     "ab_test_id":2569,
+    "name":"three_bundles_theme_upsale_2425_main",
     "start_date":"2025-05-12",
     "end_date":"2025-06-19",
     "description":"Даем пользователям возможность апгрейднуть пакет со скидкой + добавляем тематические пакеты",
@@ -26873,6 +27067,7 @@
   },
   {
     "ab_test_id":2577,
+    "name":"np_pet_rating_2425",
     "start_date":"2025-05-16",
     "end_date":"2025-06-30",
     "description":"Если пользователи начнут видеть уровни Пэтов других пользователей (рейтинг), то это будет стимулировать их на прокачку своего Пэта и увеличивать траты алмазов. \r\nhttps:\/\/confluence.vk.team\/pages\/resumedraft.action?draftId=1548829635&draftShareId=78b19b8d-866b-4941-8007-a2a0e58be70c&",
@@ -26989,6 +27184,7 @@
   },
   {
     "ab_test_id":2580,
+    "name":"mobile_push_wednsday_new",
     "start_date":"2025-04-30",
     "end_date":"2025-05-31",
     "description":"AB тест по пушам",
@@ -27105,6 +27301,7 @@
   },
   {
     "ab_test_id":2581,
+    "name":"alfa_cashback_banner_2425",
     "start_date":"2025-05-07",
     "end_date":"2025-05-31",
     "description":"Показываем баннер со спец предложением при покупке через Альфа Банк",
@@ -27221,6 +27418,7 @@
   },
   {
     "ab_test_id":2582,
+    "name":"aa_test_check_2425",
     "start_date":"2025-05-12",
     "end_date":"2025-06-23",
     "description":"a\/a-тест для проверки работы тестов, запущенных на весеннем трафике ",
@@ -27337,6 +27535,7 @@
   },
   {
     "ab_test_id":2586,
+    "name":"np_diamonds_popup_2425",
     "start_date":"2025-05-29",
     "end_date":"2025-06-30",
     "description":"Если сократить воронку покупки алмазов на 1 шаг, это позволит увеличить CR в покупку алмазов на 5%\r\n\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1581307676",
@@ -27453,6 +27652,7 @@
   },
   {
     "ab_test_id":2587,
+    "name":"mobile_onboarding_parent_v4",
     "start_date":"2025-05-21",
     "end_date":"2025-06-30",
     "description":"при первом заходе в раздел родителя пользователь видит скрин каст с объяснением чем может быть полезен раздел; цель - удержать внимание родителя + зацепить внимание новых",
@@ -27569,6 +27769,7 @@
   },
   {
     "ab_test_id":2589,
+    "name":"classmates_social_proof_2425",
     "start_date":"2025-05-22",
     "end_date":"2025-06-24",
     "description":"Выносить имена детей, которые совершили покупку, в сошиал пруф",
@@ -27685,6 +27886,7 @@
   },
   {
     "ab_test_id":2596,
+    "name":"stop_fullscreen_25",
     "start_date":"2025-05-29",
     "end_date":"2025-12-23",
     "description":"Тест продуктового долга, где мы сокращаем количество прерывающих путь пользователя фичей.\r\n\r\nСейчас, чтобы дойти до целевых действий (например, порешать матешу) пользователю нужно пробраться через десяток фулскрином и поп-апов. Боремся с этим, но смотрим, насколько жертвуем деньгами.",
@@ -27801,6 +28003,7 @@
   },
   {
     "ab_test_id":2662,
+    "name":"cards_first_problem_4grade",
     "start_date":"2025-08-07",
     "end_date":"2025-11-30",
     "description":"если исправить «проблемные» карточки в 4 классе, то это повысит CR",
@@ -27917,6 +28120,7 @@
   },
   {
     "ab_test_id":2667,
+    "name":"video_card_math_upd",
     "start_date":"2025-08-25",
     "end_date":"2025-10-31",
     "description":"хотим протестировать влияние добавления видео в карточных курсах (математика) на ARPU ",
@@ -28085,6 +28289,7 @@
   },
   {
     "ab_test_id":2675,
+    "name":"olymp_prog2508_prize_in_booster",
     "start_date":"2025-09-01",
     "end_date":"2025-09-30",
     "description":"АБ тест с инфо о розыгрыше и призах в Бустере",
@@ -28201,6 +28406,7 @@
   },
   {
     "ab_test_id":2688,
+    "name":"hc_activities_fw25",
     "start_date":"2025-08-19",
     "end_date":"2026-01-21",
     "description":"Технический тест команды Лагерь Героев для отслеживания метрик команды на ОКР",
@@ -28317,6 +28523,7 @@
   },
   {
     "ab_test_id":2691,
+    "name":"mobile_parent_social_proof_v2",
     "start_date":"2025-08-20",
     "end_date":"2025-10-29",
     "description":"добавляем успешную механику сошл пруфа в родительский раздел\r\n\r\n",
@@ -28433,6 +28640,7 @@
   },
   {
     "ab_test_id":2692,
+    "name":"mobile_parent_mistakes_v2",
     "start_date":"2025-08-20",
     "end_date":"2025-12-09",
     "description":"добавляем возможность зайти в школьные предметы и посмотреть прогресс по каждому из них",
@@ -28549,6 +28757,7 @@
   },
   {
     "ab_test_id":2694,
+    "name":"mobile_onboarding_first_visit_parent_v2",
     "start_date":"2025-08-20",
     "end_date":"2026-01-23",
     "description":"при первом заходе в приложение собираем у родителя: почту и телефон, согласие на рассылки, разрешение на пуши, роль девайса. сейчас у 70% пользователей приложения нет почты, повышаем собираемость",
@@ -28665,6 +28874,7 @@
   },
   {
     "ab_test_id":2696,
+    "name":"olymp_prog2508_quest",
     "start_date":"2025-08-25",
     "end_date":"2025-09-30",
     "description":"Онбординг марафонов после олимпиады вместо бустера. 0-4 b2t",
@@ -28781,6 +28991,7 @@
   },
   {
     "ab_test_id":2699,
+    "name":"olymp_prog2508_tetrika_offers",
     "start_date":"2025-08-25",
     "end_date":"2025-09-30",
     "description":"ABC-тест Тетрики. Упращенная регистрация + новый курс\r\n\r\n05.09 11:00 Поменяли на:\r\n30% репетиторский оффер по старому флоу\r\n15% репетиторский оффер с быстрой регой \r\n55% it оффер",
@@ -28949,6 +29160,7 @@
   },
   {
     "ab_test_id":2700,
+    "name":"mobile_onboarding_first_visit_child_v2",
     "start_date":"2025-08-20",
     "end_date":"2025-10-01",
     "description":"Онбординг для ребенка при первом заходе в приложение объясняем ребенку концепцию марафона",
@@ -29065,6 +29277,7 @@
   },
   {
     "ab_test_id":2702,
+    "name":"mobile_bundle_slider",
     "start_date":"2025-08-20",
     "end_date":"2025-11-13",
     "description":"один из 2 вариантов масштабируемой платежки - бандлы в слайдере. В варианте контроля бандлы идут списком",
@@ -29181,6 +29394,7 @@
   },
   {
     "ab_test_id":2703,
+    "name":"mobile_winback_roulette",
     "start_date":"2025-08-20",
     "end_date":"2025-10-30",
     "description":"при попытке выйти с платежного экрана, если рулетка не прокручена, предлагаем испытать удачу и вытащить бонус",
@@ -29297,6 +29511,7 @@
   },
   {
     "ab_test_id":2709,
+    "name":"mobile_parent_olymp_stats",
     "start_date":"2025-08-21",
     "end_date":"2025-12-10",
     "description":"добавляем успешную механику сошл пруфа в родительский раздел",
@@ -29413,6 +29628,7 @@
   },
   {
     "ab_test_id":2710,
+    "name":"mobile_parent_marker_v2",
     "start_date":"2025-08-21",
     "end_date":"2025-10-31",
     "description":"визуально упрощаем работу родителя по определению успехов \/ не успехов ребенка за прошлую неделю",
@@ -29529,6 +29745,7 @@
   },
   {
     "ab_test_id":2712,
+    "name":"marathone_prizes_fw25",
     "start_date":"2025-08-21",
     "end_date":"2026-01-21",
     "description":"Технический тест для розыгрышных механик",
@@ -29645,6 +29862,7 @@
   },
   {
     "ab_test_id":2713,
+    "name":"prizes_prizecatcher_zoomania_sept25",
     "start_date":"2025-08-21",
     "end_date":"2025-09-24",
     "description":"Тест вида розыгрышной механики для Сентября",
@@ -29865,6 +30083,7 @@
   },
   {
     "ab_test_id":2714,
+    "name":"orange_motivation_2526_old",
     "start_date":"2025-08-21",
     "end_date":"2025-11-30",
     "description":"Гипотеза: розыгрыш приза за покупку пакета сконвертирует в покупку даже тех юзеров, кому прямо сейчас не нужен прем (у кого еще действует доступ прошлого года)",
@@ -29981,6 +30200,7 @@
   },
   {
     "ab_test_id":2730,
+    "name":"three_bundles_theme_upsale_2526_old",
     "start_date":"2025-09-01",
     "end_date":"2025-09-30",
     "description":"Даем пользователям с 3 пакетами возможность апгрейднуть пакет со скидкой + заменяем развивающие курсы по-отдельности на тематические пакеты",
@@ -30097,6 +30317,7 @@
   },
   {
     "ab_test_id":2734,
+    "name":"price_ladder_2526_old",
     "start_date":"2025-09-01",
     "end_date":"2026-01-31",
     "description":"Вырастить количество платящих пользователей с минимально подходящей скидкой (лестница цен)",
@@ -30265,6 +30486,7 @@
   },
   {
     "ab_test_id":2746,
+    "name":"hamster_activity_september2025_schools",
     "start_date":"2025-09-03",
     "end_date":"2025-12-16",
     "description":"Тест наследует метки hamster_activity из теста 2744  \r\ntarget_2 - Базовый хомяк+ежедневный выбор предмета\r\ndummy_control - техническая метка, чтобы АЗ-шница не сломалась\r\nПосле 01.10.2025 приняли решение выпилить target_1 (ачивки), target 3 (лиги)",
@@ -30381,6 +30603,7 @@
   },
   {
     "ab_test_id":2750,
+    "name":"hamster_anlt_september2025_schools",
     "start_date":"2025-09-03",
     "end_date":"2025-12-16",
     "description":"Технический тест, который собирает в себе школы ГКГ, школы групп хомяка. Нужен для сравнения групп между собой в одном, удобном месте",
@@ -30705,6 +30928,7 @@
   },
   {
     "ab_test_id":2753,
+    "name":"middle_content_monetization_1",
     "start_date":"2025-09-04",
     "end_date":"2026-02-10",
     "description":"Берем учебник и тестируем его монетизацию:\r\n- control: видят в каталоге автодомашки и карточки без учебника\r\n- target_1: видят в каталоге автодомашки, карточки, а также учебник и его базовую монетизацию (2 бусины за параграф)\r\n- target_2: видят в каталоге автодомашки, карточки, а также учебник и его новую монетизацию (5 бусин за параграф)",
@@ -30873,6 +31097,7 @@
   },
   {
     "ab_test_id":2759,
+    "name":"push_second_child_comeback_0925",
     "start_date":"2025-09-12",
     "end_date":"2025-10-06",
     "description":"Тестируем возврат пушей \"второго ребенка\" (пуши продления) на родителей 0-11 с 4+ школьными предметами. Во время викенда на этот сегмент в таргет будем отправлять пуши продления, а в контроле отправок пушей не будет (сейчас не отправляем пуши на этот сегмент).",
@@ -30989,6 +31214,7 @@
   },
   {
     "ab_test_id":2765,
+    "name":"middle_mnz_paywall_tariffs_redesign_norm_students",
     "start_date":"2025-10-22",
     "end_date":"2025-12-31",
     "description":"Тест монетизации 5-11 новая платежка и пэйволл. Ученики НЕ системных (норм) школ",
@@ -31105,6 +31331,7 @@
   },
   {
     "ab_test_id":2766,
+    "name":"middle_mnz_paywall_tariffs_redesign_system_students",
     "start_date":"2025-10-22",
     "end_date":"2025-12-31",
     "description":"Тест монетизации 5-11 новая платежка и пэйволл. Ученики системных школ",
@@ -31221,6 +31448,7 @@
   },
   {
     "ab_test_id":2771,
+    "name":"np_reactivant_onboarding_2526_old",
     "start_date":"2025-09-10",
     "end_date":"2025-10-09",
     "description":"Онбординг реактиванта\r\n- таргет B бустер + next card \r\n- таргет С бустер + выбор из 4 предметов\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1676913542",
@@ -31389,6 +31617,7 @@
   },
   {
     "ab_test_id":2774,
+    "name":"save_card_checkbox_2526",
     "start_date":"2025-09-09",
     "end_date":"2025-12-31",
     "description":"Новый чекбокс автопродления, который сменяет описание \"продлевать автоматически\" на \"сохранить карту для будущих платежей\"",
@@ -31505,6 +31734,7 @@
   },
   {
     "ab_test_id":2782,
+    "name":"mobile_parent_stories",
     "start_date":"2025-09-16",
     "end_date":"2026-01-19",
     "description":"добавляем сторис в разделе родителя",
@@ -31621,6 +31851,7 @@
   },
   {
     "ab_test_id":2784,
+    "name":"mobile_profile_payment_button",
     "start_date":"2025-09-16",
     "end_date":"2025-11-13",
     "description":"подсвечиваем кнопку тарифов в профиле",
@@ -31737,6 +31968,7 @@
   },
   {
     "ab_test_id":2794,
+    "name":"middle_mnz_grisha_motivator",
     "start_date":"2025-09-16",
     "end_date":"2025-12-31",
     "description":"Тест МНЗ 5-11. Чат бот с Гришей, раздача на учеников НЕ сист (норм) школ",
@@ -31905,6 +32137,7 @@
   },
   {
     "ab_test_id":2800,
+    "name":"prizes_prizecatcher_zoomania_oct25",
     "start_date":"2025-09-19",
     "end_date":"2025-10-19",
     "description":"Тест вида розыгрышной механики для Октября",
@@ -32125,6 +32358,7 @@
   },
   {
     "ab_test_id":2803,
+    "name":"mobile_slider_cat_v2",
     "start_date":"2025-09-19",
     "end_date":"2025-11-13",
     "description":"редизайн главного экрана (добавляем слайдер и первы слайдом выводим кота, вторым - магазин алмазов). перезапуск так как 1 запустили ошибочно рано",
@@ -32241,6 +32475,7 @@
   },
   {
     "ab_test_id":2804,
+    "name":"mobile_auto_promo_code_v2",
     "start_date":"2025-09-22",
     "end_date":"2026-01-19",
     "description":"подставляем промокод сразу, если он получен из лутбокса",
@@ -32357,6 +32592,7 @@
   },
   {
     "ab_test_id":2810,
+    "name":"np_preschool_promo_2526_old",
     "start_date":"2025-09-23",
     "end_date":"2025-10-17",
     "description":"Промоблоки \"Учи.ру для дошкольника\"\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1705208823",
@@ -32473,6 +32709,7 @@
   },
   {
     "ab_test_id":2821,
+    "name":"sunlight_promo_2526",
     "start_date":"2025-09-28",
     "end_date":"2026-02-10",
     "description":"Вырастить количество платящих пользователей за счет совместной акции с Sunlight",
@@ -32589,6 +32826,7 @@
   },
   {
     "ab_test_id":2822,
+    "name":"universal_upsale_2526_old",
     "start_date":"2025-10-08",
     "end_date":"2026-01-31",
     "description":"Вырастить количество платящих пользователей за счет предоставления скидок на пакеты и бандлы с предметами, которые уже частично есть у пользователя",
@@ -32705,6 +32943,7 @@
   },
   {
     "ab_test_id":2826,
+    "name":"for_ab_tester_middle_mnz_diff_prices_all_students",
     "start_date":"2025-09-30",
     "end_date":"2025-11-30",
     "description":"Тех тест для анализатора АБ тестов, тест мнз дифф ЦО 5-11.  Тут ВСЕ УЧЕНИКИ теста дифф цо (сист+ несист) ",
@@ -32925,6 +33164,7 @@
   },
   {
     "ab_test_id":2827,
+    "name":"for_ab_tester_middle_mnz_diff_prices_only_norm_students",
     "start_date":"2025-09-30",
     "end_date":"2025-11-30",
     "description":"Тех тест для анализатора АБ тестов, тест мнз дифф ЦО 5-11. Тут только ОБЫЧНЫЕ УЧЕНИКИ дифф цо (только несист)",
@@ -33145,6 +33385,7 @@
   },
   {
     "ab_test_id":2829,
+    "name":"mobile_homework_reminder",
     "start_date":"2025-10-01",
     "end_date":"2026-01-19",
     "description":"в разделе родителя есть возможность нажать кнопку - напомнить о выданном ДЗ. После нажатия ребенок видит, что текущие выданные ДЗ на контроле у родителя.",
@@ -33261,6 +33502,7 @@
   },
   {
     "ab_test_id":2831,
+    "name":"mobile_banner_tutors_v3",
     "start_date":"2025-10-01",
     "end_date":"2026-01-19",
     "description":"промо-баннер репетиторов в разделе родителя",
@@ -33377,6 +33619,7 @@
   },
   {
     "ab_test_id":2833,
+    "name":"mobile_push_accept_chat",
     "start_date":"2025-10-02",
     "end_date":"2026-01-19",
     "description":"В разделе чатов появляется баннер с запросом на отправку пушей. Появляется только в том случае, если у пользователя отключены пуши. ТОЛЬКО iOS",
@@ -33493,6 +33736,7 @@
   },
   {
     "ab_test_id":2839,
+    "name":"cards_kr_2grade",
     "start_date":"2025-10-03",
     "end_date":"2025-12-31",
     "description":"если добавить КР в школьную математику, то это повысит CR в покупку",
@@ -33609,6 +33853,7 @@
   },
   {
     "ab_test_id":2840,
+    "name":"cards_kr_3grade",
     "start_date":"2025-10-03",
     "end_date":"2025-11-30",
     "description":"если добавить КР в школьную математику, то это повысит CR в покупку",
@@ -33725,6 +33970,7 @@
   },
   {
     "ab_test_id":2841,
+    "name":"cards_kr_4grade",
     "start_date":"2025-10-03",
     "end_date":"2025-11-30",
     "description":"если добавить КР в школьную математику, то это повысит CR в покупку",
@@ -33841,6 +34087,7 @@
   },
   {
     "ab_test_id":2842,
+    "name":"new_shop_karavan_25",
     "start_date":"2025-10-06",
     "end_date":"2026-01-09",
     "description":"Перезапуск магазинчика \"семейное дело\" с весны 2025 на олимпиадном трафе",
@@ -33957,6 +34204,7 @@
   },
   {
     "ab_test_id":2843,
+    "name":"np_magnet_first_grade_2526_old",
     "start_date":"2025-10-08",
     "end_date":"2025-10-13",
     "description":"Тест для 1 класса c магнитом\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1676913542",
@@ -34073,6 +34321,7 @@
   },
   {
     "ab_test_id":2844,
+    "name":"np_first_grade_promo_2526",
     "start_date":"2025-10-08",
     "end_date":"2025-11-09",
     "description":"Промоблоки \"Учи.ру для 1 класса\"\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1705208823",
@@ -34189,6 +34438,7 @@
   },
   {
     "ab_test_id":2845,
+    "name":"np_reactivant_point_popup_2526",
     "start_date":"2025-10-08",
     "end_date":"2025-11-09",
     "description":"Marathon_point_pop_up для реактиванта\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1735224965",
@@ -34305,6 +34555,7 @@
   },
   {
     "ab_test_id":2846,
+    "name":"np_newtasks_paywall_2526",
     "start_date":"2025-10-08",
     "end_date":"2025-11-30",
     "description":"Пейволл с новизной для 1-4 класса. 1 класс добавили с 21.10.25 в 16:15\r\n\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1755170271",
@@ -34473,6 +34724,7 @@
   },
   {
     "ab_test_id":2853,
+    "name":"np_magnet_first_grade_2526",
     "start_date":"2025-10-14",
     "end_date":"2026-01-31",
     "description":"Тест для 1 класса c магнитом\r\nПЕРЕРАЗДАЧА 90\/10\r\nhttps:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1676913542",
@@ -34589,6 +34841,7 @@
   },
   {
     "ab_test_id":2857,
+    "name":"cards_eng_tetr_1",
     "start_date":"2025-10-14",
     "end_date":"2025-11-30",
     "description":"добавление баннера в курс английского с переходом на лендинг вводного урока не снизит конверсию в покупку self-learning курсов и не повлияет негативно на активность пользователей на платформе",
@@ -34705,6 +34958,7 @@
   },
   {
     "ab_test_id":2858,
+    "name":"cards_eng_tetr_2",
     "start_date":"2025-10-14",
     "end_date":"2025-11-30",
     "description":"добавление баннера в курс английского с переходом на лендинг вводного урока не снизит конверсию в покупку self-learning курсов и не повлияет негативно на активность пользователей на платформе",
@@ -34821,6 +35075,7 @@
   },
   {
     "ab_test_id":2859,
+    "name":"cards_eng_tetr_3",
     "start_date":"2025-10-14",
     "end_date":"2025-11-30",
     "description":"добавление баннера в курс английского с переходом на лендинг вводного урока не снизит конверсию в покупку self-learning курсов и не повлияет негативно на активность пользователей на платформе",
@@ -34937,6 +35192,7 @@
   },
   {
     "ab_test_id":2860,
+    "name":"cards_eng_tetr_4",
     "start_date":"2025-10-14",
     "end_date":"2025-11-30",
     "description":"добавление баннера в курс английского с переходом на лендинг вводного урока не снизит конверсию в покупку self-learning курсов и не повлияет негативно на активность пользователей на платформе",
@@ -35053,6 +35309,7 @@
   },
   {
     "ab_test_id":2863,
+    "name":"olymp_quest_21_vs_3_2526",
     "start_date":"2025-10-16",
     "end_date":"2026-01-20",
     "description":"Тестируем включение олимпийского квеста для новых юзеров\r\nПоявление фичи на 21й день жизни vs Появление фичи на 3й день жизни",
@@ -35169,6 +35426,7 @@
   },
   {
     "ab_test_id":2864,
+    "name":"prizes_prizecatcher_zoomania_nov25",
     "start_date":"2025-10-16",
     "end_date":"2025-11-30",
     "description":"Тест вида розыгрышной механики для ноября с приоритетом Зверомании",
@@ -35441,6 +35699,7 @@
   },
   {
     "ab_test_id":2865,
+    "name":"scratch_start_2",
     "start_date":"2025-10-16",
     "end_date":"2025-10-31",
     "description":"Расширяем к-во пользователей вместе с обновлением (игра Scratch).",
@@ -35609,6 +35868,7 @@
   },
   {
     "ab_test_id":2879,
+    "name":"mobile_scoring",
     "start_date":"2025-10-24",
     "end_date":"2026-01-19",
     "description":"новый тип статистики в разделе родителя, который показывает степень усвоения материала ребенком",
@@ -35725,6 +35985,7 @@
   },
   {
     "ab_test_id":2882,
+    "name":"mobile_push_paywall",
     "start_date":"2025-10-27",
     "end_date":"2025-11-13",
     "description":"большие охваты пушей в приложении, проверка гипотезы - родитель не в курсе, что ребенок достиг пейвола",
@@ -35841,6 +36102,7 @@
   },
   {
     "ab_test_id":2886,
+    "name":"mobile_new_push",
     "start_date":"2025-10-28",
     "end_date":"2026-01-31",
     "description":"Увеличиваем частоту отправок маркетинговых пушей, добавляем пуш по будням раз в неделю",
@@ -35957,6 +36219,7 @@
   },
   {
     "ab_test_id":2887,
+    "name":"mobile_magneto",
     "start_date":"2025-10-28",
     "end_date":"2025-11-06",
     "description":"при заходе в приложение показываем бустер-магнит ",
@@ -36073,6 +36336,7 @@
   },
   {
     "ab_test_id":2888,
+    "name":"mobile_parent_paywall",
     "start_date":"2025-10-28",
     "end_date":"2026-01-31",
     "description":"добавляем информацию о количестве пейволов, которые видел ребенок в раздел родителя",
@@ -36189,6 +36453,7 @@
   },
   {
     "ab_test_id":2889,
+    "name":"uchi_pro_fullscreen_2526",
     "start_date":"2025-10-28",
     "end_date":"2026-02-27",
     "description":"Через фуллскрин записываем полных платников на бесплатные занятия с репетиторами в двух вариантах:\r\n\r\n1) Через форму записи без прогрева\r\n2) С прогревом через мини диагностику и ИИ подбор репетиторов",
@@ -36357,6 +36622,7 @@
   },
   {
     "ab_test_id":2891,
+    "name":"mobile_short_bundle_cart_v3",
     "start_date":"2025-10-28",
     "end_date":"2025-11-25",
     "description":"укороченный вариант корзины для бандла. ПЕРЕЗАПУСК",
@@ -36473,6 +36739,7 @@
   },
   {
     "ab_test_id":2894,
+    "name":"np_quests_targeting_v3_2526",
     "start_date":"2025-10-30",
     "end_date":"2025-12-30",
     "description":"Тест с квестами",
@@ -36641,6 +36908,7 @@
   },
   {
     "ab_test_id":2896,
+    "name":"prog_master_difficulty_1grade",
     "start_date":"2026-02-04",
     "end_date":"2026-03-15",
     "description":"Хотим проверить, как каждый из классов себя поведет, так как в теории эффект может быть разным. Сам контент рассчитан на 3-4 класс (и сложность делалась под них), но не отрицаем, что положительное влияние на CR может быть вообще в каждом из классов, 1-2 в том числе",
@@ -36757,6 +37025,7 @@
   },
   {
     "ab_test_id":2897,
+    "name":"prog_master_difficulty_2grade",
     "start_date":"2026-02-04",
     "end_date":"2026-03-15",
     "description":"Хотим проверить, как каждый из классов себя поведет, так как в теории эффект может быть разным. Сам контент рассчитан на 3-4 класс (и сложность делалась под них), но не отрицаем, что положительное влияние на CR может быть вообще в каждом из классов, 1-2 в том числе",
@@ -36873,6 +37142,7 @@
   },
   {
     "ab_test_id":2898,
+    "name":"prog_master_difficulty_3grade",
     "start_date":"2026-02-04",
     "end_date":"2026-03-15",
     "description":"Хотим проверить, как каждый из классов себя поведет, так как в теории эффект может быть разным. Сам контент рассчитан на 3-4 класс (и сложность делалась под них), но не отрицаем, что положительное влияние на CR может быть вообще в каждом из классов, 1-2 в том числе",
@@ -36989,6 +37259,7 @@
   },
   {
     "ab_test_id":2899,
+    "name":"prog_master_difficulty_4grade",
     "start_date":"2026-02-04",
     "end_date":"2026-03-15",
     "description":"Хотим проверить, как каждый из классов себя поведет, так как в теории эффект может быть разным. Сам контент рассчитан на 3-4 класс (и сложность делалась под них), но не отрицаем, что положительное влияние на CR может быть вообще в каждом из классов, 1-2 в том числе\r\n",
@@ -37105,6 +37376,7 @@
   },
   {
     "ab_test_id":2900,
+    "name":"hall_of_fame_nov25",
     "start_date":"2025-10-31",
     "end_date":"2026-01-12",
     "description":"Видели рост 1-го класса в первом тесте https:\/\/jira.vk.team\/browse\/HC-1877\r\n\r\nОстается метка Б, где пользователю показывают ТОП-3 настоящего марафона",
@@ -37221,6 +37493,7 @@
   },
   {
     "ab_test_id":2902,
+    "name":"olymp_dv2511_tetrika",
     "start_date":"2025-11-06",
     "end_date":"2026-02-07",
     "description":"АБ тест Тетрика для сегментации",
@@ -37337,6 +37610,7 @@
   },
   {
     "ab_test_id":2913,
+    "name":"tetrika_free_users",
     "start_date":"2025-11-06",
     "end_date":"2025-12-31",
     "description":"Суть теста: мы хотим начать показывать виджет Тетрики в ряде курсов юзерам, у которых нет према по этому курсу. Тест позволяет убедиться, что таким действием мы не роняем свою выручку. ",
@@ -37453,6 +37727,7 @@
   },
   {
     "ab_test_id":2915,
+    "name":"prizes_prizecatcher_zoomania_dec25",
     "start_date":"2025-11-10",
     "end_date":"2025-12-07",
     "description":"Тест вида розыгрышной механики для декабря с приоритетом Зверомании. Наследует метки ноября.",
@@ -37725,6 +38000,7 @@
   },
   {
     "ab_test_id":2919,
+    "name":"video_card_math_2",
     "start_date":"2026-01-15",
     "end_date":"2026-02-28",
     "description":"хотим протестировать влияние добавления видео в карточных курсах ( математика) на ARPU (перетест, стоимость видео уменьшилась с 5 до 1 бусины)",
@@ -37841,6 +38117,7 @@
   },
   {
     "ab_test_id":2920,
+    "name":"mobile_dynamic_paywall",
     "start_date":"2025-11-12",
     "end_date":"2025-11-25",
     "description":"добавляем в дизайн пейвола преимущества полного доступа для ребенка, добавляем автоозвучку на экране",
@@ -37957,6 +38234,7 @@
   },
   {
     "ab_test_id":2921,
+    "name":"mobile_dynamic_paywall_timer",
     "start_date":"2025-11-12",
     "end_date":"2026-01-23",
     "description":"добавляем в дизайн пейвола преимущества полного доступа для ребенка, добавляем автоозвучку и таймер на экране",
@@ -38073,6 +38351,7 @@
   },
   {
     "ab_test_id":2922,
+    "name":"mobile_promo",
     "start_date":"2025-11-12",
     "end_date":"2026-01-31",
     "description":"добавляем в слайдер на главно новый слайд с промо розыгрыша",
@@ -38189,6 +38468,7 @@
   },
   {
     "ab_test_id":2923,
+    "name":"mobile_parent_review_v2",
     "start_date":"2025-11-12",
     "end_date":"2025-12-10",
     "description":"Апгрейдим успешную фичу сошл пруфа и добавляем отзывы от родителей из класса\r\n\r\n",
@@ -38305,6 +38585,7 @@
   },
   {
     "ab_test_id":2924,
+    "name":"mobile_push_paywall_v2",
     "start_date":"2025-11-13",
     "end_date":"2026-01-31",
     "description":"большие охваты пушей в приложении, проверка гипотезы - родитель не в курсе, что ребенок достиг пейвола. перераздача на 90\/10",
@@ -38421,6 +38702,7 @@
   },
   {
     "ab_test_id":2925,
+    "name":"mobile_congrat_upsell",
     "start_date":"2025-11-13",
     "end_date":"2026-01-19",
     "description":"допродажа на конграте после покупки не пакета",
@@ -38537,6 +38819,7 @@
   },
   {
     "ab_test_id":2927,
+    "name":"price_ladder_2526_80_20_old",
     "start_date":"2025-11-13",
     "end_date":"2025-12-25",
     "description":"Перераздача лестницы цен на 80\/20",
@@ -38653,6 +38936,7 @@
   },
   {
     "ab_test_id":2931,
+    "name":"test_plashek",
     "start_date":"2025-11-17",
     "end_date":"2025-12-28",
     "description":"Хотим проверить, как новый порядок плашек повлияет на ARPU, успешным будем считать тест, если он даст статзначимый прирост или статзначимо не ухудшит текущие метрики. Также, если представится возможность, сравнить CR для курсов в обеих группах\r\n\r\n",
@@ -38769,6 +39053,7 @@
   },
   {
     "ab_test_id":2933,
+    "name":"premoquests_2526",
     "start_date":"2025-11-18",
     "end_date":"2026-01-21",
     "description":"Гипотеза:\r\nБазовая:\r\n1) Доступные только полным платникам Прем Квесты, которые позволяют майнить баллы в сверх-количестве и бесконечно каждый день, задрайвят покупки дорого пакета. Это по сути гипотеза о Баттл Пассе, наконец-то\r\n\r\nНо все это скучно, пресно и безыдейно без гипотезы доп:\r\n\r\n2) Бесконечные и сверх-богатые яйцами Прем Квесты имеют обертку из кастомизации\/выбора своего профессионального пути: наш лакшери юзер может не просто бесконечно майнить баллы, а прогрессировать по уровню квеста и решать только квесты с определенным уклоном профы (квест Программиста, квест Ученого, квест Поэта). Наши квесты становятся более фановыми и составными: не просто реши 5 карточек по матеши, а сделай Н в таком предмете, сделай Н в сяком предмете, причем предметы увязаны в один нарратив",
@@ -38885,6 +39170,7 @@
   },
   {
     "ab_test_id":2934,
+    "name":"np_premium_contest_2526",
     "start_date":"2025-11-24",
     "end_date":"2025-12-31",
     "description":"Для проверки влияния наличия\/отсутствия платного турнира мы делаем общий тест 10на90, проверка гипотезы: платные турниры не каннибализируют другие механики.",
@@ -39001,6 +39287,7 @@
   },
   {
     "ab_test_id":2938,
+    "name":"mobile_push_top3",
     "start_date":"2025-11-25",
     "end_date":"2025-12-12",
     "description":"отправка пуша с именами топ-3 в классе",
@@ -39117,6 +39404,7 @@
   },
   {
     "ab_test_id":2939,
+    "name":"mobile_dynamic_paywall_timer_v2",
     "start_date":"2025-11-25",
     "end_date":"2025-12-10",
     "description":"добавляем в дизайн пейвола преимущества полного доступа для ребенка, добавляем автоозвучку и таймер на экране. ПЕРЕЗАПУСК 50\/50 с раскатанным тестом пейвола",
@@ -39233,6 +39521,7 @@
   },
   {
     "ab_test_id":2945,
+    "name":"prizes_prizecatcher_zoomania_jan25",
     "start_date":"2025-12-01",
     "end_date":"2026-01-12",
     "description":"Тест вида розыгрышной механики для января с приоритетом Зверомании. Наследует метки декабря.",
@@ -39401,6 +39690,7 @@
   },
   {
     "ab_test_id":2946,
+    "name":"summer_camp_prize_dec25",
     "start_date":"2025-12-01",
     "end_date":"2026-01-12",
     "description":"Возрождаем тест Артека с Лагерем Жемчужина России. Старый приносил +10 на апреле, вот исходник https:\/\/jira.vk.team\/browse\/HC-1999",
@@ -39517,6 +39807,7 @@
   },
   {
     "ab_test_id":2949,
+    "name":"mobile_login_paywall_parent_share_v2",
     "start_date":"2025-12-02",
     "end_date":"2026-01-19",
     "description":"перезапускаем тест после починки ссылки",
@@ -39633,6 +39924,7 @@
   },
   {
     "ab_test_id":2951,
+    "name":"mobile_crown",
     "start_date":"2025-12-04",
     "end_date":"2026-01-31",
     "description":"подсвечиваем лидеров марафона, чтобы показать их статусность и замотивировать детей",
@@ -39749,6 +40041,7 @@
   },
   {
     "ab_test_id":2954,
+    "name":"congrat_upsale_promo_2526",
     "start_date":"2025-12-15",
     "end_date":"2026-01-20",
     "description":"Предоставить промокод на скидку пакета ВнУ, Продвинутый или Максимальный после покупки других пакетов на 24 часа",
@@ -39865,6 +40158,7 @@
   },
   {
     "ab_test_id":2958,
+    "name":"mobile_parent_mistakes_v3",
     "start_date":"2025-12-09",
     "end_date":"2026-01-19",
     "description":"добавляем возможность зайти в школьные предметы и посмотреть прогресс по каждому из них",
@@ -39981,6 +40275,7 @@
   },
   {
     "ab_test_id":2959,
+    "name":"mobile_dynamic_paywall_timer_v3",
     "start_date":"2025-12-10",
     "end_date":"2026-01-19",
     "description":"добавляем в дизайн пейвола преимущества полного доступа для ребенка, добавляем автоозвучку и таймер на экране. ПЕРЕЗАПУСК другого дизайна PW v3",
@@ -40097,6 +40392,7 @@
   },
   {
     "ab_test_id":2963,
+    "name":"mobile_push_top3_v2",
     "start_date":"2025-12-12",
     "end_date":"2026-01-29",
     "description":"отправка пуша с именами топ-3 в классе. ПЕРЕЗАПУСК ПОСЛЕ ФИКСА",
@@ -40213,6 +40509,7 @@
   },
   {
     "ab_test_id":2968,
+    "name":"prizes_prizecatcher_zoomania_jan_ii_26",
     "start_date":"2025-12-23",
     "end_date":"2026-02-09",
     "description":"Тест вида розыгрышной механики для второй части января с приоритетом Зверомании. Наследует метки января.",
@@ -40329,6 +40626,7 @@
   },
   {
     "ab_test_id":2969,
+    "name":"price_ladder_2526",
     "start_date":"2025-12-25",
     "end_date":"2026-01-22",
     "description":"Перераздача лестницы цен на 80\/20 ТОЛЬКО 1 КЛАСС",
@@ -40445,6 +40743,7 @@
   },
   {
     "ab_test_id":2985,
+    "name":"bundle_till_september_rich_2526",
     "start_date":"2026-02-02",
     "end_date":"2026-03-18",
     "description":"Перезапуск коротких пакетов в сезоне 25\/26",
@@ -40613,6 +40912,7 @@
   },
   {
     "ab_test_id":2990,
+    "name":"mobile_special_avatar_v2",
     "start_date":"2026-01-27",
     "end_date":"2026-03-30",
     "description":"выдаем аватарку в лидерборде при достижении 50 яиц",
@@ -40729,6 +41029,7 @@
   },
   {
     "ab_test_id":2991,
+    "name":"mobile_marathon_share_v3",
     "start_date":"2026-01-27",
     "end_date":"2026-02-13",
     "description":"на экране конграта после решения карточки ребенок может поделиться с родителем успехами и попросить оплатить в сообщении\r\n\r\n",
@@ -40845,6 +41146,7 @@
   },
   {
     "ab_test_id":2997,
+    "name":"push_additional_push_0126",
     "start_date":"2026-01-28",
     "end_date":"2026-03-30",
     "description":"Тестируем дополнительный продающий мобильный пуш на неделе (в среду)",
@@ -40961,6 +41263,7 @@
   },
   {
     "ab_test_id":2998,
+    "name":"bundle_till_september_poor_2526_old",
     "start_date":"2026-02-10",
     "end_date":"2026-03-18",
     "description":"https:\/\/confluence.vk.team\/pages\/viewpage.action?pageId=1852945859",
@@ -41233,6 +41536,7 @@
   },
   {
     "ab_test_id":3004,
+    "name":"mobile_cart_with_card",
     "start_date":"2026-02-03",
     "end_date":"2026-02-18",
     "description":"объединяем корзину и ввод карты, чтобы снизить отвалы на последнем шаге оплаты",
@@ -41349,6 +41653,7 @@
   },
   {
     "ab_test_id":3009,
+    "name":"prize_mechanics_feb",
     "start_date":"2026-02-04",
     "end_date":"2026-03-17",
     "description":"Тест вида розыгрышной механики для февраля",
@@ -41569,6 +41874,7 @@
   },
   {
     "ab_test_id":3015,
+    "name":"mobile_sbp",
     "start_date":"2026-02-10",
     "end_date":"2026-04-14",
     "description":"в корзине приложения появляется новый способ оплаты - СБП",
@@ -41685,6 +41991,7 @@
   },
   {
     "ab_test_id":3029,
+    "name":"np_3d_contest_2526",
     "start_date":"2026-02-20",
     "end_date":"2026-03-22",
     "description":"проверяем эффект платного турнира целиком",
@@ -41801,6 +42108,7 @@
   },
   {
     "ab_test_id":3030,
+    "name":"np_3d_contest_hub_2526",
     "start_date":"2026-02-20",
     "end_date":"2026-03-22",
     "description":"есть ли эффект доступа в хаб на этапе \"Регистрация\"",
@@ -41917,6 +42225,7 @@
   },
   {
     "ab_test_id":3031,
+    "name":"np_3d_contest_price_2526",
     "start_date":"2026-02-20",
     "end_date":"2026-03-22",
     "description":"Гипотеза о эластичности спроса по цене (мы можем поставить цену выше, при это общий объем выручки не только не изменится, но и вырастит) ",
@@ -42085,6 +42394,7 @@
   },
   {
     "ab_test_id":3047,
+    "name":"platform_khorovod_26_v2",
     "start_date":"2026-02-27",
     "end_date":"2026-03-23",
     "description":"добавляем задание с 2 группами: b - target 1 с условиями выполнения по платформам, с - target 2 без условий выполнения на разных платформах.  ПЕРЕЗАПУСК С НОРМ МЕТКАМИ и v2",
@@ -42253,6 +42563,7 @@
   },
   {
     "ab_test_id":3058,
+    "name":"paywall_thematic_upsale_2526",
     "start_date":"2026-03-04",
     "end_date":"2026-04-21",
     "description":"Если рассказать пользователю об упущенной возможности купить пакет на пэйволе, он с большей вероятностью совершит покупку",
@@ -42369,6 +42680,7 @@
   },
   {
     "ab_test_id":3075,
+    "name":"prize_mechanics_april",
     "start_date":"2026-03-25",
     "end_date":"2026-04-27",
     "description":"Розыгрыш команды Активность на март-апрель 2026. Группы: призохватка, Зверомания-Пекарня, Пауза в механиках, и контроль розыгрышей",
@@ -42589,6 +42901,7 @@
   },
   {
     "ab_test_id":3087,
+    "name":"magazin_mercha",
     "start_date":"2026-04-09",
     "end_date":"2026-04-24",
     "description":"Проверка спроса на магазин мерча Учи.ру через fake door",
@@ -42705,6 +43018,7 @@
   },
   {
     "ab_test_id":3144,
+    "name":"push_time_test_0426",
     "start_date":"2026-04-22",
     "end_date":"2026-05-25",
     "description":"Тестируем время отправки мобильного пуша: хотим понять, как изменение времени отправки влияет на поведенческие и выручковые метрики. Планируем отправить один и тот же пуш на активность по средам: в контроле он уйдет в 15:00 (как обычно), в таргете - в 19:30.",
