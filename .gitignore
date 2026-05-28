@@ -24,4 +24,4 @@ dist-ssr
 *.sw?
 
 packages/backend/.env
-
+packages/backend/data/vector-db/

@@ -3,7 +3,7 @@ import { ConfigModule } from "@nestjs/config";
 import { HttpModule } from "@nestjs/axios";
 import { ResearchController } from "./research.controller";
 import { ConfluenceMcpService } from "./services/confluence-mcp.service";
-import { TestKnowledgeBaseService } from "./services/test-knowledge-base.service";
+import { VectorKnowledgeBaseService } from "./services/vector-knowledge-base.service";
 import { LlmService } from "./services/llm.service";
 import { ResearchOrchestratorService } from "./services/research-orchestrator.service";
 
@@ -19,7 +19,7 @@ import { ResearchOrchestratorService } from "./services/research-orchestrator.se
   controllers: [ResearchController],
   providers: [
     ConfluenceMcpService,
-    TestKnowledgeBaseService,
+    VectorKnowledgeBaseService,
     LlmService,
     ResearchOrchestratorService,
   ],

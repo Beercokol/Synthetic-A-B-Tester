@@ -42,6 +42,7 @@ export type OrchestratorResponse = RejectionResult | SuccessResult;
 /** Элемент базы тестов — структура из tests-kb.json */
 export interface TestKnowledgeEntry {
   ab_test_id: number;
+  name: string;
   start_date: string;
   end_date: string;
   description: string;

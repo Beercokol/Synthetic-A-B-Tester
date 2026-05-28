@@ -1,6 +1,6 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { ConfluenceMcpService } from "./confluence-mcp.service";
-import { TestKnowledgeBaseService } from "./test-knowledge-base.service";
+import { VectorKnowledgeBaseService } from "./vector-knowledge-base.service";
 import { LlmService } from "./llm.service";
 import type {
   OrchestratorResponse,
@@ -17,7 +17,7 @@ export class ResearchOrchestratorService {
 
   constructor(
     private readonly confluenceMcp: ConfluenceMcpService,
-    private readonly knowledgeBase: TestKnowledgeBaseService,
+    private readonly knowledgeBase: VectorKnowledgeBaseService,
     private readonly llm: LlmService,
   ) {}
 
@@ -51,10 +51,9 @@ export class ResearchOrchestratorService {
       };
     }
 
-    // Шаг 3: Поиск похожих тестов
-    this.logger.log("Step 3: Searching for similar tests in knowledge base...");
-    const similarTests = this.knowledgeBase.findSimilarTests(pageText, 5);
-    console.log('similarTests = ', similarTests)
+    // Шаг 3: Поиск похожих тестов (векторный семантический поиск)
+    this.logger.log("Step 3: Searching for similar tests via vector DB...");
+    const similarTests = await this.knowledgeBase.findSimilarTests(pageText, 5);
     // Шаг 4: Собираем дополнительный контекст из Confluence
     let additionalContext: string[] = [];
     if (similarTests.length > 0) {

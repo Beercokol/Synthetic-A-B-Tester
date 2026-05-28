@@ -11,6 +11,7 @@
     "lint": "oxlint ./src",
     "format": "oxfmt --write ./src",
     "enrich": "npx tsx scripts/enrich-tests.ts",
+    "build-vector-db": "npx tsx scripts/build-vector-db.ts",
     "check": "oxlint ./src && oxfmt --check ./src"
   },
   "dependencies": {
