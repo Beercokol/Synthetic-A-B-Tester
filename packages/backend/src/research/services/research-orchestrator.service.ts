@@ -4,9 +4,11 @@ import { VectorKnowledgeBaseService } from "./vector-knowledge-base.service";
 import { LlmService } from "./llm.service";
 import type {
   OrchestratorResponse,
+  ResearchResult,
   TestKnowledgeEntry,
   PipelineStageId,
   ResearchSSEEvent,
+  UsedTestInfo,
 } from "../../common/types";
 import { Subject } from "rxjs";
 
@@ -154,13 +156,22 @@ export class ResearchOrchestratorService {
     );
 
     // Шаг 6: Генерация результата
-    const researchResult = await this.llm.synthesizeResearch(fullContext);
+    const llmResult = await this.llm.synthesizeResearch(fullContext);
 
     this.logger.log(
-      `Pipeline complete: class=${researchResult.class.value}, percent=${researchResult.percentClass.value}%`,
+      `Pipeline complete: class=${llmResult.class.value}, percent=${llmResult.percentClass.value}%`,
     );
 
     this.completeStage(event$, "synthesize");
+
+    // Формируем полный результат с информацией об отобранных тестах
+    const usedTests: UsedTestInfo[] = similarTests.map((t) => ({
+      ab_test_id: t.ab_test_id,
+      name: t.name,
+      description: t.description,
+    }));
+    const researchResult: ResearchResult = { ...llmResult, usedTests };
+
     event$.next({ type: "result", data: researchResult });
     event$.complete();
   }

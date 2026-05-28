@@ -1,5 +1,6 @@
 export type {
   ResearchResult,
+  UsedTestInfo,
   ScaleClass,
   RejectionResult,
   SuccessResult,

@@ -6,9 +6,11 @@ import {
 import { ConfigService } from "@nestjs/config";
 import { HttpService } from "@nestjs/axios";
 import { firstValueFrom } from "rxjs";
+import { z } from "zod";
 import { researchResultSchema } from "../schemas/research-result.schema";
-import type { ResearchResult } from "../../common/types";
 import { SCALE_LABELS } from "../../common/types";
+
+type LlmResearchResult = z.infer<typeof researchResultSchema>;
 
 /**
  * Сервис для интеграции с LLM.
@@ -75,7 +77,7 @@ ${text.slice(0, 8000)}
    * LLM обязана вернуть JSON строго по схеме ResearchResult.
    * Ответ валидируется через zod-схему.
    */
-  async synthesizeResearch(context: string): Promise<ResearchResult> {
+  async synthesizeResearch(context: string): Promise<LlmResearchResult> {
     this.logger.log("Synthesizing research result via LLM...");
 
     const scaleDescription = Object.entries(SCALE_LABELS)

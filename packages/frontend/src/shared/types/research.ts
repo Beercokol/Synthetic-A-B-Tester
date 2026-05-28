@@ -8,11 +8,18 @@ export const SCALE_LABELS: Record<ScaleClass, string> = {
   XL: "XL — очень сильный эффект / редкий большой выигрыш",
 };
 
+export interface UsedTestInfo {
+  ab_test_id: number;
+  name: string;
+  description: string;
+}
+
 export interface ResearchResult {
   class: { title: string; value: ScaleClass };
   percentClass: { title: string; value: number };
   descClass: { title: string; value: string };
   metrics: string[];
+  usedTests: UsedTestInfo[];
 }
 
 /** Ответ оркестратора — документ отклонён */

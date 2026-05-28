@@ -5,9 +5,10 @@ import {
   LinearProgress,
   Paper,
   Stack,
+  Divider,
 } from "@mui/material";
-import type { ResearchResult } from "@/shared/types";
-import { SCALE_LABELS } from "@/shared/types";
+import type { ResearchResult } from "@/shared/types/research";
+import { SCALE_LABELS } from "@/shared/types/research";
 
 const SCALE_COLORS: Record<
   string,
@@ -111,6 +112,42 @@ export default function ResearchResultView({
               ))}
             </Box>
           </Box>
+        )}
+
+        {/* Использованные тесты из базы знаний */}
+        {result.usedTests.length > 0 && (
+          <>
+            <Divider />
+            <Box>
+              <Typography variant="overline" color="text.secondary">
+                Тесты из базы знаний ({result.usedTests.length})
+              </Typography>
+              <Stack spacing={1.5} sx={{ mt: 1 }}>
+                {result.usedTests.map((test) => (
+                  <Paper
+                    key={test.ab_test_id}
+                    variant="outlined"
+                    sx={{
+                      p: 1.5,
+                      bgcolor: "background.default",
+                      borderRadius: 2,
+                    }}
+                  >
+                    <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                      #{test.ab_test_id} — {test.name}
+                    </Typography>
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ mt: 0.5 }}
+                    >
+                      {test.description}
+                    </Typography>
+                  </Paper>
+                ))}
+              </Stack>
+            </Box>
+          </>
         )}
 
         <style>{`
