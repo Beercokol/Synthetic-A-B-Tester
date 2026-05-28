@@ -1,4 +1,5 @@
 import { Box, Typography, LinearProgress, Stack, Chip } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 import AutorenewIcon from "@mui/icons-material/Autorenew";
@@ -35,6 +36,9 @@ export default function PipelineProgress({
   progress,
   streaming,
 }: PipelineProgressProps) {
+  const theme = useTheme();
+  const isDark = theme.palette.mode === "dark";
+
   return (
     <Box>
       <style>{`
@@ -60,7 +64,7 @@ export default function PipelineProgress({
           sx={{
             height: 6,
             borderRadius: 3,
-            bgcolor: "grey.200",
+            bgcolor: isDark ? "rgba(255,255,255,0.12)" : "grey.200",
             "& .MuiLinearProgress-bar": {
               borderRadius: 3,
               transition: "width 0.5s ease-in-out",
@@ -86,9 +90,17 @@ export default function PipelineProgress({
                 py: 1,
                 px: 1.5,
                 borderRadius: 2,
-                bgcolor: isActive ? "primary.50" : "transparent",
+                bgcolor: isActive
+                  ? isDark
+                    ? "rgba(144,202,249,0.12)"
+                    : "primary.50"
+                  : "transparent",
                 border: "1px solid",
-                borderColor: isActive ? "primary.200" : "transparent",
+                borderColor: isActive
+                  ? isDark
+                    ? "rgba(144,202,249,0.24)"
+                    : "primary.200"
+                  : "transparent",
                 transition: "all 0.3s ease",
               }}
             >
@@ -113,15 +125,25 @@ export default function PipelineProgress({
                     borderRadius: "50%",
                     bgcolor:
                       status === "completed"
-                        ? "success.100"
+                        ? isDark
+                          ? "rgba(129,199,132,0.16)"
+                          : "success.100"
                         : isActive
-                          ? "primary.100"
-                          : "grey.100",
+                          ? isDark
+                            ? "rgba(144,202,249,0.16)"
+                            : "primary.100"
+                          : isDark
+                            ? "rgba(255,255,255,0.08)"
+                            : "grey.100",
                     color:
                       status === "completed"
-                        ? "success.dark"
+                        ? isDark
+                          ? "success.light"
+                          : "success.dark"
                         : isActive
-                          ? "primary.dark"
+                          ? isDark
+                            ? "primary.light"
+                            : "primary.dark"
                           : "grey.500",
                     fontWeight: 600,
                     fontSize: "0.7rem",

@@ -33,19 +33,22 @@ export class ResearchOrchestratorService {
   conductResearchStream(
     confluenceUrl: string,
     metrics?: string[],
+    additionalInfo?: string,
   ): Subject<ResearchSSEEvent> {
     const event$ = new Subject<ResearchSSEEvent>();
 
     // Запускаем пайплайн асинхронно, отправляя события в subject
-    this.runPipeline(confluenceUrl, metrics, event$).catch((err) => {
-      this.logger.error("Pipeline failed", err);
-      event$.next({
-        type: "error",
-        message:
-          err instanceof Error ? err.message : "Неизвестная ошибка пайплайна",
-      });
-      event$.complete();
-    });
+    this.runPipeline(confluenceUrl, metrics, event$, additionalInfo).catch(
+      (err) => {
+        this.logger.error("Pipeline failed", err);
+        event$.next({
+          type: "error",
+          message:
+            err instanceof Error ? err.message : "Неизвестная ошибка пайплайна",
+        });
+        event$.complete();
+      },
+    );
 
     return event$;
   }
@@ -56,6 +59,7 @@ export class ResearchOrchestratorService {
   async conductResearch(
     confluenceUrl: string,
     metrics?: string[],
+    additionalInfo?: string,
   ): Promise<OrchestratorResponse> {
     const event$ = new Subject<ResearchSSEEvent>();
 
@@ -63,6 +67,7 @@ export class ResearchOrchestratorService {
       confluenceUrl,
       metrics,
       event$,
+      additionalInfo,
     ).catch((err) => {
       this.logger.error("Pipeline failed", err);
       throw err;
@@ -94,6 +99,7 @@ export class ResearchOrchestratorService {
     confluenceUrl: string,
     metrics: string[] | undefined,
     event$: Subject<ResearchSSEEvent>,
+    additionalInfo?: string,
   ): Promise<void> {
     // Шаг 1: Получаем текст страницы
     this.emitStage(event$, "fetch_page");
@@ -153,6 +159,7 @@ export class ResearchOrchestratorService {
       similarTests,
       additionalContext,
       metrics,
+      additionalInfo,
     );
 
     // Шаг 6: Генерация результата
@@ -193,6 +200,7 @@ export class ResearchOrchestratorService {
     similarTests: TestKnowledgeEntry[],
     additionalContext: string[],
     metrics?: string[],
+    additionalInfo?: string,
   ): string {
     const parts: string[] = [];
 
@@ -236,6 +244,11 @@ export class ResearchOrchestratorService {
         parts.push(`\n--- Контекст ${i + 1} ---`);
         parts.push(ctx);
       });
+    }
+
+    if (additionalInfo) {
+      parts.push("\n=== ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ ОТ ПОЛЬЗОВАТЕЛЯ ===");
+      parts.push(additionalInfo);
     }
 
     if (metrics && metrics.length > 0) {

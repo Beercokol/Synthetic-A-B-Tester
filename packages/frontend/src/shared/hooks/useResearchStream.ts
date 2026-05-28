@@ -48,7 +48,7 @@ export function useResearchStream() {
   }, []);
 
   const start = useCallback(
-    (confluenceUrl: string, metrics?: string[]) => {
+    (confluenceUrl: string, metrics?: string[], additionalInfo?: string) => {
       reset();
 
       abortRef.current = new AbortController();
@@ -62,6 +62,7 @@ export function useResearchStream() {
         body: JSON.stringify({
           confluenceUrl,
           metrics: metrics && metrics.length > 0 ? metrics : undefined,
+          additionalInfo: additionalInfo || undefined,
         }),
         signal,
       })

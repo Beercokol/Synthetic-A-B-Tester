@@ -38,7 +38,10 @@ export default function ResearchResultView({
   const percentValue = result.percentClass.value as number;
 
   return (
-    <Paper elevation={0} sx={{ p: 3, bgcolor: "grey.50", borderRadius: 3 }}>
+    <Paper
+      elevation={0}
+      sx={{ p: 3, bgcolor: "action.hover", borderRadius: 3 }}
+    >
       <Stack spacing={3}>
         {/* Класс масштаба */}
         <Box>

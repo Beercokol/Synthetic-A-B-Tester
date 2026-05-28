@@ -1,12 +1,16 @@
 import { useState, useCallback, useEffect } from "react";
-import { Box, Stack, Typography, Button, Divider, Paper } from "@mui/material";
+import {
+  Box,
+  Stack,
+  Typography,
+  Button,
+  Divider,
+  Paper,
+  TextField,
+} from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import StopIcon from "@mui/icons-material/Stop";
-import {
-  SmartInput,
-  isInputValid,
-  detectContentType,
-} from "@/features/smart-input";
+import { UrlInput, isUrlValid } from "@/features/smart-input";
 import { MetricsSelect } from "@/features/metrics-select";
 import { ResearchResultView } from "@/features/research-result";
 import { ResearchError } from "@/features/research-error";
@@ -18,7 +22,8 @@ import type { MetricOption } from "@/shared/types";
 const DESC_STREAM_ID = "description";
 
 export default function ResearchPage() {
-  const [query, setQuery] = useState("");
+  const [url, setUrl] = useState("");
+  const [additionalInfo, setAdditionalInfo] = useState("");
   const [metrics, setMetrics] = useState<string[]>([]);
   const [metricOptions, setMetricOptions] = useState<MetricOption[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +44,7 @@ export default function ResearchPage() {
     api.url("/metrics").get().json<MetricOption[]>().then(setMetricOptions);
   }, []);
 
-  const isValid = isInputValid(query);
+  const isValid = isUrlValid(url);
   const canSubmit = isValid && !pipeline.streaming;
 
   const handleSubmit = useCallback(async () => {
@@ -48,11 +53,10 @@ export default function ResearchPage() {
     setError(null);
     resetStream();
 
-    const inputType = detectContentType(query);
-    const confluenceUrl = inputType === "link" ? query.trim() : query.trim();
+    const trimmedInfo = additionalInfo.trim();
 
-    startPipeline(confluenceUrl, metrics);
-  }, [canSubmit, query, metrics, resetStream, startPipeline]);
+    startPipeline(url.trim(), metrics, trimmedInfo || undefined);
+  }, [canSubmit, url, additionalInfo, metrics, resetStream, startPipeline]);
 
   const handleAbort = useCallback(() => {
     abortPipeline();
@@ -85,7 +89,16 @@ export default function ResearchPage() {
     <Box sx={{ mt: 4, px: 2 }}>
       <Stack spacing={3}>
         <Typography variant="h4">Research</Typography>
-        <SmartInput value={query} onChange={setQuery} />
+        <UrlInput value={url} onChange={setUrl} />
+        <TextField
+          fullWidth
+          multiline
+          minRows={2}
+          maxRows={6}
+          placeholder="Дополнительная информация (необязательно)..."
+          value={additionalInfo}
+          onChange={(e) => setAdditionalInfo(e.target.value)}
+        />
         <MetricsSelect
           options={metricOptions}
           value={metrics}
@@ -118,7 +131,7 @@ export default function ResearchPage() {
         {showPipeline && (
           <Paper
             elevation={0}
-            sx={{ p: 3, bgcolor: "grey.50", borderRadius: 3 }}
+            sx={{ p: 3, bgcolor: "action.hover", borderRadius: 3 }}
           >
             <PipelineProgress
               stages={pipeline.stages}

@@ -38,6 +38,7 @@ export class ResearchController {
     const event$ = this.orchestrator.conductResearchStream(
       dto.confluenceUrl,
       dto.metrics,
+      dto.additionalInfo,
     );
 
     const subscription = event$.subscribe({
@@ -72,6 +73,10 @@ export class ResearchController {
   async conductResearch(
     @Body() dto: ConductResearchDto,
   ): Promise<OrchestratorResponse> {
-    return this.orchestrator.conductResearch(dto.confluenceUrl, dto.metrics);
+    return this.orchestrator.conductResearch(
+      dto.confluenceUrl,
+      dto.metrics,
+      dto.additionalInfo,
+    );
   }
 }

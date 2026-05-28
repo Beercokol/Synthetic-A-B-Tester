@@ -1,2 +1,2 @@
-export { default as SmartInput } from "./SmartInput";
-export { isInputValid, isTextTooShort, detectContentType } from "./SmartInput";
+export { default as UrlInput } from "./SmartInput";
+export { isUrlValid } from "./SmartInput";
