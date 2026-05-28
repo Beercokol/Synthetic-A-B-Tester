@@ -1,0 +1,206 @@
+import { useState, useCallback, useRef } from "react";
+import type {
+  PipelineStageId,
+  ResearchSSEEvent,
+  ResearchResult,
+} from "@/shared/types";
+import { PIPELINE_STAGES } from "@/shared/types";
+
+export type StageStatus = "pending" | "active" | "completed";
+
+export interface PipelineState {
+  stages: Record<PipelineStageId, StageStatus>;
+  stageDetails: Partial<Record<PipelineStageId, string>>;
+  currentStage: PipelineStageId | null;
+  progress: number;
+  streaming: boolean;
+  result: ResearchResult | null;
+  rejectionReason: string | null;
+  error: string | null;
+}
+
+const initialStages = (): Record<PipelineStageId, StageStatus> => {
+  const entries = PIPELINE_STAGES.map((s) => [s.id, "pending" as StageStatus]);
+  return Object.fromEntries(entries) as Record<PipelineStageId, StageStatus>;
+};
+
+const INITIAL_STATE: PipelineState = {
+  stages: initialStages(),
+  stageDetails: {},
+  currentStage: null,
+  progress: 0,
+  streaming: false,
+  result: null,
+  rejectionReason: null,
+  error: null,
+};
+
+export function useResearchStream() {
+  const [state, setState] = useState<PipelineState>(INITIAL_STATE);
+  const abortRef = useRef<AbortController | null>(null);
+
+  const reset = useCallback(() => {
+    if (abortRef.current) {
+      abortRef.current.abort();
+      abortRef.current = null;
+    }
+    setState(INITIAL_STATE);
+  }, []);
+
+  const start = useCallback(
+    (confluenceUrl: string, metrics?: string[]) => {
+      reset();
+
+      abortRef.current = new AbortController();
+      const { signal } = abortRef.current;
+
+      setState((prev) => ({ ...prev, streaming: true }));
+
+      fetch("/api/research/stream", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          confluenceUrl,
+          metrics: metrics && metrics.length > 0 ? metrics : undefined,
+        }),
+        signal,
+      })
+        .then(async (res) => {
+          if (!res.ok) {
+            const body = await res.json().catch(() => null);
+            const msg =
+              body?.message ?? `HTTP ${res.status}: ${res.statusText}`;
+            setState((prev) => ({ ...prev, streaming: false, error: msg }));
+            return;
+          }
+
+          const reader = res.body?.getReader();
+          if (!reader) {
+            setState((prev) => ({
+              ...prev,
+              streaming: false,
+              error: "No response body",
+            }));
+            return;
+          }
+
+          const decoder = new TextDecoder();
+          let buffer = "";
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split("\n");
+            buffer = lines.pop() ?? "";
+
+            for (const line of lines) {
+              if (line.startsWith("data: ")) {
+                const jsonStr = line.slice(6).trim();
+                if (!jsonStr || jsonStr === "[DONE]") continue;
+
+                try {
+                  const event: ResearchSSEEvent = JSON.parse(jsonStr);
+                  setState((prev) => applyEvent(prev, event));
+                } catch {
+                  // skip invalid JSON
+                }
+              }
+            }
+          }
+
+          // Process remaining buffer
+          if (buffer.startsWith("data: ")) {
+            const jsonStr = buffer.slice(6).trim();
+            if (jsonStr && jsonStr !== "[DONE]") {
+              try {
+                const event: ResearchSSEEvent = JSON.parse(jsonStr);
+                setState((prev) => applyEvent(prev, event));
+              } catch {
+                // skip
+              }
+            }
+          }
+
+          setState((prev) => ({ ...prev, streaming: false }));
+        })
+        .catch((err) => {
+          if (signal.aborted) return;
+          setState((prev) => ({
+            ...prev,
+            streaming: false,
+            error: err instanceof Error ? err.message : "Unknown error",
+          }));
+        });
+    },
+    [reset],
+  );
+
+  const abort = useCallback(() => {
+    if (abortRef.current) {
+      abortRef.current.abort();
+      abortRef.current = null;
+    }
+    setState((prev) => ({ ...prev, streaming: false }));
+  }, []);
+
+  return { state, start, reset, abort };
+}
+
+function applyEvent(
+  prev: PipelineState,
+  event: ResearchSSEEvent,
+): PipelineState {
+  switch (event.type) {
+    case "stage_started":
+      return {
+        ...prev,
+        currentStage: event.stage,
+        stages: { ...prev.stages, [event.stage]: "active" },
+      };
+
+    case "stage_completed": {
+      const newStages = { ...prev.stages, [event.stage]: "completed" };
+      const completedCount = Object.values(newStages).filter(
+        (s) => s === "completed",
+      ).length;
+      const progress = Math.round(
+        (completedCount / PIPELINE_STAGES.length) * 100,
+      );
+      return {
+        ...prev,
+        stages: newStages,
+        stageDetails: event.detail
+          ? { ...prev.stageDetails, [event.stage]: event.detail }
+          : prev.stageDetails,
+        progress,
+      };
+    }
+
+    case "rejected":
+      return {
+        ...prev,
+        streaming: false,
+        rejectionReason: event.reason,
+      };
+
+    case "result":
+      return {
+        ...prev,
+        streaming: false,
+        result: event.data,
+        stages: Object.fromEntries(
+          PIPELINE_STAGES.map((s) => [s.id, "completed" as StageStatus]),
+        ) as Record<PipelineStageId, StageStatus>,
+        progress: 100,
+      };
+
+    case "error":
+      return {
+        ...prev,
+        streaming: false,
+        error: event.message,
+      };
+  }
+}

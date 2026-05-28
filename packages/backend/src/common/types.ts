@@ -39,6 +39,53 @@ export interface SuccessResult {
 
 export type OrchestratorResponse = RejectionResult | SuccessResult;
 
+/** === SSE-события для стриминга прогресса пайплайна === */
+
+export type PipelineStageId =
+  | "fetch_page"
+  | "classify"
+  | "search_similar"
+  | "gather_context"
+  | "synthesize";
+
+/** SSE-событие: стадия начата */
+export interface StageStartedEvent {
+  type: "stage_started";
+  stage: PipelineStageId;
+}
+
+/** SSE-событие: стадия завершена */
+export interface StageCompletedEvent {
+  type: "stage_completed";
+  stage: PipelineStageId;
+  detail?: string;
+}
+
+/** SSE-событие: документ отклонён */
+export interface RejectedEvent {
+  type: "rejected";
+  reason: string;
+}
+
+/** SSE-событие: финальный результат */
+export interface ResultEvent {
+  type: "result";
+  data: ResearchResult;
+}
+
+/** SSE-событие: ошибка */
+export interface ErrorEvent {
+  type: "error";
+  message: string;
+}
+
+export type ResearchSSEEvent =
+  | StageStartedEvent
+  | StageCompletedEvent
+  | RejectedEvent
+  | ResultEvent
+  | ErrorEvent;
+
 /** Элемент базы тестов — структура из tests-kb.json */
 export interface TestKnowledgeEntry {
   ab_test_id: number;

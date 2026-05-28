@@ -5,7 +5,10 @@ import { LlmService } from "./llm.service";
 import type {
   OrchestratorResponse,
   TestKnowledgeEntry,
+  PipelineStageId,
+  ResearchSSEEvent,
 } from "../../common/types";
+import { Subject } from "rxjs";
 
 /**
  * Главный фасад пайплайна RAG.
@@ -22,40 +25,112 @@ export class ResearchOrchestratorService {
   ) {}
 
   /**
-   * Основной пайплайн:
-   * 1. Получить текст страницы из Confluence через MCP
-   * 2. Классифицировать документ (БФТ / не БФТ) через LLM
-   * 3. Если не БФТ — вернуть отказ
-   * 4. Найти похожие тесты в локальной базе
-   * 5. Собрать дополнительный контекст из Confluence по найденным тестам
-   * 6. Отправить весь контекст в LLM для генерации ResearchResult
+   * Основной пайплайн — возвращает Observable с SSE-событиями прогресса.
+   * По завершении отправляет result/rejected/error и завершает поток.
+   */
+  conductResearchStream(
+    confluenceUrl: string,
+    metrics?: string[],
+  ): Subject<ResearchSSEEvent> {
+    const event$ = new Subject<ResearchSSEEvent>();
+
+    // Запускаем пайплайн асинхронно, отправляя события в subject
+    this.runPipeline(confluenceUrl, metrics, event$).catch((err) => {
+      this.logger.error("Pipeline failed", err);
+      event$.next({
+        type: "error",
+        message:
+          err instanceof Error ? err.message : "Неизвестная ошибка пайплайна",
+      });
+      event$.complete();
+    });
+
+    return event$;
+  }
+
+  /**
+   * Синхронный вариант для обратной совместимости (старый POST-эндпоинт).
    */
   async conductResearch(
     confluenceUrl: string,
     metrics?: string[],
   ): Promise<OrchestratorResponse> {
+    const event$ = new Subject<ResearchSSEEvent>();
+
+    const pipelinePromise = this.runPipeline(
+      confluenceUrl,
+      metrics,
+      event$,
+    ).catch((err) => {
+      this.logger.error("Pipeline failed", err);
+      throw err;
+    });
+
+    // Собираем финальный результат из событий
+    let result: OrchestratorResponse | null = null;
+    event$.subscribe({
+      next: (event) => {
+        if (event.type === "rejected") {
+          result = { accepted: false, reason: event.reason };
+        } else if (event.type === "result") {
+          result = { accepted: true, data: event.data };
+        } else if (event.type === "error") {
+          throw new Error(event.message);
+        }
+      },
+    });
+
+    await pipelinePromise;
+
+    if (!result) {
+      throw new Error("Pipeline completed without result");
+    }
+    return result;
+  }
+
+  private async runPipeline(
+    confluenceUrl: string,
+    metrics: string[] | undefined,
+    event$: Subject<ResearchSSEEvent>,
+  ): Promise<void> {
     // Шаг 1: Получаем текст страницы
+    this.emitStage(event$, "fetch_page");
     this.logger.log("Step 1: Fetching Confluence page text...");
     const pageText = await this.confluenceMcp.fetchPageText(confluenceUrl);
+    this.completeStage(event$, "fetch_page");
 
     // Шаг 2: Классификация документа
+    this.emitStage(event$, "classify");
     this.logger.log("Step 2: Classifying document via LLM...");
     const isBft = await this.llm.verifyDocument(pageText);
 
     if (!isBft) {
       this.logger.warn("Document rejected — not a БФТ");
-      return {
-        accepted: false,
+      this.completeStage(event$, "classify");
+      event$.next({
+        type: "rejected",
         reason:
           "Документ не является БФТ (Бизнес-функциональными требованиями). Пайплайн остановлен.",
-      };
+      });
+      event$.complete();
+      return;
     }
 
+    this.completeStage(event$, "classify");
+
     // Шаг 3: Поиск похожих тестов (векторный семантический поиск)
+    this.emitStage(event$, "search_similar");
     this.logger.log("Step 3: Searching for similar tests via vector DB...");
     const similarTests = await this.knowledgeBase.findSimilarTests(pageText, 5);
+    this.completeStage(
+      event$,
+      "search_similar",
+      `Найдено ${similarTests.length} похожих тестов`,
+    );
+
     // Шаг 4: Собираем дополнительный контекст из Confluence
     let additionalContext: string[] = [];
+    this.emitStage(event$, "gather_context");
     if (similarTests.length > 0) {
       this.logger.log(
         `Step 4: Found ${similarTests.length} similar tests for context`,
@@ -66,8 +141,10 @@ export class ResearchOrchestratorService {
         "Step 4: No similar tests found — skipping context fetch",
       );
     }
+    this.completeStage(event$, "gather_context");
 
     // Шаг 5: Формируем общий контекст для LLM
+    this.emitStage(event$, "synthesize");
     this.logger.log("Step 5: Synthesizing research result via LLM...");
     const fullContext = this.buildFullContext(
       pageText,
@@ -77,16 +154,27 @@ export class ResearchOrchestratorService {
     );
 
     // Шаг 6: Генерация результата
-    const result = await this.llm.synthesizeResearch(fullContext);
+    const researchResult = await this.llm.synthesizeResearch(fullContext);
 
     this.logger.log(
-      `Pipeline complete: class=${result.class.value}, percent=${result.percentClass.value}%`,
+      `Pipeline complete: class=${researchResult.class.value}, percent=${researchResult.percentClass.value}%`,
     );
 
-    return {
-      accepted: true,
-      data: result,
-    };
+    this.completeStage(event$, "synthesize");
+    event$.next({ type: "result", data: researchResult });
+    event$.complete();
+  }
+
+  private emitStage(event$: Subject<ResearchSSEEvent>, stage: PipelineStageId) {
+    event$.next({ type: "stage_started", stage });
+  }
+
+  private completeStage(
+    event$: Subject<ResearchSSEEvent>,
+    stage: PipelineStageId,
+    detail?: string,
+  ) {
+    event$.next({ type: "stage_completed", stage, detail });
   }
 
   private buildFullContext(

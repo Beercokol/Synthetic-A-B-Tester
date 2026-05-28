@@ -1,12 +1,7 @@
 import { useState, useCallback, useEffect } from "react";
-import {
-  Box,
-  Stack,
-  Typography,
-  Button,
-  CircularProgress,
-} from "@mui/material";
+import { Box, Stack, Typography, Button, Divider, Paper } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
+import StopIcon from "@mui/icons-material/Stop";
 import {
   SmartInput,
   isInputValid,
@@ -15,13 +10,10 @@ import {
 import { MetricsSelect } from "@/features/metrics-select";
 import { ResearchResultView } from "@/features/research-result";
 import { ResearchError } from "@/features/research-error";
-import { useStreamingText } from "@/shared/hooks";
+import { PipelineProgress } from "@/shared/ui";
+import { useResearchStream, useStreamingText } from "@/shared/hooks";
 import { api } from "@/shared/api";
-import type {
-  ResearchResult,
-  OrchestratorResponse,
-  MetricOption,
-} from "@/shared/types";
+import type { MetricOption } from "@/shared/types";
 
 const DESC_STREAM_ID = "description";
 
@@ -29,9 +21,13 @@ export default function ResearchPage() {
   const [query, setQuery] = useState("");
   const [metrics, setMetrics] = useState<string[]>([]);
   const [metricOptions, setMetricOptions] = useState<MetricOption[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<ResearchResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const {
+    state: pipeline,
+    start: startPipeline,
+    abort: abortPipeline,
+  } = useResearchStream();
 
   const {
     state: stream,
@@ -44,80 +40,46 @@ export default function ResearchPage() {
   }, []);
 
   const isValid = isInputValid(query);
-  const canSubmit = isValid && !loading && !stream.streaming;
+  const canSubmit = isValid && !pipeline.streaming;
 
   const handleSubmit = useCallback(async () => {
     if (!canSubmit) return;
 
-    setResult(null);
     setError(null);
     resetStream();
-    setLoading(true);
 
-    try {
-      const inputType = detectContentType(query);
+    const inputType = detectContentType(query);
+    const confluenceUrl = inputType === "link" ? query.trim() : query.trim();
 
-      // Формируем payload в зависимости от типа ввода
-      const payload: Record<string, unknown> = { metrics };
-      if (inputType === "link") {
-        payload.confluenceUrl = query.trim();
-      } else {
-        // Для текстового ввода пока отправляем как есть —
-        // бэкенд в будущем может поддержать текстовый ввод
-        payload.confluenceUrl = query.trim();
-      }
+    startPipeline(confluenceUrl, metrics);
+  }, [canSubmit, query, metrics, resetStream, startPipeline]);
 
-      const response = await api
-        .url("/research")
-        .post(payload)
-        .json<OrchestratorResponse>();
-
-      setLoading(false);
-
-      if (!response.accepted) {
-        setError(response.reason);
-        return;
-      }
-
-      const researchResult = response.data;
-      setResult(researchResult);
-
-      startStream([
-        { id: DESC_STREAM_ID, text: researchResult.descClass.value },
-      ]);
-    } catch (err: unknown) {
-      setLoading(false);
-
-      // Попытка извлечь сообщение об ошибке из ответа NestJS
-      if (err && typeof err === "object" && "json" in err) {
-        try {
-          const body = await (
-            err as { json: () => Promise<{ message?: string | string[] }> }
-          ).json();
-          const msg = Array.isArray(body.message)
-            ? body.message.join(". ")
-            : (body.message ?? "Произошла ошибка при выполнении запроса");
-          setError(msg);
-          return;
-        } catch {
-          // не удалось распарсить JSON
-        }
-      }
-
-      const message =
-        err instanceof Error ? err.message : "Произошла неизвестная ошибка";
-      setError(message);
-    }
-  }, [canSubmit, query, metrics, resetStream, startStream]);
+  const handleAbort = useCallback(() => {
+    abortPipeline();
+  }, [abortPipeline]);
 
   const handleDismissError = useCallback(() => {
     setError(null);
   }, []);
 
+  // Когда приходит результат — запускаем стриминг описания
+  useEffect(() => {
+    if (pipeline.result) {
+      startStream([
+        { id: DESC_STREAM_ID, text: pipeline.result.descClass.value },
+      ]);
+    }
+  }, [pipeline.result, startStream]);
+
+  // Ошибка из пайплайна
+  const displayError = error ?? pipeline.error ?? pipeline.rejectionReason;
+
   const descriptionPartial =
-    stream.partials[DESC_STREAM_ID] ?? result?.descClass.value ?? "";
+    stream.partials[DESC_STREAM_ID] ?? pipeline.result?.descClass.value ?? "";
   const descriptionStreaming =
     stream.streaming && !stream.done.has(DESC_STREAM_ID);
+
+  const showPipeline = pipeline.streaming;
 
   return (
     <Box sx={{ mt: 4, px: 2 }}>
@@ -129,45 +91,65 @@ export default function ResearchPage() {
           value={metrics}
           onChange={setMetrics}
         />
-        <Box>
+        <Box sx={{ display: "flex", gap: 1 }}>
           <Button
             variant="contained"
             size="large"
             disabled={!canSubmit}
             onClick={handleSubmit}
-            startIcon={
-              loading ? (
-                <CircularProgress size={20} color="inherit" />
-              ) : (
-                <SearchIcon />
-              )
-            }
+            startIcon={<SearchIcon />}
           >
-            {loading ? "Идёт ресёрч..." : "Провести ресёрч"}
+            Провести ресёрч
           </Button>
+          {pipeline.streaming && (
+            <Button
+              variant="outlined"
+              color="error"
+              size="large"
+              onClick={handleAbort}
+              startIcon={<StopIcon />}
+            >
+              Отменить
+            </Button>
+          )}
         </Box>
 
-        {loading && (
-          <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
-            <Stack spacing={2} sx={{ alignItems: "center" }}>
-              <CircularProgress />
-              <Typography variant="body2" color="text.secondary">
-                Анализируем данные...
-              </Typography>
-            </Stack>
-          </Box>
+        {/* Прогресс пайплайна */}
+        {showPipeline && (
+          <Paper
+            elevation={0}
+            sx={{ p: 3, bgcolor: "grey.50", borderRadius: 3 }}
+          >
+            <PipelineProgress
+              stages={pipeline.stages}
+              stageDetails={pipeline.stageDetails}
+              progress={pipeline.progress}
+              streaming={pipeline.streaming}
+            />
+          </Paper>
         )}
 
-        {error && !loading && (
-          <ResearchError message={error} onDismiss={handleDismissError} />
+        {/* Ошибка / отказ */}
+        {displayError && !pipeline.streaming && (
+          <>
+            <Divider />
+            <ResearchError
+              message={displayError}
+              onDismiss={handleDismissError}
+            />
+          </>
         )}
 
-        {result && !loading && (
-          <ResearchResultView
-            result={result}
-            descriptionPartial={descriptionPartial}
-            descriptionStreaming={descriptionStreaming}
-          />
+        {/* Результат */}
+        {pipeline.result && !pipeline.streaming && (
+          <>
+            <Divider />
+            <ResearchResultView
+              result={pipeline.result}
+              descriptionPartial={descriptionPartial}
+              descriptionStreaming={descriptionStreaming}
+            />
+          </>
         )}
       </Stack>
     </Box>

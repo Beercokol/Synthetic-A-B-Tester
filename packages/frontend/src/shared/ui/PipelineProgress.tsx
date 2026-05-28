@@ -1,0 +1,184 @@
+import { Box, Typography, LinearProgress, Stack, Chip } from "@mui/material";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
+import AutorenewIcon from "@mui/icons-material/Autorenew";
+import type { PipelineStageId } from "@/shared/types";
+import { PIPELINE_STAGES } from "@/shared/types";
+import type { StageStatus } from "@/shared/hooks";
+
+interface PipelineProgressProps {
+  stages: Record<PipelineStageId, StageStatus>;
+  stageDetails: Partial<Record<PipelineStageId, string>>;
+  progress: number;
+  streaming: boolean;
+}
+
+const STATUS_ICON: Record<StageStatus, React.ReactNode> = {
+  pending: (
+    <RadioButtonUncheckedIcon sx={{ fontSize: 20, color: "grey.400" }} />
+  ),
+  active: (
+    <AutorenewIcon
+      sx={{
+        fontSize: 20,
+        color: "primary.main",
+        animation: "spin 1.2s linear infinite",
+      }}
+    />
+  ),
+  completed: <CheckCircleIcon sx={{ fontSize: 20, color: "success.main" }} />,
+};
+
+export default function PipelineProgress({
+  stages,
+  stageDetails,
+  progress,
+  streaming,
+}: PipelineProgressProps) {
+  return (
+    <Box>
+      <style>{`
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
+
+      {/* Общий прогресс-бар */}
+      <Box sx={{ mb: 3 }}>
+        <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
+          <Typography variant="overline" color="text.secondary">
+            Прогресс анализа
+          </Typography>
+          <Typography variant="caption" color="text.secondary">
+            {progress}%
+          </Typography>
+        </Box>
+        <LinearProgress
+          variant="determinate"
+          value={progress}
+          sx={{
+            height: 6,
+            borderRadius: 3,
+            bgcolor: "grey.200",
+            "& .MuiLinearProgress-bar": {
+              borderRadius: 3,
+              transition: "width 0.5s ease-in-out",
+            },
+          }}
+        />
+      </Box>
+
+      {/* Список стадий */}
+      <Stack spacing={1.5}>
+        {PIPELINE_STAGES.map((stage, index) => {
+          const status = stages[stage.id];
+          const detail = stageDetails[stage.id];
+          const isActive = status === "active";
+
+          return (
+            <Box
+              key={stage.id}
+              sx={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: 1.5,
+                py: 1,
+                px: 1.5,
+                borderRadius: 2,
+                bgcolor: isActive ? "primary.50" : "transparent",
+                border: "1px solid",
+                borderColor: isActive ? "primary.200" : "transparent",
+                transition: "all 0.3s ease",
+              }}
+            >
+              {/* Номер + иконка */}
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 1,
+                  flexShrink: 0,
+                  mt: "2px",
+                }}
+              >
+                <Typography
+                  variant="caption"
+                  sx={{
+                    width: 18,
+                    height: 18,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: "50%",
+                    bgcolor:
+                      status === "completed"
+                        ? "success.100"
+                        : isActive
+                          ? "primary.100"
+                          : "grey.100",
+                    color:
+                      status === "completed"
+                        ? "success.dark"
+                        : isActive
+                          ? "primary.dark"
+                          : "grey.500",
+                    fontWeight: 600,
+                    fontSize: "0.7rem",
+                  }}
+                >
+                  {index + 1}
+                </Typography>
+                {STATUS_ICON[status]}
+              </Box>
+
+              {/* Текст стадии */}
+              <Box sx={{ flex: 1, minWidth: 0 }}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    fontWeight: isActive ? 600 : 400,
+                    color:
+                      status === "pending" ? "text.disabled" : "text.primary",
+                  }}
+                >
+                  {stage.label}
+                </Typography>
+                <Typography
+                  variant="caption"
+                  sx={{
+                    color:
+                      status === "pending" ? "text.disabled" : "text.secondary",
+                    lineHeight: 1.4,
+                  }}
+                >
+                  {stage.description}
+                </Typography>
+                {detail && status === "completed" && (
+                  <Chip
+                    label={detail}
+                    size="small"
+                    variant="outlined"
+                    color="success"
+                    sx={{ mt: 0.5, height: 20, fontSize: "0.7rem" }}
+                  />
+                )}
+              </Box>
+            </Box>
+          );
+        })}
+      </Stack>
+
+      {/* Анимированная точка во время работы */}
+      {streaming && (
+        <Typography
+          variant="caption"
+          color="primary.main"
+          sx={{ mt: 2, display: "block", textAlign: "center" }}
+        >
+          Анализируем данные…
+        </Typography>
+      )}
+    </Box>
+  );
+}
