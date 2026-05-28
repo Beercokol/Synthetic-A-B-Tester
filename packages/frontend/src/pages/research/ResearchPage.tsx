@@ -15,7 +15,11 @@ import { MetricsSelect } from "@/features/metrics-select";
 import { ResearchResultView } from "@/features/research-result";
 import { ResearchError } from "@/features/research-error";
 import { PipelineProgress } from "@/shared/ui";
-import { useResearchStream, useStreamingText } from "@/shared/hooks";
+import {
+  useResearchStream,
+  useStreamingText,
+  useBrowserNotification,
+} from "@/shared/hooks";
 import { api } from "@/shared/api";
 import type { MetricOption } from "@/shared/types";
 
@@ -33,6 +37,8 @@ export default function ResearchPage() {
     start: startPipeline,
     abort: abortPipeline,
   } = useResearchStream();
+
+  const { notify } = useBrowserNotification();
 
   const {
     state: stream,
@@ -74,6 +80,15 @@ export default function ResearchPage() {
       ]);
     }
   }, [pipeline.result, startStream]);
+
+  // Пуш-уведомление когда анализ завершён и результат готов
+  useEffect(() => {
+    if (pipeline.result && !pipeline.streaming) {
+      notify("Анализ завершён", {
+        body: "Результат ресёрча готов — нажмите, чтобы посмотреть",
+      });
+    }
+  }, [pipeline.result, pipeline.streaming, notify]);
 
   // Ошибка из пайплайна
   const displayError = error ?? pipeline.error ?? pipeline.rejectionReason;
