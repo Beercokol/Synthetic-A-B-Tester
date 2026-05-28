@@ -68,10 +68,27 @@ export interface ResultEvent {
   data: import("./research").ResearchResult;
 }
 
+/** Код категории ошибки — определяет тип проблемы */
+export type ErrorCode =
+  | "TIMEOUT"
+  | "NETWORK"
+  | "LLM_VALIDATION"
+  | "LLM_EMPTY"
+  | "LLM_API"
+  | "CONFLUENCE"
+  | "VECTOR_DB"
+  | "UNKNOWN";
+
 /** SSE-событие: ошибка */
 export interface ErrorEvent {
   type: "error";
   message: string;
+  /** Стадия пайплайна, на которой произошла ошибка */
+  stage?: PipelineStageId;
+  /** Код категории ошибки */
+  code?: ErrorCode;
+  /** Технические детали */
+  details?: string;
 }
 
 export type ResearchSSEEvent =

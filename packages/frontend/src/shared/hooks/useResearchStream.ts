@@ -3,10 +3,18 @@ import type {
   PipelineStageId,
   ResearchSSEEvent,
   ResearchResult,
+  ErrorCode,
 } from "@/shared/types";
 import { PIPELINE_STAGES } from "@/shared/types";
 
-export type StageStatus = "pending" | "active" | "completed";
+export type StageStatus = "pending" | "active" | "completed" | "failed";
+
+export interface PipelineErrorInfo {
+  message: string;
+  stage?: PipelineStageId;
+  code?: ErrorCode;
+  details?: string;
+}
 
 export interface PipelineState {
   stages: Record<PipelineStageId, StageStatus>;
@@ -16,7 +24,7 @@ export interface PipelineState {
   streaming: boolean;
   result: ResearchResult | null;
   rejectionReason: string | null;
-  error: string | null;
+  error: PipelineErrorInfo | null;
 }
 
 const initialStages = (): Record<PipelineStageId, StageStatus> => {
@@ -71,7 +79,15 @@ export function useResearchStream() {
             const body = await res.json().catch(() => null);
             const msg =
               body?.message ?? `HTTP ${res.status}: ${res.statusText}`;
-            setState((prev) => ({ ...prev, streaming: false, error: msg }));
+            setState((prev) => ({
+              ...prev,
+              streaming: false,
+              error: {
+                message: msg,
+                code: res.status >= 500 ? "NETWORK" : "UNKNOWN",
+                details: `HTTP ${res.status} ${res.statusText}${body?.message ? ` — ${body.message}` : ""}`,
+              },
+            }));
             return;
           }
 
@@ -80,7 +96,10 @@ export function useResearchStream() {
             setState((prev) => ({
               ...prev,
               streaming: false,
-              error: "No response body",
+              error: {
+                message: "Сервер не вернул тело ответа",
+                code: "NETWORK",
+              },
             }));
             return;
           }
@@ -128,10 +147,18 @@ export function useResearchStream() {
         })
         .catch((err) => {
           if (signal.aborted) return;
+          const isTimeout =
+            err instanceof DOMException && err.name === "TimeoutError";
           setState((prev) => ({
             ...prev,
             streaming: false,
-            error: err instanceof Error ? err.message : "Unknown error",
+            error: {
+              message: isTimeout
+                ? "Запрос превысил время ожидания. Попробуйте повторить позже."
+                : "Не удалось подключиться к серверу. Проверьте подключение к интернету.",
+              code: isTimeout ? "TIMEOUT" : "NETWORK",
+              details: err instanceof Error ? err.message : String(err),
+            },
           }));
         });
     },
@@ -201,7 +228,16 @@ function applyEvent(
       return {
         ...prev,
         streaming: false,
-        error: event.message,
+        error: {
+          message: event.message,
+          stage: event.stage,
+          code: event.code,
+          details: event.details,
+        },
+        // Помечаем стадию как failed, если она указана
+        stages: event.stage
+          ? { ...prev.stages, [event.stage]: "failed" as StageStatus }
+          : prev.stages,
       };
   }
 }

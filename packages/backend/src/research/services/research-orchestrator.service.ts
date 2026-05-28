@@ -9,6 +9,7 @@ import type {
   PipelineStageId,
   ResearchSSEEvent,
   UsedTestInfo,
+  ErrorCode,
 } from "../../common/types";
 import { Subject } from "rxjs";
 
@@ -40,11 +41,12 @@ export class ResearchOrchestratorService {
     // Запускаем пайплайн асинхронно, отправляя события в subject
     this.runPipeline(confluenceUrl, metrics, event$, additionalInfo).catch(
       (err) => {
-        this.logger.error("Pipeline failed", err);
+        this.logger.error("Pipeline failed (unhandled)", err);
         event$.next({
           type: "error",
           message:
             err instanceof Error ? err.message : "Неизвестная ошибка пайплайна",
+          code: "UNKNOWN",
         });
         event$.complete();
       },
@@ -104,13 +106,45 @@ export class ResearchOrchestratorService {
     // Шаг 1: Получаем текст страницы
     this.emitStage(event$, "fetch_page");
     this.logger.log("Step 1: Fetching Confluence page text...");
-    const pageText = await this.confluenceMcp.fetchPageText(confluenceUrl);
-    this.completeStage(event$, "fetch_page");
+    try {
+      const pageText = await this.confluenceMcp.fetchPageText(confluenceUrl);
+      this.completeStage(event$, "fetch_page");
 
+      await this.runPipelineWithPage(pageText, metrics, additionalInfo, event$);
+    } catch (err) {
+      this.emitError(event$, "fetch_page", err, {
+        CONFLUENCE: [
+          "Не удалось загрузить страницу Confluence. Проверьте URL и доступность страницы.",
+          "MCP-сервер Confluence недоступен или не запущен.",
+        ] as [string, string],
+      });
+    }
+  }
+
+  private async runPipelineWithPage(
+    pageText: string,
+    metrics: string[] | undefined,
+    additionalInfo: string | undefined,
+    event$: Subject<ResearchSSEEvent>,
+  ): Promise<void> {
     // Шаг 2: Классификация документа
     this.emitStage(event$, "classify");
     this.logger.log("Step 2: Classifying document via LLM...");
-    const isBft = await this.llm.verifyDocument(pageText);
+    let isBft: boolean;
+    try {
+      isBft = await this.llm.verifyDocument(pageText);
+    } catch (err) {
+      this.emitError(event$, "classify", err, {
+        TIMEOUT:
+          "LLM не ответила за отведённое время при классификации документа. Попробуйте повторить запрос позже.",
+        NETWORK:
+          "Не удалось подключиться к LLM-сервису при классификации. Проверьте подключение к интернету и настройки LLM.",
+        LLM_API:
+          "LLM-сервис вернул ошибку при классификации документа. Проверьте API-ключ и лимиты.",
+        LLM_EMPTY: "LLM вернула пустой ответ при классификации документа.",
+      });
+      return;
+    }
 
     if (!isBft) {
       this.logger.warn("Document rejected — not a БФТ");
@@ -129,7 +163,16 @@ export class ResearchOrchestratorService {
     // Шаг 3: Поиск похожих тестов (векторный семантический поиск)
     this.emitStage(event$, "search_similar");
     this.logger.log("Step 3: Searching for similar tests via vector DB...");
-    const similarTests = await this.knowledgeBase.findSimilarTests(pageText, 5);
+    let similarTests: TestKnowledgeEntry[];
+    try {
+      similarTests = await this.knowledgeBase.findSimilarTests(pageText, 5);
+    } catch (err) {
+      this.emitError(event$, "search_similar", err, {
+        VECTOR_DB:
+          "Ошибка при поиске в векторной базе знаний. Убедитесь, что база данных инициализирована (pnpm build-vector-db).",
+      });
+      return;
+    }
     this.completeStage(
       event$,
       "search_similar",
@@ -161,10 +204,31 @@ export class ResearchOrchestratorService {
     const similarTestsCtx = this.buildSimilarTestsContext(similarTests);
 
     // Шаг 6: Генерация результата
-    const llmResult = await this.llm.synthesizeResearch(
-      documentContext,
-      similarTestsCtx,
-    );
+    let llmResult: {
+      class: ResearchResult["class"];
+      percentClass: ResearchResult["percentClass"];
+      descClass: ResearchResult["descClass"];
+      metrics: ResearchResult["metrics"];
+    };
+    try {
+      llmResult = await this.llm.synthesizeResearch(
+        documentContext,
+        similarTestsCtx,
+      );
+    } catch (err) {
+      this.emitError(event$, "synthesize", err, {
+        TIMEOUT:
+          "LLM не ответила за отведённое время при генерации результата. Попробуйте повторить запрос позже.",
+        NETWORK:
+          "Не удалось подключиться к LLM-сервису при генерации результата. Проверьте подключение к интернету и настройки LLM.",
+        LLM_API:
+          "LLM-сервис вернул ошибку при генерации результата. Проверьте API-ключ и лимиты.",
+        LLM_EMPTY: "LLM вернула пустой ответ при генерации результата.",
+        LLM_VALIDATION:
+          "LLM вернула ответ, который не прошёл валидацию. Попробуйте повторить запрос — иногда LLM возвращает некорректный формат.",
+      });
+      return;
+    }
 
     this.logger.log(
       `Pipeline complete: class=${llmResult.class.value}, percent=${llmResult.percentClass.value}%`,
@@ -194,6 +258,138 @@ export class ResearchOrchestratorService {
     detail?: string,
   ) {
     event$.next({ type: "stage_completed", stage, detail });
+  }
+
+  /**
+   * Отправить SSE-событие ошибки с классификацией.
+   *
+   * @param stage — стадия, на которой произошла ошибка
+   * @param err  — перехваченное исключение
+   * @param messages — маппинг ErrorCode → пользовательское сообщение.
+   *                   Значение может быть строкой или кортежем [message, subCode].
+   *                   Если ни один код не подходит, используется UNKNOWN.
+   */
+  private emitError(
+    event$: Subject<ResearchSSEEvent>,
+    stage: PipelineStageId,
+    err: unknown,
+    messages: Partial<Record<ErrorCode, string | [string, string]>>,
+  ): void {
+    const code = this.classifyError(err);
+    const entry = messages[code];
+
+    let message: string;
+    let details: string | undefined;
+
+    if (entry) {
+      if (Array.isArray(entry)) {
+        message = entry[0];
+        details = entry[1];
+      } else {
+        message = entry;
+      }
+    } else {
+      // Fallback для кодов без явного сообщения
+      message =
+        err instanceof Error ? err.message : "Неизвестная ошибка пайплайна";
+    }
+
+    // Дополняем details оригинальным сообщением об ошибке
+    const errMessage = err instanceof Error ? err.message : String(err);
+    details = details
+      ? `${details}\nТехническая информация: ${errMessage}`
+      : errMessage;
+
+    this.logger.error(
+      `Pipeline error at stage "${stage}" [${code}]: ${errMessage}`,
+      err instanceof Error ? err.stack : undefined,
+    );
+
+    this.completeStage(event$, stage);
+    event$.next({ type: "error", message, stage, code, details });
+    event$.complete();
+  }
+
+  /** Классифицировать ошибку по типу */
+  private classifyError(err: unknown): ErrorCode {
+    if (!err || !(err instanceof Error)) return "UNKNOWN";
+
+    const msg = err.message.toLowerCase();
+
+    // Timeout
+    if (
+      msg.includes("timeout") ||
+      msg.includes("etimedout") ||
+      msg.includes("econnrefused") ||
+      msg.includes("timed out") ||
+      msg.includes("request timeout")
+    ) {
+      return "TIMEOUT";
+    }
+
+    // Network / connection
+    if (
+      msg.includes("econnreset") ||
+      msg.includes("enotfound") ||
+      msg.includes("network") ||
+      msg.includes("fetch failed") ||
+      msg.includes("socket hang up") ||
+      msg.includes("epipe")
+    ) {
+      return "NETWORK";
+    }
+
+    // LLM validation (zod / JSON parse)
+    if (
+      msg.includes("validation") ||
+      msg.includes("zod") ||
+      msg.includes("json") ||
+      msg.includes("parse") ||
+      msg.includes("schema")
+    ) {
+      return "LLM_VALIDATION";
+    }
+
+    // LLM empty response
+    if (msg.includes("empty response") || msg.includes("no content")) {
+      return "LLM_EMPTY";
+    }
+
+    // LLM API errors (4xx/5xx, rate limit, auth)
+    if (
+      msg.includes("401") ||
+      msg.includes("403") ||
+      msg.includes("429") ||
+      msg.includes("500") ||
+      msg.includes("502") ||
+      msg.includes("503") ||
+      msg.includes("rate limit") ||
+      msg.includes("quota") ||
+      msg.includes("api key")
+    ) {
+      return "LLM_API";
+    }
+
+    // Confluence / MCP
+    if (
+      msg.includes("mcp") ||
+      msg.includes("confluence") ||
+      msg.includes("page")
+    ) {
+      return "CONFLUENCE";
+    }
+
+    // Vector DB
+    if (
+      msg.includes("vector") ||
+      msg.includes("lancedb") ||
+      msg.includes("embedding") ||
+      msg.includes("table")
+    ) {
+      return "VECTOR_DB";
+    }
+
+    return "UNKNOWN";
   }
 
   private buildDocumentContext(

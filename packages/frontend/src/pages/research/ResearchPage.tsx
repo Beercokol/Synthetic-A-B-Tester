@@ -30,7 +30,6 @@ export default function ResearchPage() {
   const [additionalInfo, setAdditionalInfo] = useState("");
   const [metrics, setMetrics] = useState<string[]>([]);
   const [metricOptions, setMetricOptions] = useState<MetricOption[]>([]);
-  const [error, setError] = useState<string | null>(null);
 
   const {
     state: pipeline,
@@ -56,7 +55,6 @@ export default function ResearchPage() {
   const handleSubmit = useCallback(async () => {
     if (!canSubmit) return;
 
-    setError(null);
     resetStream();
 
     const trimmedInfo = additionalInfo.trim();
@@ -69,8 +67,9 @@ export default function ResearchPage() {
   }, [abortPipeline]);
 
   const handleDismissError = useCallback(() => {
-    setError(null);
-  }, []);
+    // Сбрасываем ошибку пайплайна через сброс всего состояния
+    reset();
+  }, [reset]);
 
   // Когда приходит результат — запускаем стриминг описания
   useEffect(() => {
@@ -90,8 +89,12 @@ export default function ResearchPage() {
     }
   }, [pipeline.result, pipeline.streaming, notify]);
 
-  // Ошибка из пайплайна
-  const displayError = error ?? pipeline.error ?? pipeline.rejectionReason;
+  // Ошибка из пайплайна — приоритет: pipeline.error > pipeline.rejectionReason
+  const displayError =
+    pipeline.error ??
+    (pipeline.rejectionReason
+      ? { message: pipeline.rejectionReason, code: "UNKNOWN" as const }
+      : null);
 
   const descriptionPartial =
     stream.partials[DESC_STREAM_ID] ?? pipeline.result?.descClass.value ?? "";
@@ -162,8 +165,9 @@ export default function ResearchPage() {
           <>
             <Divider />
             <ResearchError
-              message={displayError}
+              error={displayError}
               onDismiss={handleDismissError}
+              onRetry={canSubmit ? handleSubmit : undefined}
             />
           </>
         )}

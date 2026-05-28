@@ -53,6 +53,7 @@ export class ResearchController {
           type: "error",
           message:
             err instanceof Error ? err.message : "Неизвестная ошибка пайплайна",
+          code: "UNKNOWN",
         };
         res.write(`data: ${JSON.stringify(errorEvent)}\n\n`);
         res.end();

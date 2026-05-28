@@ -3,6 +3,7 @@ import { useTheme } from "@mui/material/styles";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 import AutorenewIcon from "@mui/icons-material/Autorenew";
+import ErrorIcon from "@mui/icons-material/Error";
 import type { PipelineStageId } from "@/shared/types";
 import { PIPELINE_STAGES } from "@/shared/types";
 import type { StageStatus } from "@/shared/hooks";
@@ -28,6 +29,7 @@ const STATUS_ICON: Record<StageStatus, React.ReactNode> = {
     />
   ),
   completed: <CheckCircleIcon sx={{ fontSize: 20, color: "success.main" }} />,
+  failed: <ErrorIcon sx={{ fontSize: 20, color: "error.main" }} />,
 };
 
 export default function PipelineProgress({
@@ -79,6 +81,7 @@ export default function PipelineProgress({
           const status = stages[stage.id];
           const detail = stageDetails[stage.id];
           const isActive = status === "active";
+          const isFailed = status === "failed";
 
           return (
             <Box
@@ -94,13 +97,21 @@ export default function PipelineProgress({
                   ? isDark
                     ? "rgba(144,202,249,0.12)"
                     : "primary.50"
-                  : "transparent",
+                  : isFailed
+                    ? isDark
+                      ? "rgba(239,83,80,0.12)"
+                      : "error.50"
+                    : "transparent",
                 border: "1px solid",
                 borderColor: isActive
                   ? isDark
                     ? "rgba(144,202,249,0.24)"
                     : "primary.200"
-                  : "transparent",
+                  : isFailed
+                    ? isDark
+                      ? "rgba(239,83,80,0.24)"
+                      : "error.200"
+                    : "transparent",
                 transition: "all 0.3s ease",
               }}
             >
@@ -132,9 +143,13 @@ export default function PipelineProgress({
                           ? isDark
                             ? "rgba(144,202,249,0.16)"
                             : "primary.100"
-                          : isDark
-                            ? "rgba(255,255,255,0.08)"
-                            : "grey.100",
+                          : isFailed
+                            ? isDark
+                              ? "rgba(239,83,80,0.16)"
+                              : "error.100"
+                            : isDark
+                              ? "rgba(255,255,255,0.08)"
+                              : "grey.100",
                     color:
                       status === "completed"
                         ? isDark
@@ -144,7 +159,11 @@ export default function PipelineProgress({
                           ? isDark
                             ? "primary.light"
                             : "primary.dark"
-                          : "grey.500",
+                          : isFailed
+                            ? isDark
+                              ? "error.light"
+                              : "error.dark"
+                            : "grey.500",
                     fontWeight: 600,
                     fontSize: "0.7rem",
                   }}
@@ -159,9 +178,13 @@ export default function PipelineProgress({
                 <Typography
                   variant="body2"
                   sx={{
-                    fontWeight: isActive ? 600 : 400,
+                    fontWeight: isActive || isFailed ? 600 : 400,
                     color:
-                      status === "pending" ? "text.disabled" : "text.primary",
+                      status === "pending"
+                        ? "text.disabled"
+                        : isFailed
+                          ? "error.main"
+                          : "text.primary",
                   }}
                 >
                   {stage.label}
@@ -170,7 +193,11 @@ export default function PipelineProgress({
                   variant="caption"
                   sx={{
                     color:
-                      status === "pending" ? "text.disabled" : "text.secondary",
+                      status === "pending"
+                        ? "text.disabled"
+                        : isFailed
+                          ? "error.light"
+                          : "text.secondary",
                     lineHeight: 1.4,
                   }}
                 >
@@ -182,6 +209,15 @@ export default function PipelineProgress({
                     size="small"
                     variant="outlined"
                     color="success"
+                    sx={{ mt: 0.5, height: 20, fontSize: "0.7rem" }}
+                  />
+                )}
+                {isFailed && (
+                  <Chip
+                    label="Ошибка"
+                    size="small"
+                    variant="outlined"
+                    color="error"
                     sx={{ mt: 0.5, height: 20, fontSize: "0.7rem" }}
                   />
                 )}

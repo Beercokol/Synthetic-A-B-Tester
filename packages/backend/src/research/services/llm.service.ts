@@ -167,9 +167,9 @@ XL — очень сильный эффект, редкий большой вы�
 ${documentContext}
 ---
 
-Похожие тесты из базы знаний (используй для корректировки вероятности совпадения с реальным масштабом и сверки с историческими аналогами — НЕ подменяй ими оценку критериев по документу):
----
-${similarTestsContext}
+// Похожие тесты из базы знаний (используй для корректировки вероятности совпадения с реальным масштабом и сверки с историческими аналогами — НЕ подменяй ими оценку критериев по документу):
+// ---
+// ${similarTestsContext}
 ---
 
 Верни ТОЛЬКО валидный JSON (без markdown-блоков, без пояснений) следующей структуры:
@@ -218,6 +218,17 @@ ${similarTestsContext}
   // ─── Private helpers ────────────────────────────────────
 
   private async callLlm(prompt: string, retries = 3): Promise<string> {
+    // Диагностика: логируем конфигурацию перед первым запросом
+    this.logger.log(
+      `LLM request: url=${this.baseUrl}/chat/completions model=${this.model} apiKey=${this.apiKey ? "***" + this.apiKey.slice(-4) : "(EMPTY)"} promptLen=${prompt.length}`,
+    );
+
+    if (!this.apiKey) {
+      throw new Error(
+        "LLM_API_KEY не задан. Установите переменную окружения LLM_API_KEY в .env",
+      );
+    }
+
     for (let attempt = 1; attempt <= retries; attempt++) {
       try {
         const { data } = await firstValueFrom(
@@ -235,7 +246,7 @@ ${similarTestsContext}
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${this.apiKey}`,
               },
-              timeout: 60_000, // 1 минута
+              timeout: 120_000, // 2 минуты
             },
           ),
         );
@@ -247,9 +258,17 @@ ${similarTestsContext}
         return content;
       } catch (error) {
         const isLastAttempt = attempt === retries;
-        this.logger.warn(
-          `LLM call attempt ${attempt}/${retries} failed: ${error instanceof Error ? error.message : error}`,
-        );
+        const errMsg = error instanceof Error ? error.message : String(error);
+
+        if (errMsg.includes("timeout") || errMsg.includes("exceeded")) {
+          this.logger.error(
+            `LLM timeout on attempt ${attempt}/${retries}: url=${this.baseUrl}/chat/completions model=${this.model} — провайдер не ответил за 60с. Проверьте доступность прокси и корректность имени модели.`,
+          );
+        } else {
+          this.logger.warn(
+            `LLM call attempt ${attempt}/${retries} failed: ${errMsg}`,
+          );
+        }
 
         if (isLastAttempt) {
           throw error;

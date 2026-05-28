@@ -17,5 +17,6 @@ export type {
   RejectedEvent,
   ResultEvent,
   ErrorEvent,
+  ErrorCode,
 } from "./pipeline";
 export { PIPELINE_STAGES } from "./pipeline";
