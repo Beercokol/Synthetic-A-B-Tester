@@ -1,7 +1,7 @@
 export type ScaleClass = "XS" | "S" | "M" | "L" | "XL";
 
 export const SCALE_LABELS: Record<ScaleClass, string> = {
-  XS: "XS — скорее нулевой или незаметный эффект",
+  XS: "XS — нулевой или незаметный эффект",
   S: "S — небольшой эффект",
   M: "M — заметный эффект",
   L: "L — сильный эффект",

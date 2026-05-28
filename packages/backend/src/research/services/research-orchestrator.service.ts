@@ -137,7 +137,6 @@ export class ResearchOrchestratorService {
     );
 
     // Шаг 4: Собираем дополнительный контекст из Confluence
-    let additionalContext: string[] = [];
     this.emitStage(event$, "gather_context");
     if (similarTests.length > 0) {
       this.logger.log(
@@ -151,19 +150,21 @@ export class ResearchOrchestratorService {
     }
     this.completeStage(event$, "gather_context");
 
-    // Шаг 5: Формируем общий контекст для LLM
+    // Шаг 5: Формируем контекст для LLM
     this.emitStage(event$, "synthesize");
     this.logger.log("Step 5: Synthesizing research result via LLM...");
-    const fullContext = this.buildFullContext(
+    const documentContext = this.buildDocumentContext(
       pageText,
-      similarTests,
-      additionalContext,
       metrics,
       additionalInfo,
     );
+    const similarTestsCtx = this.buildSimilarTestsContext(similarTests);
 
     // Шаг 6: Генерация результата
-    const llmResult = await this.llm.synthesizeResearch(fullContext);
+    const llmResult = await this.llm.synthesizeResearch(
+      documentContext,
+      similarTestsCtx,
+    );
 
     this.logger.log(
       `Pipeline complete: class=${llmResult.class.value}, percent=${llmResult.percentClass.value}%`,
@@ -195,10 +196,8 @@ export class ResearchOrchestratorService {
     event$.next({ type: "stage_completed", stage, detail });
   }
 
-  private buildFullContext(
+  private buildDocumentContext(
     pageText: string,
-    similarTests: TestKnowledgeEntry[],
-    additionalContext: string[],
     metrics?: string[],
     additionalInfo?: string,
   ): string {
@@ -206,45 +205,6 @@ export class ResearchOrchestratorService {
 
     parts.push("=== ИСХОДНЫЙ ДОКУМЕНТ (БФТ) ===");
     parts.push(pageText);
-
-    if (similarTests.length > 0) {
-      parts.push("\n=== ПОХОЖИЕ ТЕСТЫ ИЗ БАЗЫ ЗНАНИЙ ===");
-      for (const test of similarTests) {
-        parts.push(`\n--- Тест #${test.ab_test_id} ---`);
-        parts.push(`Период: ${test.start_date} — ${test.end_date}`);
-        parts.push(`Описание: ${test.description}`);
-        if (test.conclusion) parts.push(`Заключение: ${test.conclusion}`);
-        if (test.result_label) parts.push(`Результат: ${test.result_label}`);
-
-        const nonNullMetrics = Object.entries(test.metrics_values).filter(
-          ([, v]) => v !== null,
-        );
-        if (nonNullMetrics.length > 0) {
-          parts.push("Метрики (значения):");
-          for (const [key, value] of nonNullMetrics) {
-            parts.push(`  ${key}: ${value}`);
-          }
-        }
-
-        const significantPvals = Object.entries(test.metrics_p_values).filter(
-          ([, v]) => v !== null && v <= 0.05,
-        );
-        if (significantPvals.length > 0) {
-          parts.push("Значимые p-values (≤0.05):");
-          for (const [key, value] of significantPvals) {
-            parts.push(`  ${key}: ${value}`);
-          }
-        }
-      }
-    }
-
-    if (additionalContext.length > 0) {
-      parts.push("\n=== ДОПОЛНИТЕЛЬНЫЙ КОНТЕКСТ ИЗ CONFLUENCE ===");
-      additionalContext.forEach((ctx, i) => {
-        parts.push(`\n--- Контекст ${i + 1} ---`);
-        parts.push(ctx);
-      });
-    }
 
     if (additionalInfo) {
       parts.push("\n=== ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ ОТ ПОЛЬЗОВАТЕЛЯ ===");
@@ -254,6 +214,45 @@ export class ResearchOrchestratorService {
     if (metrics && metrics.length > 0) {
       parts.push("\n=== ЦЕЛЕВЫЕ МЕТРИКИ ===");
       parts.push(metrics.join(", "));
+    }
+
+    return parts.join("\n");
+  }
+
+  private buildSimilarTestsContext(similarTests: TestKnowledgeEntry[]): string {
+    if (similarTests.length === 0) {
+      return "Похожих тестов не найдено.";
+    }
+
+    const parts: string[] = [];
+    parts.push(`Найдено ${similarTests.length} похожих тестов:`);
+
+    for (const test of similarTests) {
+      parts.push(`\n--- Тест #${test.ab_test_id} ---`);
+      parts.push(`Период: ${test.start_date} — ${test.end_date}`);
+      parts.push(`Описание: ${test.description}`);
+      if (test.conclusion) parts.push(`Заключение: ${test.conclusion}`);
+      if (test.result_label) parts.push(`Результат: ${test.result_label}`);
+
+      const nonNullMetrics = Object.entries(test.metrics_values).filter(
+        ([, v]) => v !== null,
+      );
+      if (nonNullMetrics.length > 0) {
+        parts.push("Метрики (значения):");
+        for (const [key, value] of nonNullMetrics) {
+          parts.push(`  ${key}: ${value}`);
+        }
+      }
+
+      const significantPvals = Object.entries(test.metrics_p_values).filter(
+        ([, v]) => v !== null && v <= 0.05,
+      );
+      if (significantPvals.length > 0) {
+        parts.push("Значимые p-values (≤0.05):");
+        for (const [key, value] of significantPvals) {
+          parts.push(`  ${key}: ${value}`);
+        }
+      }
     }
 
     return parts.join("\n");
