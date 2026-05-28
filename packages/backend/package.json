@@ -10,6 +10,7 @@
     "start:prod": "node dist/main",
     "lint": "oxlint ./src",
     "format": "oxfmt --write ./src",
+    "enrich": "npx tsx scripts/enrich-tests.ts",
     "check": "oxlint ./src && oxfmt --check ./src"
   },
   "dependencies": {
