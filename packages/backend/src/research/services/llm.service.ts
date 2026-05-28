@@ -217,30 +217,51 @@ ${similarTestsContext}
 
   // ─── Private helpers ────────────────────────────────────
 
-  private async callLlm(prompt: string): Promise<string> {
-    const { data } = await firstValueFrom(
-      this.httpService.post<{
-        choices?: Array<{ message?: { content?: string } }>;
-      }>(
-        `${this.baseUrl}/chat/completions`,
-        {
-          model: this.model,
-          messages: [{ role: "user", content: prompt }],
-          temperature: 0.3,
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${this.apiKey}`,
-          },
-        },
-      ),
-    );
+  private async callLlm(prompt: string, retries = 3): Promise<string> {
+    for (let attempt = 1; attempt <= retries; attempt++) {
+      try {
+        const { data } = await firstValueFrom(
+          this.httpService.post<{
+            choices?: Array<{ message?: { content?: string } }>;
+          }>(
+            `${this.baseUrl}/chat/completions`,
+            {
+              model: this.model,
+              messages: [{ role: "user", content: prompt }],
+              temperature: 0.3,
+            },
+            {
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${this.apiKey}`,
+              },
+              timeout: 60_000, // 1 минута
+            },
+          ),
+        );
 
-    const content = data?.choices?.[0]?.message?.content;
-    if (!content) {
-      throw new Error("LLM returned empty response");
+        const content = data?.choices?.[0]?.message?.content;
+        if (!content) {
+          throw new Error("LLM returned empty response");
+        }
+        return content;
+      } catch (error) {
+        const isLastAttempt = attempt === retries;
+        this.logger.warn(
+          `LLM call attempt ${attempt}/${retries} failed: ${error instanceof Error ? error.message : error}`,
+        );
+
+        if (isLastAttempt) {
+          throw error;
+        }
+
+        // Экспоненциальная задержка: 1s, 2s
+        const delayMs = 1000 * Math.pow(2, attempt - 1);
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+      }
     }
-    return content;
+
+    // Недостижимо, но нужно для типизации
+    throw new Error("LLM call failed after all retries");
   }
 }
