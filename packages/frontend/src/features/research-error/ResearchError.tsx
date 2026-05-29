@@ -13,7 +13,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import type { PipelineErrorInfo } from "@/shared/hooks/useResearchStream";
-import type { ErrorCode, PipelineStageId } from "@/shared/types";
+import type { ErrorCode } from "@/shared/types";
 import { PIPELINE_STAGES } from "@/shared/types";
 
 /** Человекочитаемые названия кодов ошибок */
@@ -109,7 +109,7 @@ export default function ResearchError({
         <CloseIcon fontSize="small" />
       </IconButton>
 
-      <Stack direction="row" spacing={2} alignItems="flex-start">
+      <Stack direction="row" spacing={2} sx={{ alignItems: "flex-start" }}>
         {/* SVG иконка-предупреждение */}
         <Box
           sx={(theme) => ({

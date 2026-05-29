@@ -35,6 +35,7 @@ export default function ResearchPage() {
     state: pipeline,
     start: startPipeline,
     abort: abortPipeline,
+    reset: resetPipeline,
   } = useResearchStream();
 
   const { notify } = useBrowserNotification();
@@ -68,8 +69,8 @@ export default function ResearchPage() {
 
   const handleDismissError = useCallback(() => {
     // Сбрасываем ошибку пайплайна через сброс всего состояния
-    reset();
-  }, [reset]);
+    resetPipeline();
+  }, [resetPipeline]);
 
   // Когда приходит результат — запускаем стриминг описания
   useEffect(() => {
