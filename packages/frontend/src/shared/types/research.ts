@@ -8,30 +8,46 @@ export const SCALE_LABELS: Record<ScaleClass, string> = {
   XL: "XL — очень сильный эффект / редкий большой выигрыш",
 };
 
-/** Вес каждого критерия (1–5) */
+/** Вес каждого критерия (0–2 × вес, max 50) */
 export const CRITERIA_WEIGHTS: Record<string, number> = {
-  "Влияние на конверсию": 5,
-  "Охват аудитории": 4,
-  "Длительность эффекта": 3,
-  Вовлеченность: 3,
-  "Влияние на LTV": 4,
-  "Сложность реализации": 2,
-  "Влияние на UX": 3,
-  "Гибкость и масштабируемость": 3,
-  "Влияние на репутацию продукта": 2,
-  "Время жизни фичи": 2,
-  "Влияние на рост": 3,
-  "Влияние на удержание": 3,
-  "Влияние на вовлеченность": 3,
-  "Влияние на доход": 5,
-  "Влияние на лояльность": 2,
+  "Прямая связь с ARPU/выручкой": 5,
+  "Близость к оплате": 5,
+  "Ожидаемое влияние на conversion": 4,
+  "Retention/LTV": 3,
+  "Core-воронка": 4,
+  "Охват релевантной аудитории": 3,
+  "Частота касаний": 2,
+  "Персонализация/триггерность/соревновательность": 2,
+  Энэйблерность: 4,
+  "Потенциал масштаба/тиражируемость": 2,
+  "Стратегическая важность": 2,
+  "Новизна поверхности": 1,
+  "Денежная поверхность родителя": 3,
 };
 
 /** Распарсенный критерий из descClass.value */
 export interface ParsedCriterion {
   name: string;
-  score: number; // 1–5
-  weight: number; // 1–5
+  score: number; // 0–2
+  weight: number; // multiplier
+  weightedScore: number; // score × weight
+  justification: string;
+}
+
+/** Распарсенный штраф */
+export interface ParsedPenalty {
+  value: number; // 0 to -8
+  justification: string;
+}
+
+/** Распарсенные правила-исключения */
+export interface ParsedExceptionRules {
+  applied: string;
+}
+
+/** Распарсенная строка ARPU */
+export interface ParsedArpu {
+  range: string;
   justification: string;
 }
 
@@ -43,8 +59,13 @@ export interface ParsedTotal {
 
 /** Результат парсинга descClass.value */
 export interface ParsedDescription {
+  normalization: string;
   criteria: ParsedCriterion[];
+  penalty: ParsedPenalty | null;
   total: ParsedTotal | null;
+  exceptionRules: ParseExceptionRules | null;
+  arpuAllUsers: ParsedArpu | null;
+  arpuAppUsers: ParsedArpu | null;
   rawRemaining: string;
 }
 
@@ -60,6 +81,8 @@ export interface ResearchResult {
   descClass: { title: string; value: string };
   metrics: string[];
   usedTests: UsedTestInfo[];
+  arpuAllUsers: { title: string; value: string };
+  arpuAppUsers: { title: string; value: string };
 }
 
 /** Ответ оркестратора — документ отклонён */

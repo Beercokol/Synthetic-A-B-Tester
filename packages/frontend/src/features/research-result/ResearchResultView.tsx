@@ -14,6 +14,7 @@ import {
   CRITERIA_WEIGHTS,
   type ParsedCriterion,
   type ParsedDescription,
+  type ParsedArpu,
 } from "@/shared/types/research";
 
 const SCALE_COLORS: Record<
@@ -27,13 +28,11 @@ const SCALE_COLORS: Record<
   XL: "error",
 };
 
-/** Цвет полосы оценки по значению 1–5 */
+/** Цвет полосы оценки по значению 0–2 */
 const SCORE_COLORS: Record<number, string> = {
-  1: "#ef5350",
-  2: "#ff9800",
-  3: "#ffc107",
-  4: "#66bb6a",
-  5: "#2e7d32",
+  0: "#9e9e9e",
+  1: "#ff9800",
+  2: "#2e7d32",
 };
 
 /** Цвет веса критерия */
@@ -45,6 +44,15 @@ const WEIGHT_COLORS: Record<number, string> = {
   5: "#ec407a",
 };
 
+/** Интервалы маппинга баллов в класс */
+const SCALE_INTERVALS = [
+  { label: "XS", range: "0–10" },
+  { label: "S", range: "11–20" },
+  { label: "M", range: "21–35" },
+  { label: "L", range: "36–45" },
+  { label: "XL", range: "46–50" },
+] as const;
+
 interface ResearchResultViewProps {
   result: ResearchResult;
   /** Currently visible portion of the description (streamed) */
@@ -55,40 +63,88 @@ interface ResearchResultViewProps {
 
 /**
  * Парсит descClass.value в структурированный список критериев.
- * Формат строки:
- *   Критерий: X/5 — обоснование
+ * Новый формат строки:
+ *   Нормализация: <3-6 строк>
+ *   Критерий: 0/1/2 (×W) = <балл> — обоснование
  *   ...
- *   Итоговая оценка: N баллов → Класс
+ *   Штраф: <от 0 до -8> — обоснование
+ *   Итого: N баллов → Класс
+ *   Правила-исключения: <текст или 'нет'>
+ *   ARPU all users: <диапазон> — обоснование
+ *   ARPU app users: <диапазон> — обоснование
  */
 function parseDescription(text: string): ParsedDescription {
   const criteria: ParsedCriterion[] = [];
-  let total = null;
+  let normalization = "";
+  let penalty: ParsedDescription["penalty"] = null;
+  let total: ParsedDescription["total"] = null;
+  let exceptionRules: ParsedDescription["exceptionRules"] = null;
+  let arpuAllUsers: ParsedDescription["arpuAllUsers"] = null;
+  let arpuAppUsers: ParsedDescription["arpuAppUsers"] = null;
   const rawRemaining: string[] = [];
 
   const lines = text.split("\n");
+
+  // Собираем нормализацию (строки до первого критерия)
+  let normalizationLines: string[] = [];
+  let foundFirstCriterion = false;
 
   for (const line of lines) {
     const trimmed = line.trim();
     if (!trimmed) continue;
 
-    // Попытка распарсить критерий: "Название: X/5 — обоснование"
+    // Попытка распарсить критерий: "Название: 0/1/2 (×5) = 10 — обоснование"
     const criterionMatch = trimmed.match(
-      /^(.+?):\s*(\d)\s*\/\s*5\s*[—–-]\s*(.+)$/,
+      /^(.+?):\s*(\d)\s*\/\s*[12]\s*\(×(\d+)\)\s*=\s*(\d+)\s*[—–-]\s*(.+)$/,
     );
     if (criterionMatch) {
+      foundFirstCriterion = true;
       const name = criterionMatch[1].trim();
       const score = Number(criterionMatch[2]);
-      const justification = criterionMatch[3].trim();
-      const weight = CRITERIA_WEIGHTS[name] ?? 3;
-      criteria.push({ name, score, weight, justification });
+      const weight = Number(criterionMatch[3]);
+      const weightedScore = Number(criterionMatch[4]);
+      const justification = criterionMatch[5].trim();
+      criteria.push({ name, score, weight, weightedScore, justification });
       continue;
     }
 
-    // Попытка распарсить итоговую оценку: "Итоговая оценка: N баллов → Класс"
+    // Fallback: старый формат "Название: X/5 — обоснование"
+    const legacyMatch = trimmed.match(
+      /^(.+?):\s*(\d)\s*\/\s*5\s*[—–-]\s*(.+)$/,
+    );
+    if (legacyMatch && !foundFirstCriterion) {
+      foundFirstCriterion = true;
+      const name = legacyMatch[1].trim();
+      const score = Number(legacyMatch[2]);
+      const justification = legacyMatch[3].trim();
+      const weight = CRITERIA_WEIGHTS[name] ?? 3;
+      criteria.push({
+        name,
+        score,
+        weight,
+        weightedScore: score * weight,
+        justification,
+      });
+      continue;
+    }
+
+    // Штраф: "Штраф: -4 — обоснование"
+    const penaltyMatch = trimmed.match(/^Штраф:\s*(-?\d+)\s*[—–-]\s*(.+)$/);
+    if (penaltyMatch) {
+      foundFirstCriterion = true;
+      penalty = {
+        value: Number(penaltyMatch[1]),
+        justification: penaltyMatch[2].trim(),
+      };
+      continue;
+    }
+
+    // Итого: "Итого: 35 баллов → M" или "Итоговая оценка: 35 баллов → M"
     const totalMatch = trimmed.match(
-      /Итоговая оценка:\s*(\d+)\s*баллов?\s*[→>]\s*(XS|S|M|L|XL)/i,
+      /(?:Итого|Итоговая оценка):\s*(-?\d+)\s*баллов?\s*[→>]\s*(XS|S|M|L|XL)/i,
     );
     if (totalMatch) {
+      foundFirstCriterion = true;
       total = {
         points: Number(totalMatch[1]),
         scaleClass: totalMatch[2].toUpperCase() as
@@ -101,15 +157,65 @@ function parseDescription(text: string): ParsedDescription {
       continue;
     }
 
-    rawRemaining.push(trimmed);
+    // Правила-исключения: "Правила-исключения: ..."
+    const exceptionMatch = trimmed.match(/^Правила-исключения:\s*(.+)$/);
+    if (exceptionMatch) {
+      foundFirstCriterion = true;
+      exceptionRules = { applied: exceptionMatch[1].trim() };
+      continue;
+    }
+
+    // ARPU all users: "ARPU all users: ±0-0.5% — обоснование"
+    const arpuAllMatch = trimmed.match(
+      /^ARPU all users:\s*(.+?)\s*[—–-]\s*(.+)$/,
+    );
+    if (arpuAllMatch) {
+      foundFirstCriterion = true;
+      arpuAllUsers = {
+        range: arpuAllMatch[1].trim(),
+        justification: arpuAllMatch[2].trim(),
+      };
+      continue;
+    }
+
+    // ARPU app users: "ARPU app users: ±0-1% — обоснование"
+    const arpuAppMatch = trimmed.match(
+      /^ARPU app users:\s*(.+?)\s*[—–-]\s*(.+)$/,
+    );
+    if (arpuAppMatch) {
+      foundFirstCriterion = true;
+      arpuAppUsers = {
+        range: arpuAppMatch[1].trim(),
+        justification: arpuAppMatch[2].trim(),
+      };
+      continue;
+    }
+
+    // Если ещё не нашли первый критерий — это нормализация
+    if (!foundFirstCriterion) {
+      normalizationLines.push(trimmed);
+    } else {
+      rawRemaining.push(trimmed);
+    }
   }
 
-  return { criteria, total, rawRemaining: rawRemaining.join("\n") };
+  normalization = normalizationLines.join("\n");
+
+  return {
+    normalization,
+    criteria,
+    penalty,
+    total,
+    exceptionRules,
+    arpuAllUsers,
+    arpuAppUsers,
+    rawRemaining: rawRemaining.join("\n"),
+  };
 }
 
 /** Одна строка критерия с полосой оценки */
 function CriterionRow({ criterion }: { criterion: ParsedCriterion }) {
-  const { name, score, weight, justification } = criterion;
+  const { name, score, weight, weightedScore, justification } = criterion;
   const scoreColor = SCORE_COLORS[score] ?? "#9e9e9e";
 
   return (
@@ -137,18 +243,18 @@ function CriterionRow({ criterion }: { criterion: ParsedCriterion }) {
             {name}
           </Typography>
           <Chip
-            label={`Вес ${weight}`}
+            label={`×${weight}`}
             size="small"
             sx={{
-              bgcolor: `${WEIGHT_COLORS[weight]}18`,
-              color: WEIGHT_COLORS[weight],
+              bgcolor: `${WEIGHT_COLORS[weight] ?? "#78909c"}18`,
+              color: WEIGHT_COLORS[weight] ?? "#78909c",
               fontWeight: 600,
               fontSize: "0.7rem",
               height: 22,
             }}
           />
           <Chip
-            label={`${score}/5`}
+            label={`${score}/2`}
             size="small"
             sx={{
               bgcolor: `${scoreColor}18`,
@@ -159,13 +265,23 @@ function CriterionRow({ criterion }: { criterion: ParsedCriterion }) {
               minWidth: 44,
             }}
           />
+          <Chip
+            label={`= ${weightedScore}`}
+            size="small"
+            variant="outlined"
+            sx={{
+              fontWeight: 700,
+              fontSize: "0.75rem",
+              height: 24,
+            }}
+          />
         </Box>
 
         {/* Полоса оценки */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
           <LinearProgress
             variant="determinate"
-            value={(score / 5) * 100}
+            value={(score / 2) * 100}
             sx={{
               flexGrow: 1,
               height: 6,
@@ -198,6 +314,48 @@ function CriterionRow({ criterion }: { criterion: ParsedCriterion }) {
   );
 }
 
+/** Блок ARPU-оценки */
+function ArpuBlock({
+  arpu,
+  title,
+}: {
+  arpu: ParsedArpu | null;
+  title: string;
+}) {
+  if (!arpu) return null;
+  return (
+    <Paper
+      variant="outlined"
+      sx={{
+        p: 2,
+        bgcolor: "background.default",
+        borderRadius: 2,
+      }}
+    >
+      <Stack spacing={0.5}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+            {title}
+          </Typography>
+          <Chip
+            label={arpu.range}
+            size="small"
+            color="primary"
+            sx={{ fontWeight: 700, fontSize: "0.8rem" }}
+          />
+        </Box>
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ lineHeight: 1.5 }}
+        >
+          {arpu.justification}
+        </Typography>
+      </Stack>
+    </Paper>
+  );
+}
+
 export default function ResearchResultView({
   result,
   descriptionPartial,
@@ -212,7 +370,14 @@ export default function ResearchResultView({
   );
 
   const hasStructuredData = parsed.criteria.length > 0;
-  const totalScore = parsed.criteria.reduce((sum, c) => sum + c.score, 0);
+
+  // Считаем взвешенный итог из критериев
+  const weightedTotal = parsed.criteria.reduce(
+    (sum, c) => sum + c.weightedScore,
+    0,
+  );
+  const totalWithPenalty = weightedTotal + (parsed.penalty?.value ?? 0);
+  const finalTotal = Math.min(50, Math.max(0, totalWithPenalty));
 
   return (
     <Paper
@@ -254,6 +419,42 @@ export default function ResearchResultView({
           </Box>
         </Box>
 
+        {/* ARPU-оценка (из JSON-полей) */}
+        {(result.arpuAllUsers || result.arpuAppUsers) && (
+          <>
+            <Divider />
+            <Box>
+              <Typography variant="overline" color="text.secondary">
+                Ожидаемое влияние на ARPU
+              </Typography>
+              <Stack spacing={1.5} sx={{ mt: 1 }}>
+                {result.arpuAllUsers && (
+                  <ArpuBlock
+                    title={result.arpuAllUsers.title}
+                    arpu={
+                      parsed.arpuAllUsers ?? {
+                        range: result.arpuAllUsers.value,
+                        justification: "",
+                      }
+                    }
+                  />
+                )}
+                {result.arpuAppUsers && (
+                  <ArpuBlock
+                    title={result.arpuAppUsers.title}
+                    arpu={
+                      parsed.arpuAppUsers ?? {
+                        range: result.arpuAppUsers.value,
+                        justification: "",
+                      }
+                    }
+                  />
+                )}
+              </Stack>
+            </Box>
+          </>
+        )}
+
         <Divider />
 
         {/* Обоснование по критериям */}
@@ -266,11 +467,84 @@ export default function ResearchResultView({
             >
               {result.descClass.title}
             </Typography>
+
+            {/* Нормализация */}
+            {parsed.normalization && (
+              <Paper
+                variant="outlined"
+                sx={{
+                  p: 2,
+                  mb: 1.5,
+                  bgcolor: "background.default",
+                  borderRadius: 2,
+                  borderLeft: "3px solid",
+                  borderColor: "primary.main",
+                }}
+              >
+                <Typography
+                  variant="subtitle2"
+                  sx={{ fontWeight: 600, mb: 0.5, color: "primary.main" }}
+                >
+                  Нормализация
+                </Typography>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ whiteSpace: "pre-wrap", lineHeight: 1.6 }}
+                >
+                  {parsed.normalization}
+                </Typography>
+              </Paper>
+            )}
+
+            {/* Критерии */}
             <Stack spacing={1.5}>
               {parsed.criteria.map((criterion) => (
                 <CriterionRow key={criterion.name} criterion={criterion} />
               ))}
             </Stack>
+
+            {/* Штраф */}
+            {parsed.penalty && (
+              <Paper
+                variant="outlined"
+                sx={{
+                  mt: 1.5,
+                  p: 2,
+                  borderRadius: 2,
+                  bgcolor: "#ef535008",
+                  borderLeft: "3px solid #ef5350",
+                }}
+              >
+                <Stack spacing={0.5}>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                    <Typography
+                      variant="subtitle2"
+                      sx={{ fontWeight: 600, color: "#ef5350" }}
+                    >
+                      Штраф
+                    </Typography>
+                    <Chip
+                      label={parsed.penalty.value}
+                      size="small"
+                      sx={{
+                        bgcolor: "#ef535018",
+                        color: "#ef5350",
+                        fontWeight: 700,
+                        fontSize: "0.8rem",
+                      }}
+                    />
+                  </Box>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ lineHeight: 1.5 }}
+                  >
+                    {parsed.penalty.justification}
+                  </Typography>
+                </Stack>
+              </Paper>
+            )}
 
             {/* Итоговая оценка */}
             {(parsed.total || parsed.criteria.length > 0) && (
@@ -297,10 +571,15 @@ export default function ResearchResultView({
                     Итоговая оценка
                   </Typography>
                   <Chip
-                    label={`${totalScore} из 75 баллов`}
+                    label={`${finalTotal} из 50 баллов`}
                     color="primary"
                     sx={{ fontWeight: 700 }}
                   />
+                  {parsed.penalty && (
+                    <Typography variant="caption" color="text.secondary">
+                      ({weightedTotal} − {Math.abs(parsed.penalty.value)} штраф)
+                    </Typography>
+                  )}
                   {parsed.total && (
                     <Chip
                       label={parsed.total.scaleClass}
@@ -313,15 +592,7 @@ export default function ResearchResultView({
                 <Box
                   sx={{ mt: 1.5, display: "flex", gap: 0.5, flexWrap: "wrap" }}
                 >
-                  {(
-                    [
-                      { label: "XS", range: "0–15" },
-                      { label: "S", range: "16–30" },
-                      { label: "M", range: "31–50" },
-                      { label: "L", range: "51–65" },
-                      { label: "XL", range: "66–75" },
-                    ] as const
-                  ).map((interval) => {
+                  {SCALE_INTERVALS.map((interval) => {
                     const isActive = parsed.total
                       ? parsed.total.scaleClass === interval.label
                       : false;
@@ -344,6 +615,35 @@ export default function ResearchResultView({
                 </Box>
               </Paper>
             )}
+
+            {/* Правила-исключения */}
+            {parsed.exceptionRules &&
+              parsed.exceptionRules.applied !== "нет" && (
+                <Paper
+                  variant="outlined"
+                  sx={{
+                    mt: 1.5,
+                    p: 2,
+                    borderRadius: 2,
+                    bgcolor: "#ab47bc08",
+                    borderLeft: "3px solid #ab47bc",
+                  }}
+                >
+                  <Typography
+                    variant="subtitle2"
+                    sx={{ fontWeight: 600, color: "#ab47bc", mb: 0.5 }}
+                  >
+                    Правила-исключения
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ lineHeight: 1.5 }}
+                  >
+                    {parsed.exceptionRules.applied}
+                  </Typography>
+                </Paper>
+              )}
 
             {/* Нераспарсенный остаток (если есть) */}
             {parsed.rawRemaining && (

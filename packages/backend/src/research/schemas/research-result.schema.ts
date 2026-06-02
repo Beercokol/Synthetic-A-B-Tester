@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { SCALE_LABELS, type ScaleClass } from '../../common/types';
+import { z } from "zod";
+import { SCALE_LABELS, type ScaleClass } from "../../common/types";
 
 const scaleValues = Object.keys(SCALE_LABELS) as [ScaleClass, ...ScaleClass[]];
 
@@ -17,6 +17,14 @@ export const researchResultSchema = z.object({
     value: z.string().min(10),
   }),
   metrics: z.array(z.string()),
+  arpuAllUsers: z.object({
+    title: z.string(),
+    value: z.string(),
+  }),
+  arpuAppUsers: z.object({
+    title: z.string(),
+    value: z.string(),
+  }),
 });
 
 export type ResearchResultSchema = z.infer<typeof researchResultSchema>;

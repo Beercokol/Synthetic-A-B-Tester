@@ -209,6 +209,8 @@ export class ResearchOrchestratorService {
       percentClass: ResearchResult["percentClass"];
       descClass: ResearchResult["descClass"];
       metrics: ResearchResult["metrics"];
+      arpuAllUsers: ResearchResult["arpuAllUsers"];
+      arpuAppUsers: ResearchResult["arpuAppUsers"];
     };
     try {
       llmResult = await this.llm.synthesizeResearch(

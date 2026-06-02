@@ -117,9 +117,11 @@ src/
 ```json
 {
   "class": { "title": "Класс масштаба", "value": "M" },
-  "percentClass": { "title": "% вероятности масштаба", "value": 65 },
-  "descClass": { "title": "Объяснение", "value": "..." },
-  "metrics": ["ctr", "conversion"]
+  "percentClass": { "title": "Вероятность совпадения", "value": 65 },
+  "descClass": { "title": "Обоснование", "value": "..." },
+  "metrics": ["ctr", "conversion"],
+  "arpuAllUsers": { "title": "ARPU all users", "value": "±0.5-1%" },
+  "arpuAppUsers": { "title": "ARPU app users", "value": "±1-2%" }
 }
 ```
 

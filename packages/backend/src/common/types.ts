@@ -25,6 +25,8 @@ export interface ResearchResult {
   descClass: { title: string; value: string };
   metrics: string[];
   usedTests: UsedTestInfo[];
+  arpuAllUsers: { title: string; value: string };
+  arpuAppUsers: { title: string; value: string };
 }
 
 export interface ResearchRequest {
