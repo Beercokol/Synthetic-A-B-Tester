@@ -15,6 +15,7 @@ import {
   type ParsedCriterion,
   type ParsedDescription,
   type ParsedArpu,
+  type ScaleClass,
 } from "@/shared/types/research";
 
 const SCALE_COLORS: Record<
@@ -29,11 +30,36 @@ const SCALE_COLORS: Record<
 };
 
 /** Цвет полосы оценки по значению 0–2 */
-const SCORE_COLORS: Record<number, string> = {
+const SCORE_COLORS_2: Record<number, string> = {
   0: "#9e9e9e",
   1: "#ff9800",
   2: "#2e7d32",
 };
+
+/** Цвет полосы оценки по значению 0–5 */
+const SCORE_COLORS_5: Record<number, string> = {
+  0: "#9e9e9e",
+  1: "#e53935",
+  2: "#ff9800",
+  3: "#fdd835",
+  4: "#66bb6a",
+  5: "#2e7d32",
+};
+
+/** Получить цвет для оценки с учётом максимального балла */
+function getScoreColor(score: number, maxScore: number): string {
+  const map = maxScore <= 2 ? SCORE_COLORS_2 : SCORE_COLORS_5;
+  return map[score] ?? "#9e9e9e";
+}
+
+/** Определить класс шкалы по количеству баллов */
+function getScaleClass(points: number): ScaleClass {
+  if (points <= 10) return "XS";
+  if (points <= 20) return "S";
+  if (points <= 35) return "M";
+  if (points <= 45) return "L";
+  return "XL";
+}
 
 /** Цвет веса критерия */
 const WEIGHT_COLORS: Record<number, string> = {
@@ -94,8 +120,9 @@ function parseDescription(text: string): ParsedDescription {
     if (!trimmed) continue;
 
     // Попытка распарсить критерий: "Название: 0/1/2 (×5) = 10 — обоснование"
+    // Поддерживает ×, x, X как символ множителя и опциональный пробел внутри скобок
     const criterionMatch = trimmed.match(
-      /^(.+?):\s*(\d)\s*\/\s*[12]\s*\(×(\d+)\)\s*=\s*(\d+)\s*[—–-]\s*(.+)$/,
+      /^(.+?):\s*(\d)\s*\/\s*[12]\s*\([×xX]\s*(\d+)\)\s*=\s*(\d+)\s*[—–-]\s*(.+)$/,
     );
     if (criterionMatch) {
       foundFirstCriterion = true;
@@ -104,7 +131,14 @@ function parseDescription(text: string): ParsedDescription {
       const weight = Number(criterionMatch[3]);
       const weightedScore = Number(criterionMatch[4]);
       const justification = criterionMatch[5].trim();
-      criteria.push({ name, score, weight, weightedScore, justification });
+      criteria.push({
+        name,
+        score,
+        weight,
+        weightedScore,
+        justification,
+        maxScore: 2,
+      });
       continue;
     }
 
@@ -112,7 +146,7 @@ function parseDescription(text: string): ParsedDescription {
     const legacyMatch = trimmed.match(
       /^(.+?):\s*(\d)\s*\/\s*5\s*[—–-]\s*(.+)$/,
     );
-    if (legacyMatch && !foundFirstCriterion) {
+    if (legacyMatch) {
       foundFirstCriterion = true;
       const name = legacyMatch[1].trim();
       const score = Number(legacyMatch[2]);
@@ -122,8 +156,9 @@ function parseDescription(text: string): ParsedDescription {
         name,
         score,
         weight,
-        weightedScore: score * weight,
+        weightedScore: Math.round((score * 2) / 5) * weight,
         justification,
+        maxScore: 5,
       });
       continue;
     }
@@ -166,9 +201,13 @@ function parseDescription(text: string): ParsedDescription {
     }
 
     // ARPU all users: "ARPU all users: ±0-0.5% — обоснование"
-    const arpuAllMatch = trimmed.match(
-      /^ARPU all users:\s*(.+?)\s*[—–-]\s*(.+)$/,
-    );
+    // Разделяем по em/en dash, а не по обычному дефису,
+    // чтобы не разрезать значения вида "±0-0.5%" или "-0.5-1%"
+    let arpuAllMatch = trimmed.match(/^ARPU all users:\s*(.+?)\s*[—–]\s*(.+)$/);
+    // Fallback: разделитель " - " (дефис с пробелами)
+    if (!arpuAllMatch) {
+      arpuAllMatch = trimmed.match(/^ARPU all users:\s*(.+?)\s+-\s+(.+)$/);
+    }
     if (arpuAllMatch) {
       foundFirstCriterion = true;
       arpuAllUsers = {
@@ -179,9 +218,10 @@ function parseDescription(text: string): ParsedDescription {
     }
 
     // ARPU app users: "ARPU app users: ±0-1% — обоснование"
-    const arpuAppMatch = trimmed.match(
-      /^ARPU app users:\s*(.+?)\s*[—–-]\s*(.+)$/,
-    );
+    let arpuAppMatch = trimmed.match(/^ARPU app users:\s*(.+?)\s*[—–]\s*(.+)$/);
+    if (!arpuAppMatch) {
+      arpuAppMatch = trimmed.match(/^ARPU app users:\s*(.+?)\s+-\s+(.+)$/);
+    }
     if (arpuAppMatch) {
       foundFirstCriterion = true;
       arpuAppUsers = {
@@ -199,7 +239,9 @@ function parseDescription(text: string): ParsedDescription {
     }
   }
 
-  normalization = normalizationLines.join("\n");
+  normalization = normalizationLines
+    .join("\n")
+    .replace(/^Нормализация:\s*/, "");
 
   return {
     normalization,
@@ -215,8 +257,15 @@ function parseDescription(text: string): ParsedDescription {
 
 /** Одна строка критерия с полосой оценки */
 function CriterionRow({ criterion }: { criterion: ParsedCriterion }) {
-  const { name, score, weight, weightedScore, justification } = criterion;
-  const scoreColor = SCORE_COLORS[score] ?? "#9e9e9e";
+  const {
+    name,
+    score,
+    weight,
+    weightedScore,
+    justification,
+    maxScore = 2,
+  } = criterion;
+  const scoreColor = getScoreColor(score, maxScore);
 
   return (
     <Paper
@@ -254,7 +303,7 @@ function CriterionRow({ criterion }: { criterion: ParsedCriterion }) {
             }}
           />
           <Chip
-            label={`${score}/2`}
+            label={`${score}/${maxScore}`}
             size="small"
             sx={{
               bgcolor: `${scoreColor}18`,
@@ -281,7 +330,7 @@ function CriterionRow({ criterion }: { criterion: ParsedCriterion }) {
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
           <LinearProgress
             variant="determinate"
-            value={(score / 2) * 100}
+            value={(score / maxScore) * 100}
             sx={{
               flexGrow: 1,
               height: 6,
@@ -378,6 +427,8 @@ export default function ResearchResultView({
   );
   const totalWithPenalty = weightedTotal + (parsed.penalty?.value ?? 0);
   const finalTotal = Math.min(50, Math.max(0, totalWithPenalty));
+  // Определяем класс по вычисленному итогу (авторитетнее, чем текстовый)
+  const computedScaleClass = getScaleClass(finalTotal);
 
   return (
     <Paper
@@ -580,10 +631,10 @@ export default function ResearchResultView({
                       ({weightedTotal} − {Math.abs(parsed.penalty.value)} штраф)
                     </Typography>
                   )}
-                  {parsed.total && (
+                  {(parsed.total || parsed.criteria.length > 0) && (
                     <Chip
-                      label={parsed.total.scaleClass}
-                      color={SCALE_COLORS[parsed.total.scaleClass]}
+                      label={computedScaleClass}
+                      color={SCALE_COLORS[computedScaleClass]}
                       sx={{ fontWeight: 700, fontSize: "1rem", px: 1 }}
                     />
                   )}
@@ -593,9 +644,7 @@ export default function ResearchResultView({
                   sx={{ mt: 1.5, display: "flex", gap: 0.5, flexWrap: "wrap" }}
                 >
                   {SCALE_INTERVALS.map((interval) => {
-                    const isActive = parsed.total
-                      ? parsed.total.scaleClass === interval.label
-                      : false;
+                    const isActive = computedScaleClass === interval.label;
                     return (
                       <Chip
                         key={interval.label}

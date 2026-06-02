@@ -28,10 +28,11 @@ export const CRITERIA_WEIGHTS: Record<string, number> = {
 /** Распарсенный критерий из descClass.value */
 export interface ParsedCriterion {
   name: string;
-  score: number; // 0–2
+  score: number; // 0–2 (new format) or 0–5 (legacy format)
   weight: number; // multiplier
   weightedScore: number; // score × weight
   justification: string;
+  maxScore?: number; // 2 for new format, 5 for legacy format
 }
 
 /** Распарсенный штраф */
