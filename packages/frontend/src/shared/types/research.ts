@@ -64,7 +64,7 @@ export interface ParsedDescription {
   criteria: ParsedCriterion[];
   penalty: ParsedPenalty | null;
   total: ParsedTotal | null;
-  exceptionRules: ParseExceptionRules | null;
+  exceptionRules: ParsedExceptionRules | null;
   arpuAllUsers: ParsedArpu | null;
   arpuAppUsers: ParsedArpu | null;
   rawRemaining: string;

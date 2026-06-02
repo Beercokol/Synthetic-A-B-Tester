@@ -447,7 +447,7 @@ export default function ResearchResultView({
     Math.max(0, parsed.total?.points ?? computedTotal),
   );
   const finalScaleClass =
-    parsed.total?.scaleClass ?? getScaleClass(computedTotal, maxTotal);
+    parsed.total?.scaleClass ?? getScaleClass(finalTotal, maxTotal);
   const scaleIntervals = buildScaleIntervals(maxTotal);
 
   return (

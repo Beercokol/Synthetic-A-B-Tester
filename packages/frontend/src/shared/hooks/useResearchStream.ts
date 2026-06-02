@@ -66,7 +66,10 @@ export function useResearchStream() {
 
       fetch("/api/research/stream", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "text/event-stream",
+        },
         body: JSON.stringify({
           confluenceUrl,
           metrics: metrics && metrics.length > 0 ? metrics : undefined,
