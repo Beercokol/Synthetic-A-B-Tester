@@ -129,9 +129,11 @@ function parseDescription(text: string): ParsedDescription {
     if (!trimmed) continue;
 
     // Попытка распарсить критерий: "Название: 0/1/2 (×5) = 10 — обоснование"
+    // или сокращённый: "Название: 1 (×5) = 5 — обоснование"
     // Поддерживает ×, x, X как символ множителя и опциональный пробел внутри скобок
+    // \/[12] опционально — LLM иногда опускает максимум оценки
     const criterionMatch = trimmed.match(
-      /^(.+?):\s*(\d)\s*\/\s*[12]\s*\([×xX]\s*(\d+)\)\s*=\s*(\d+)\s*[—–-]\s*(.+)$/,
+      /^(.+?):\s*(\d)(?:\s*\/\s*[12])?\s*\([×xX]\s*(\d+)\)\s*=\s*(\d+)\s*[—–-]\s*(.+)$/,
     );
     if (criterionMatch) {
       foundFirstCriterion = true;
@@ -441,13 +443,8 @@ export default function ResearchResultView({
   );
   const totalWithPenalty = weightedTotal + (parsed.penalty?.value ?? 0);
   const computedTotal = Math.min(maxTotal, Math.max(0, totalWithPenalty));
-  // Авторитетный итог: из текста если есть, иначе из критериев
-  const finalTotal = Math.min(
-    maxTotal,
-    Math.max(0, parsed.total?.points ?? computedTotal),
-  );
   const finalScaleClass =
-    parsed.total?.scaleClass ?? getScaleClass(finalTotal, maxTotal);
+    parsed.total?.scaleClass ?? getScaleClass(computedTotal, maxTotal);
   const scaleIntervals = buildScaleIntervals(maxTotal);
 
   return (
