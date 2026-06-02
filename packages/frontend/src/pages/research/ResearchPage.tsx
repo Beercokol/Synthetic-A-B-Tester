@@ -11,7 +11,7 @@ import {
 import SearchIcon from "@mui/icons-material/Search";
 import StopIcon from "@mui/icons-material/Stop";
 import { UrlInput, isUrlValid } from "@/features/smart-input";
-import { MetricsSelect } from "@/features/metrics-select";
+
 import { ResearchResultView } from "@/features/research-result";
 import { ResearchError } from "@/features/research-error";
 import { PipelineProgress } from "@/shared/ui";
@@ -20,16 +20,12 @@ import {
   useStreamingText,
   useBrowserNotification,
 } from "@/shared/hooks";
-import { api } from "@/shared/api";
-import type { MetricOption } from "@/shared/types";
 
 const DESC_STREAM_ID = "description";
 
 export default function ResearchPage() {
   const [url, setUrl] = useState("");
   const [additionalInfo, setAdditionalInfo] = useState("");
-  const [metrics, setMetrics] = useState<string[]>([]);
-  const [metricOptions, setMetricOptions] = useState<MetricOption[]>([]);
 
   const {
     state: pipeline,
@@ -46,10 +42,6 @@ export default function ResearchPage() {
     reset: resetStream,
   } = useStreamingText(5);
 
-  useEffect(() => {
-    api.url("/metrics").get().json<MetricOption[]>().then(setMetricOptions);
-  }, []);
-
   const isValid = isUrlValid(url);
   const canSubmit = isValid && !pipeline.streaming;
 
@@ -60,8 +52,8 @@ export default function ResearchPage() {
 
     const trimmedInfo = additionalInfo.trim();
 
-    startPipeline(url.trim(), metrics, trimmedInfo || undefined);
-  }, [canSubmit, url, additionalInfo, metrics, resetStream, startPipeline]);
+    startPipeline(url.trim(), undefined, trimmedInfo || undefined);
+  }, [canSubmit, url, additionalInfo, resetStream, startPipeline]);
 
   const handleAbort = useCallback(() => {
     abortPipeline();
@@ -118,11 +110,7 @@ export default function ResearchPage() {
           value={additionalInfo}
           onChange={(e) => setAdditionalInfo(e.target.value)}
         />
-        <MetricsSelect
-          options={metricOptions}
-          value={metrics}
-          onChange={setMetrics}
-        />
+
         <Box sx={{ display: "flex", gap: 1 }}>
           <Button
             variant="contained"
