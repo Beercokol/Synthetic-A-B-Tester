@@ -52,13 +52,31 @@ function getScoreColor(score: number, maxScore: number): string {
   return map[score] ?? "#9e9e9e";
 }
 
-/** Определить класс шкалы по количеству баллов */
-function getScaleClass(points: number): ScaleClass {
-  if (points <= 10) return "XS";
-  if (points <= 20) return "S";
-  if (points <= 35) return "M";
-  if (points <= 45) return "L";
+/** Доли шкалы от максимума (0–1) */
+const SCALE_THRESHOLDS: { label: ScaleClass; fraction: number }[] = [
+  { label: "XS", fraction: 0.2 },
+  { label: "S", fraction: 0.4 },
+  { label: "M", fraction: 0.7 },
+  { label: "L", fraction: 0.9 },
+  { label: "XL", fraction: 1.0 },
+];
+
+/** Определить класс шкалы по баллам и максимуму */
+function getScaleClass(points: number, maxTotal: number): ScaleClass {
+  for (const { label, fraction } of SCALE_THRESHOLDS) {
+    if (points <= Math.round(maxTotal * fraction)) return label;
+  }
   return "XL";
+}
+
+/** Построить интервалы шкалы для заданного максимума */
+function buildScaleIntervals(maxTotal: number) {
+  const bounds = SCALE_THRESHOLDS.map((t) => Math.round(maxTotal * t.fraction));
+  return SCALE_THRESHOLDS.map((t, i) => {
+    const lo = i === 0 ? 0 : bounds[i - 1] + 1;
+    const hi = bounds[i];
+    return { label: t.label, range: `${lo}–${hi}` };
+  });
 }
 
 /** Цвет веса критерия */
@@ -69,15 +87,6 @@ const WEIGHT_COLORS: Record<number, string> = {
   4: "#ab47bc",
   5: "#ec407a",
 };
-
-/** Интервалы маппинга баллов в класс */
-const SCALE_INTERVALS = [
-  { label: "XS", range: "0–10" },
-  { label: "S", range: "11–20" },
-  { label: "M", range: "21–35" },
-  { label: "L", range: "36–45" },
-  { label: "XL", range: "46–50" },
-] as const;
 
 interface ResearchResultViewProps {
   result: ResearchResult;
@@ -156,7 +165,7 @@ function parseDescription(text: string): ParsedDescription {
         name,
         score,
         weight,
-        weightedScore: Math.round((score * 2) / 5) * weight,
+        weightedScore: score * weight,
         justification,
         maxScore: 5,
       });
@@ -174,9 +183,9 @@ function parseDescription(text: string): ParsedDescription {
       continue;
     }
 
-    // Итого: "Итого: 35 баллов → M" или "Итоговая оценка: 35 баллов → M"
+    // Итого: "Итого: 35 баллов → M" или "Итоговая оценка: 35 баллов → Класс M"
     const totalMatch = trimmed.match(
-      /(?:Итого|Итоговая оценка):\s*(-?\d+)\s*баллов?\s*[→>]\s*(XS|S|M|L|XL)/i,
+      /(?:Итого|Итоговая оценка):\s*(-?\d+)\s*балл(?:ов|а)?\s*[→>]\s*(?:Класс\s+)?(XS|S|M|L|XL)/i,
     );
     if (totalMatch) {
       foundFirstCriterion = true;
@@ -420,15 +429,26 @@ export default function ResearchResultView({
 
   const hasStructuredData = parsed.criteria.length > 0;
 
+  // Максимум возможных баллов из критериев
+  const maxTotal = parsed.criteria.reduce(
+    (sum, c) => sum + (c.maxScore ?? 2) * c.weight,
+    0,
+  );
   // Считаем взвешенный итог из критериев
   const weightedTotal = parsed.criteria.reduce(
     (sum, c) => sum + c.weightedScore,
     0,
   );
   const totalWithPenalty = weightedTotal + (parsed.penalty?.value ?? 0);
-  const finalTotal = Math.min(50, Math.max(0, totalWithPenalty));
-  // Определяем класс по вычисленному итогу (авторитетнее, чем текстовый)
-  const computedScaleClass = getScaleClass(finalTotal);
+  const computedTotal = Math.min(maxTotal, Math.max(0, totalWithPenalty));
+  // Авторитетный итог: из текста если есть, иначе из критериев
+  const finalTotal = Math.min(
+    maxTotal,
+    Math.max(0, parsed.total?.points ?? computedTotal),
+  );
+  const finalScaleClass =
+    parsed.total?.scaleClass ?? getScaleClass(computedTotal, maxTotal);
+  const scaleIntervals = buildScaleIntervals(maxTotal);
 
   return (
     <Paper
@@ -622,7 +642,7 @@ export default function ResearchResultView({
                     Итоговая оценка
                   </Typography>
                   <Chip
-                    label={`${finalTotal} из 50 баллов`}
+                    label={`${computedTotal} из ${maxTotal} баллов`}
                     color="primary"
                     sx={{ fontWeight: 700 }}
                   />
@@ -633,8 +653,8 @@ export default function ResearchResultView({
                   )}
                   {(parsed.total || parsed.criteria.length > 0) && (
                     <Chip
-                      label={computedScaleClass}
-                      color={SCALE_COLORS[computedScaleClass]}
+                      label={finalScaleClass}
+                      color={SCALE_COLORS[finalScaleClass]}
                       sx={{ fontWeight: 700, fontSize: "1rem", px: 1 }}
                     />
                   )}
@@ -643,8 +663,8 @@ export default function ResearchResultView({
                 <Box
                   sx={{ mt: 1.5, display: "flex", gap: 0.5, flexWrap: "wrap" }}
                 >
-                  {SCALE_INTERVALS.map((interval) => {
-                    const isActive = computedScaleClass === interval.label;
+                  {scaleIntervals.map((interval) => {
+                    const isActive = finalScaleClass === interval.label;
                     return (
                       <Chip
                         key={interval.label}
